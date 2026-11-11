@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/site.schema.json",
+  "defaultTheme": "steam",
+  "sections": {
+    "featured": true,
+    "library": true,
+    "skills": true,
+    "timeline": true,
+    "stats": true,
+    "activity": true,
+    "contact": true
+  },
+  "sectionTitles": {
+    "featured": "Featured & Recommended",
+    "library": "Game Library",
+    "skills": "Mastery Skill Tree",
+    "timeline": "Campaign Quest Log",
+    "stats": "Performance Benchmarks",
+    "activity": "Recent Releases",
+    "contact": "Ready to Co-op"
+  },
+  "nav": {
+    "store": "Store",
+    "library": "Library",
+    "profile": "Profile",
+    "contact": "Co-op"
+  },
+  "seo": {
+    "defaultTitle": "Chaitanya — Project Arcade",
+    "titleTemplate": "%s · Chaitanya — Project Arcade",
+    "defaultDescription": "Portfolio of Chaitanya: AI, automation and cloud projects."
+  }
+}

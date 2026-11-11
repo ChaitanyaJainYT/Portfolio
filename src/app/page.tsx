@@ -1,103 +1,49 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Play, Download } from "lucide-react";
+import { getProfile } from "@/lib/content";
+import { withBase } from "@/lib/paths";
 
-export default function Home() {
+/**
+ * Phase 1 placeholder home — a minimal "Press Start" hero so the shell can be
+ * verified in the browser. Replaced in Phase 3 (Hero + ProfileCard + LibraryPreview).
+ */
+export default function HomePage() {
+  const profile = getProfile();
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <section className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col justify-center gap-6 px-4 py-16 md:px-6 lg:px-10">
+      <p className="telemetry flex flex-wrap items-center gap-2 text-success">
+        <span aria-hidden className="inline-block h-2 w-2 animate-pulse rounded-full bg-success" />
+        Player One Ready
+        <span aria-hidden className="text-border">::</span>
+        <span className="text-accent">{profile.handle}</span>
+      </p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      <h1 className="max-w-4xl font-display text-[clamp(2.25rem,7vw,5rem)] font-bold uppercase leading-[1.05] tracking-tight">
+        {profile.headline}
+      </h1>
+
+      <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        {profile.subheadline}
+      </p>
+
+      <div className="flex flex-wrap gap-3">
+        <Link
+          href="/projects/"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded bg-accent px-6 font-display text-sm font-bold uppercase tracking-wider text-bg shadow-[0_0_20px_var(--glow)] transition-all hover:bg-accent-2 hover:text-white active:scale-[0.97]"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
+          <Play className="h-4 w-4" aria-hidden fill="currentColor" />
+          Explore Library
+        </Link>
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href={withBase(profile.resume ?? "/resume/Chaitanya-Resume.pdf")}
+          download
+          className="inline-flex min-h-[48px] items-center gap-2 rounded border border-accent/60 bg-surface px-6 font-display text-sm font-bold uppercase tracking-wider text-text transition-all hover:border-accent hover:bg-bg-elevated active:scale-[0.97]"
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
+          <Download className="h-4 w-4" aria-hidden />
+          Resume
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </section>
   );
 }

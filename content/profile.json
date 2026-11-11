@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/profile.schema.json",
+  "_todo": "Replace placeholder email, social URLs, resume PDF, avatar and stats with real data before going live.",
+  "name": "Chaitanya",
+  "handle": "CHAITANYA.JS",
+  "headline": "Building Products, Automations & AI",
+  "subheadline": "Engineer shipping AI-powered tools, cloud apps and automations.",
+  "nowPlaying": "Now building: AI RCA Generator v3",
+  "location": "India",
+  "email": "chaitanya@example.com",
+  "resume": "/resume/Chaitanya-Resume.pdf",
+  "avatar": "/avatar/avatar.webp",
+  "bio": [
+    "Placeholder bio paragraph one: I design and ship AI-powered tools, cloud pipelines and automations.",
+    "Placeholder bio paragraph two: replace this in content/profile.json."
+  ],
+  "socials": [
+    { "type": "github", "url": "https://github.com/your-username" },
+    { "type": "linkedin", "url": "https://linkedin.com/in/your-username" }
+  ],
+  "githubUsername": "your-username",
+  "stats": {
+    "yearsExperience": 6,
+    "technologies": null,
+    "contributions": 100
+  },
+  "rank": "Staff Engineer",
+  "xp": {
+    "current": 9420,
+    "max": 10000,
+    "nextLabel": "Next: Principal Engineer"
+  }
+}
