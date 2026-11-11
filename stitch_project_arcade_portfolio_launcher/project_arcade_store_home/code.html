@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#191c23", "inverse-surface": "#e0e2ec", "on-surface": "#e0e2ec", "on-secondary-fixed-variant": "#00497b", "tertiary-fixed": "#c5f33a", "error": "#ffb4ab", "surface-dim": "#10131a", "surface-container": "#1d2027", "on-tertiary-container": "#3c4e00", "on-secondary-fixed": "#001d35", "primary": "#a1d9ff", "primary-fixed-dim": "#82cfff", "inverse-primary": "#00658d", "on-tertiary-fixed": "#161f00", "secondary-fixed": "#d0e4ff", "on-error": "#690005", "primary-fixed": "#c6e7ff", "secondary": "#9dcaff", "on-background": "#e0e2ec", "surface-bright": "#363941", "outline": "#89929a", "on-secondary-container": "#002e50", "on-primary-fixed": "#001e2d", "inverse-on-surface": "#2d3038", "on-error-container": "#ffdad6", "outline-variant": "#3f484f", "background": "#10131a", "secondary-container": "#0098f7", "surface-container-lowest": "#0b0e15", "surface-variant": "#32353c", "secondary-fixed-dim": "#9dcaff", "on-secondary": "#003257", "on-primary-container": "#004d6c", "tertiary-container": "#9bc500", "surface": "#10131a", "primary-container": "#66c0f4", "on-tertiary": "#283500", "error-container": "#93000a", "surface-tint": "#82cfff", "on-surface-variant": "#bfc8d0", "surface-container-highest": "#32353c", "tertiary": "#b5e227", "on-primary": "#00344b", "tertiary-fixed-dim": "#aad615", "surface-container-high": "#272a31", "on-primary-fixed-variant": "#004c6b", "on-tertiary-fixed-variant": "#3b4d00" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin": "1rem", "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "display-lg": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "label-lg": ["JetBrains Mono"], "body-lg": ["Inter"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Space Grotesk"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["JetBrains Mono"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="Project Arcade Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCEMGFV685mUVrnRQdAAQP-gkuY3z15F0g0W0Uuirz4tja69JeVlZAFgpBcDO8QuN3zwqGK6qOaVycyf-vWhhby4PQaYwk3dtw68daHWE21pYyGXx8IwRp5NiX1nRP8oybU--9019GvVgLEbufB_KoJWyhab9zF13-UYAv2mXDqbOsW6uuNbaMdh8DQHbA2s4oxRYcG-riZNBYUZrMe0vV78JjuGsdobq8VXBRiiNLYiA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">CHAITANYA.JS</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold mt-space-xs">PROJECT ARCADE</span></div></div><nav class="hidden lg:flex items-center gap-space-lg h-full" data-active-classes="text-primary-container border-b-2 border-primary-container font-headline-sm"><a aria-current="page" class="h-full flex items-center px-space-xs transition-colors tracking-wide text-primary-container border-b-2 border-primary-container font-headline-sm" data-path="store" href="#">STORE</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="library" href="#">LIBRARY</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="profile" href="#">PROFILE</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="co-op" href="#">CO-OP</a></nav><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-sm bg-surface-container-high px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-body-lg text-outline">search</span><span class="font-label-sm text-label-sm text-outline">LAUNCH COMMAND</span><kbd class="bg-surface-container-lowest px-space-xs py-0.5 rounded font-label-sm text-label-sm text-primary">⌘K</kbd></button><div class="hidden md:flex items-center bg-surface-container-high p-space-xs rounded"><span class="font-label-sm text-label-sm px-space-xs text-primary-container font-bold">STEAM</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">CYBER</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">XBOX</span></div><a class="hidden xl:flex items-center gap-space-xs bg-primary-container hover:bg-secondary-container text-on-primary-container px-space-md py-space-xs rounded font-headline-sm text-label-lg font-bold tracking-wide transition-all shadow-[0_0_12px_rgba(102,192,244,0.35)]" href="#"><span class="material-symbols-outlined text-body-lg">download</span><span>RESUME</span></a><div class="flex items-center gap-space-sm pl-space-xs"><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVAJLhEKPdcAkv_HqEE09-v5ZDXoh3XIs6X_ty0Ydq6vUHUqVNmNcof13h0g8gSU1H2jybFKMg-qOcT9L6ePfHaDHYzQFFNJRP_GFAPEeoLeVklA2Tt7Hn8Emc8fDJAmcTFU79czemHXWNLENEboVoLDKXZLQ3q38K1Kfp5ED3fEUXGLBN7pSyFPNbQMuLoKzEXIhcHTQBXznZOmz8RyJrxO2MH8b4PAcRZKcKQsAi"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span></div><div class="hidden 2xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-none">LVL 6</span><span class="font-label-sm text-label-sm text-tertiary leading-none mt-space-xs">ONLINE</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-6rem)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Field -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-40 left-1/4 w-[600px] h-[450px] bg-primary-container/10 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute top-20 right-10 w-[450px] h-[350px] bg-tertiary/10 rounded-full blur-[160px] pointer-events-none"></div>
+<!-- PRESS START Hero Section -->
+<section class="relative max-w-7xl mx-auto px-margin md:px-margin-desktop pt-space-lg pb-space-xl w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
+<!-- Left Hero Column (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col items-start space-y-space-md">
+<!-- Player Tag -->
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container-high shadow-md">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold tracking-widest uppercase">PLAYER ONE READY</span>
+<span class="font-label-sm text-label-sm text-outline-variant">::</span>
+<span class="font-label-sm text-label-sm text-primary tracking-wider font-semibold">CHAITANYA.JS</span>
+</div>
+<!-- Main Title -->
+<h1 class="font-display-lg text-display-lg text-on-surface uppercase tracking-tight leading-none">
+            BUILDING <span class="text-primary-container">PRODUCTS</span>, AUTOMATIONS <span class="text-tertiary">& AI</span>
+</h1>
+<!-- Subhead -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Full-stack engineering shipping high-scale AI-powered tools, enterprise Azure pipelines, and reactive architectures. Designed like games, architected for multi-tier production reliability.
+          </p>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs w-full sm:w-auto">
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm rounded bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-headline-sm font-bold tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(102,192,244,0.45)] hover:scale-[1.02] active:scale-[0.98]" href="#games-library">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>EXPLORE LIBRARY</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-headline-sm transition-all duration-200 hover:text-primary shadow-sm" download="" href="#">
+<span class="material-symbols-outlined text-headline-sm">download</span>
+<span>RESUME (PDF)</span>
+</a>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-primary transition-all duration-200" onclick="document.dispatchEvent(new KeyboardEvent('keydown', {'key': 'k', 'metaKey': true}))" type="button">
+<span class="material-symbols-outlined text-body-lg">terminal</span>
+<span class="font-label-md text-label-md">LAUNCHER ⌘K</span>
+</button>
+</div>
+<!-- Live Telemetry Ticker -->
+<div class="w-full mt-space-sm bg-surface-container-lowest/90 px-space-md py-space-xs rounded flex items-center justify-between gap-space-sm shadow-inner">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary font-bold tracking-widest shrink-0">
+<span class="material-symbols-outlined text-body-md animate-pulse">sensors</span>
+                LIVE RUNTIME:
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface truncate">
+                AI RCA Generator v3.0 · Sprint 14 · Azure OpenAI gpt-4o · Latency: 142ms
+              </span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container shrink-0 font-bold hidden sm:inline-block">99.98% SLA</span>
+</div>
+</div>
+<!-- Right Gamer Profile Card (5 Cols) -->
+<div class="lg:col-span-5 flex justify-center lg:justify-end">
+<div class="w-full max-w-md bg-surface-container-low rounded-xl p-space-md shadow-2xl relative overflow-hidden group">
+<!-- Subtle accent top band -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-container via-secondary-container to-tertiary"></div>
+<!-- User Title Deck -->
+<div class="flex items-start justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Avatar with glowing badge -->
+<div class="relative">
+<div class="w-16 h-16 rounded bg-cover bg-center shadow-md" data-alt="Cyberpunk stylized digital avatar portrait of a technical architect with neon turquoise lighting reflections, dark tactical techwear jacket, high dynamic range digital art" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZME3L7v4DBB5li9wAaaKMOfJ63ayJ07N64k_6QB52Muh4IDm1iPQoA0Iqk8Mr6AQL793deL4teNi2V1CZZccUcQlDFTjVXiGuYaqRhhKlulrfRWu3PLtohVdCAe7Lmw0ia0Ljh-OR82dJ6LP3nJtL3ktFc_pLKFyV81P6wv3uB-6IoyTUJnQ03qvC_AZqCDQ42MR_jQ17gxSpeiqbvB7PMBIyI-Wt49v7NMiceHy3')"></div>
+<span class="absolute -bottom-1 -right-1 bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold px-1.5 py-0.5 rounded shadow">L6</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-1">
+                    Chaitanya S.
+                    <span class="material-symbols-outlined text-primary-container text-body-md" style="font-variation-settings: 'FILL' 1;">verified</span>
+</h2>
+<p class="font-label-md text-label-md text-primary-container font-semibold">SENIOR AI & CLOUD ARCHITECT</p>
+<p class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                    IN-GAME: VS Code (Rust & Python)
+                  </p>
+</div>
+</div>
+<!-- Steam Rank Ribbon -->
+<div class="bg-surface-container-high px-space-xs py-1 rounded text-right">
+<span class="block font-label-sm text-label-sm text-outline">CLASS RANK</span>
+<span class="block font-label-md text-label-md text-tertiary font-bold">MASTER ARCH</span>
+</div>
+</div>
+<!-- XP Progression Bar -->
+<div class="space-y-space-xs py-space-xs">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-body-md text-primary">military_tech</span> LEVEL 6 PROGRESSION
+                </span>
+<span class="text-primary font-bold">9,420 / 10,000 XP</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-lowest rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary rounded-full transition-all duration-1000" style="width: 94.2%"></div>
+</div>
+<div class="flex justify-between items-center font-label-sm text-label-sm text-outline">
+<span>NEXT: PRINCIPAL TACTICIAN</span>
+<span>+580 XP REMAINING</span>
+</div>
+</div>
+<!-- Profile Attributes Matrix -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-sm pt-space-sm">
+<div class="bg-surface-container p-space-xs rounded flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-body-lg">memory</span>
+<div>
+<span class="block font-label-sm text-label-sm text-outline">PRIMARY SPEC</span>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">GenAI & LLMOps</span>
+</div>
+</div>
+<div class="bg-surface-container p-space-xs rounded flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-body-lg">cloud_done</span>
+<div>
+<span class="block font-label-sm text-label-sm text-outline">ENVIRONMENT</span>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">Azure Hyperscale</span>
+</div>
+</div>
+<div class="bg-surface-container p-space-xs rounded flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-body-lg">history_edu</span>
+<div>
+<span class="block font-label-sm text-label-sm text-outline">MISSION LOG</span>
+<span class="block font-label-md text-label-md text-on-surface font-semibold">6 Years Shipped</span>
+</div>
+</div>
+<div class="bg-surface-container p-space-xs rounded flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-body-lg">bolt</span>
+<div>
+<span class="block font-label-sm text-label-sm text-outline">AVAILABILITY</span>
+<span class="block font-label-md text-label-md text-tertiary font-bold">LOBBY OPEN</span>
+</div>
+</div>
+</div>
+<!-- Card Bottom Telemetry Strip -->
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm text-primary">hub</span> 8 TITLES DEPLOYED
+              </span>
+<span>PING: 18ms (US-EAST)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Telemetry HUD Metric Strips -->
+<section class="w-full bg-surface-container-lowest shadow-md">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-md grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Metric 1 -->
+<div class="flex items-center gap-space-sm bg-surface-container/60 p-space-sm rounded">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-headline-sm">sports_esports</span>
+</div>
+<div>
+<span class="block font-display-lg text-headline-lg font-bold text-on-surface leading-none">8+</span>
+<span class="block font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Games Shipped</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="flex items-center gap-space-sm bg-surface-container/60 p-space-sm rounded">
+<div class="w-10 h-10 rounded bg-tertiary/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-headline-sm">hourglass_top</span>
+</div>
+<div>
+<span class="block font-display-lg text-headline-lg font-bold text-on-surface leading-none">6 YRS</span>
+<span class="block font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Engine Experience</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="flex items-center gap-space-sm bg-surface-container/60 p-space-sm rounded">
+<div class="w-10 h-10 rounded bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-headline-sm">token</span>
+</div>
+<div>
+<span class="block font-display-lg text-headline-lg font-bold text-on-surface leading-none">24+</span>
+<span class="block font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Tech & Frameworks</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="flex items-center gap-space-sm bg-surface-container/60 p-space-sm rounded">
+<div class="w-10 h-10 rounded bg-surface-bright flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-headline-sm">merge</span>
+</div>
+<div>
+<span class="block font-display-lg text-headline-lg font-bold text-on-surface leading-none">100+</span>
+<span class="block font-label-sm text-label-sm text-outline uppercase tracking-wider mt-0.5">Production PRs Merged</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Steam FEATURED & RECOMMENDED Carousel -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-xl w-full">
+<!-- Section Header Deck -->
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-headline-md">stars</span>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-wide">
+          FEATURED & RECOMMENDED
+        </h2>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span>STORE STREAM ACTIVE</span>
+<span class="inline-block w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+</div>
+<!-- Main Showcase Splitter (70/30) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop bg-surface-container-low rounded-xl shadow-2xl p-space-sm md:p-space-md">
+<!-- Primary Big Banner Screen (8 Cols / ~67-70%) -->
+<div class="lg:col-span-8 flex flex-col justify-between bg-surface-container-lowest rounded overflow-hidden relative group">
+<!-- Hero Preview Banner Image with rich prompt -->
+<div class="relative w-full h-[360px] md:h-[460px] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" data-alt="High tech dark mode telemetry operations center software dashboard displaying diagnostic metrics, AI automated telemetry graphs, glowing cyan nodes, live incident timeline, sleek vector monitors, cinematic sci-fi game UI" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBs4sSbZK_u0k6DxuYxwkCBhiwGy9KZH3c-u4AS-Z9hNFKb6Xq7-zUALHuteJeenn_dOgvAdH1kkue-94QwNlNwebGz_U_fC1szU-Je9eHkzJcT0KeeJT2sQoz-hROnW7Veo6pAhCiiEs5xPRRjI9WXEeKSPjwW8OhwJPBsFdFrdQUhZFo7EqTDpCCF9D6tQgiHXhpsOUucuuUB1KJdqpF0lvlNEc7khoPRL3whCuq')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+<!-- Top Overlay Badges -->
+<div class="absolute top-4 left-4 flex flex-wrap gap-2">
+<span class="px-space-sm py-1 bg-tertiary-container/90 text-on-tertiary font-label-sm text-label-sm font-bold uppercase rounded shadow">
+              RELEASED · v2.0
+            </span>
+<span class="px-space-sm py-1 bg-surface-container-highest/90 text-primary-container font-label-sm text-label-sm uppercase rounded shadow">
+              LEGENDARY SPEC
+            </span>
+</div>
+<!-- Bottom Banner Content -->
+<div class="absolute bottom-4 left-4 right-4 flex flex-col space-y-2">
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface ml-1">5.0 / 5 Impact Score</span>
+</div>
+<h3 class="font-display-lg text-headline-lg md:text-display-lg font-bold text-on-surface leading-tight">
+              AI Incident Analyzer
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl line-clamp-2">
+              Autonomous telemetry diagnostic platform parsing millions of raw Azure Application Insights logs to synthesize deterministic Root Cause Analysis reports in under 90 seconds.
+            </p>
+<div class="flex flex-wrap items-center gap-2 pt-2">
+<span class="px-2 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-primary">Azure OpenAI</span>
+<span class="px-2 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-primary">FastAPI</span>
+<span class="px-2 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-primary">React 18</span>
+<span class="px-2 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-primary">Kusto Query Engine</span>
+</div>
+</div>
+</div>
+<!-- Banner Action Footer -->
+<div class="bg-surface-container px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<a class="px-space-md py-space-xs rounded bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-lg font-bold transition-all shadow-[0_0_12px_rgba(102,192,244,0.35)] flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-body-lg" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              LAUNCH DEMO
+            </a>
+<a class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-label-lg transition-all flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-body-lg">info</span>
+              STORE PAGE
+            </a>
+<a class="p-space-xs rounded bg-surface-container-high hover:bg-surface-bright text-outline hover:text-on-surface transition-all" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-body-lg">terminal</span>
+</a>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span>SAVED: 80% RCA EFFORT</span>
+<span class="text-tertiary font-bold">14,200 EXECUTIONS</span>
+</div>
+</div>
+</div>
+<!-- Queue Deck Right Column (4 Cols / ~30%) -->
+<div class="lg:col-span-4 flex flex-col justify-between space-y-space-xs">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-xs flex justify-between items-center">
+<span>UPCOMING IN QUEUE</span>
+<span class="text-primary-container">AUTOPLAY (6s)</span>
+</div>
+<!-- Item 1 (Active) -->
+<div class="bg-surface-container-high rounded p-space-sm relative cursor-pointer shadow-lg overflow-hidden group">
+<!-- Active highlight progress strip -->
+<div class="absolute bottom-0 left-0 h-1 bg-primary-container transition-all duration-3000 w-3/4"></div>
+<div class="flex items-center gap-space-sm">
+<div class="w-16 h-12 rounded bg-cover bg-center shrink-0" data-alt="Screenshot capsule art of AI incident RCA console with diagnostic logs and alert graphs, game launcher capsule design" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuSWDn95s3LA-FMfxF7_MBOnzgi3olJitWj-tnpLNzNoePGzA-N9kVhTN7s1AVGwDLuv453c72eS-YnwF-HthXcex1xVlCmto-oTqFR4kQgh5e8zWx8o3RDkDkzh0JZw-c28bv6KDYZWO_K6SLrQsYCuTuYXJX5Qzl_imqba1wuIaMX2EiBHhC9mQWZR8z0kXwzOgvgt5OSstsCYYNp3hWfuPnVJWTaF8r4_z2ybcu')"></div>
+<div class="min-w-0 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">AI Incident Analyzer</span>
+<span class="text-tertiary font-label-sm text-label-sm font-bold shrink-0">5.0 ★</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Azure OpenAI · Log Ingestion</p>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container/60 hover:bg-surface-container-high rounded p-space-sm transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 h-12 rounded bg-cover bg-center shrink-0" data-alt="Screenshot thumbnail for Microsoft Teams smart bot assistant with interactive card actions, cyberpunk UI accents" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzIJ-s585HmRBs678Bnoa75UxSZO_JgYBL_AFUHgJRhfypCmzZemVXr2MXl0Y4-Mnm-H4eUyNl618dZTccw4g644Car53MjJlDUMABlcD_SEnOrLBTiF5Aj1oXn1emjZitZB5oGl7-VfdOZJonG7LdI4wHKoKRASK2W1Li3QmMoL6JT0wodW6zFNhTvpAzKjs3KoMeqwzpnxVQzAfBmQA02aj9VWa6Gz0twQ4ZpKrp')"></div>
+<div class="min-w-0 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">Teams Productivity Bot</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm shrink-0">4.8 ★</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Node.js · Bot Framework</p>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container/60 hover:bg-surface-container-high rounded p-space-sm transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 h-12 rounded bg-cover bg-center shrink-0" data-alt="Audio transcription waveform spectrum analyzer UI screen for an AI meeting summary bot, dark neon steam style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZ-03YmFSGFB2tQBSoV-JwdJ_kz7DGud77h0wZe8DaIwLADAL29yWBsBziTIXy-wLB3NuG0SrGivfGnJvsaUyDRDYs05QKlZFNESTLoOMZZ7ytNiPaGvlswmq2sGRn_WFgW4uTpDgaSxmsLSsoOD6AigWn_iEmn0Qmydom7dbn-7q3quYQ4Ky2s9cqIerTAwm1OCFxqtm5DgN7mpCs9ltqxDeSGdnYDqBTMYi5082t')"></div>
+<div class="min-w-0 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">AI Meeting Bot</span>
+<span class="text-secondary font-label-sm text-label-sm shrink-0">4.7 ★</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Whisper · Fastify · Python</p>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container/60 hover:bg-surface-container-high rounded p-space-sm transition-colors cursor-pointer group">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 h-12 rounded bg-cover bg-center shrink-0" data-alt="Multi cluster cloud telemetry graphs monitoring node health and server memory usage in cyber aesthetic" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJsZXVeEe7Nsg410ogm8cy4FisbTqxyOKurIdbRof2tr0CF51KYCzhuBRPHfjIyGBPi9nAvy-gnEWzOf2PA77GCGVgHB-XrLVPQuTXrX8N6v5KeDU0RuatBZTFb0oeDK_UtjEFuQ8oP0kP-gRS96mWNsXpxFwkBB3qVP3qWLo29yZa_3T3DINVAvhPGLnp_zimZKp-JyGNMtjbC_PRSZeGZhU1FoqEySM4t9vbFPD9')"></div>
+<div class="min-w-0 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">Azure Monitoring Dashboard</span>
+<span class="text-tertiary font-label-sm text-label-sm shrink-0">5.0 ★</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline truncate">Azure Kusto · React · Tailwind</p>
+</div>
+</div>
+</div>
+<!-- Carousel Micro Nav -->
+<div class="flex items-center justify-between pt-space-xs px-space-xs">
+<span class="font-label-sm text-label-sm text-outline">SLOT 01 / 04</span>
+<div class="flex items-center gap-space-xs">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-body-md">chevron_left</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-body-md">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- GAME LIBRARY Showcase Grid -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-xl w-full" id="games-library">
+<!-- Header with Filter Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs text-primary-container font-label-sm text-label-sm uppercase tracking-widest font-semibold mb-1">
+<span class="material-symbols-outlined text-body-md">grid_view</span>
+          DEPLOYED REPOSITORIES
+        </div>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-wide">
+          CHENG GAME LIBRARY
+        </h2>
+</div>
+<!-- Filter Capsule Tabs -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-1 rounded">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">ALL (8)</button>
+<button class="px-space-sm py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-colors">AI & AGENTS</button>
+<button class="px-space-sm py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-colors">CLOUD & DEVOPS</button>
+<button class="px-space-sm py-1 rounded text-outline hover:text-on-surface font-label-sm text-label-sm transition-colors">FULL STACK</button>
+</div>
+</div>
+<!-- 4-Column Steam Capsule Grid (Top 8 Games) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+<!-- Game Card 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<!-- Capsule Art (Aspect 16:9 / 460x215) -->
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Capsule video game style poster for AI Incident Analyzer showing high tech blue circuitry nodes glowing in deep space style background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHS7Y51I1kS14OTDmF4hSPhbv_JolgioJUP9r-Zt_kS2AvN-TLHvaRWtsDbtulxqdM1lT9Lvy1GnLyMGzWn7gu9M6I3j5aiAiVqqQKx4rwF36ooUlyE4sjr1-3UHYlJSseDKFZ4o1T2dRQDyA7_byMnwB4BZ5oapO7Q_lJuPYa1kA9fNNC8MamtwtNEZfR3p-pTTaZX0HudXaJNeNik5C3M6jLEmOXEIjtRQHnpIbZ')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              RELEASED
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              5.0 ★
+            </div>
+</div>
+<!-- Metadata Body -->
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">AI Incident Analyzer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Reduced manual engineering RCA effort by 80% through deterministic multi-agent log clustering.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Azure</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">OpenAI</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">React</span>
+</div>
+</div>
+</div>
+<!-- Capsule Action Strip -->
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">play_arrow</span> LAUNCH
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Teams productivity chatbot capsule illustration showcasing robotic conversational assistant avatar with cyber blue interface holographic chat windows" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDp80GZyn08PH06kcTFw5b7jfIl6YYTCxLZLx72O_btE64wOCV9EeOsualOUhu_i-1UQfoa8xR6cb5kvMlg1w2s4TbgapcexHw2NsBStCbqOqw20H7aYcIj0NFb2jHaQCjUBgobnUBmAwyXZEcqClQ8_9_hsrqRE3fBapT6RK0RpB6xRYC0IBFZLcneNLNByUlyhXKqro1WG9tHpzu3sAG12cP0bEhDUAzSrO29iEBF')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              RELEASED
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              4.8 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Teams Productivity Bot</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Automates enterprise daily standups, Jira ticket triage, and scheduled sprint reminders across 400+ developers.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Node.js</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">MS Teams</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">BotFramework</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">play_arrow</span> LAUNCH
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Soundwave neural network nodes visualization for speech to text AI meeting recorder capsule art with sleek neon green lines" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSunAK7DzksKEbGNiJO98hn3eeVfmSENfPwVYVWvFS0UdkoJHSk7urSA2AiffMmyzYsOPufKum-tSA3YN1Vlzus1Xp9AeNPKb6RDLNY2AwbOaKUVaMc1yYRcxhnEo4R3vJ8F47-VhmhMSmPxoKDDq0cAc2ijKELcd21dM_w6TCQc57pKJlBxD0Sbre-wXBrmwrS78zJiiIw1GXrvPtJ1PdtKBbBusBafA2eF5D89Yz')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              EARLY ACCESS
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              4.7 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">AI Meeting Bot</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Low-latency real-time voice streamer transcribing speech and generating executive action summaries on edge.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Whisper</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Python</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Fastify</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">play_arrow</span> LAUNCH
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 4 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="High tech Azure cloud infrastructure monitoring dashboard game cover with tactical hex map and server server rack illustrations" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6rMpngCiHyPcBmIwSMw0mC0493UYoNM4iTNxzkqWP9uzKejqAAc2bGkZe020qBzJtYzNDlrcBHSyRYZl95TurnkXIovezktxYWNNQ3UCeTwUXVhKTpTOQi-wVDulY0TJ5cEc166mraCMlXyar92NpHu_S0ypsuwxkYWrulTrWCAE0hV23txABFSRijWFBU8xOtnh9HibL0RMC1X3J5FW94PpF7jJD-14Smg7IehKT')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              RELEASED
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              5.0 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Azure Monitoring Dashboard</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Observability command center rendering streaming queries from 12 regional clusters with zero rendering lag.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Azure Kusto</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">React</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Tailwind</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">play_arrow</span> LAUNCH
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 5 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Digital forensic pipeline diagram with AI chain of thought visualization and automated flowcharts game launcher capsule" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz0KiuHxSYvYbOKZEbueMyHmXagt6aEu9lrGeZ1ORqVDZqea1-P6ZLB9G0iUCMP5pqoZS0BoOR-I4mVsyWk-POSEkUwZ7hmro3QSNyRHduSs9q95qW2skiT_24AViJn0pe5lG1nagwC6vQmhHufPd5tPwgHb4rWt-WOgTE_51lEu4e6F_DVX0cl5rEy96agGOEkVIsV7q2oMwl60KmVeSp-FLOXI5Uk578mxmS1Enx')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              RELEASED
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              4.9 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">AI RCA Generator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              LangChain autonomous pipeline converting catastrophic stacktraces into clear remediation strategies.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">LangChain</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Azure Func</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Python</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">play_arrow</span> LAUNCH
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 6 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Corporate enterprise workflow automation card with holographic approval seals and gold cryptographic locks" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqj8nBw7HxWNvXqvdk1eK7-upw4x18d9Yy7pKqxu6LT1VU4L6SXq4nGSP5oESpwRLwUMX6rs22pg8LfafRhmO9TjQVKL2MuwYM_S3EwvZ9WGjvpw0E4Q1iMl74tkHPd3xBl78RjGxuoSuOt7akN_9Kn1VNW6geLz4UcdG6nIY3Y07fIXrSBrtlCoNDX_gpoqnU_7R5XcP1cx7n6FS8j6ZXH4NKxJGSAojajX67jwFd')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              ENTERPRISE NDA
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              4.5 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Approval Suite</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Mission-critical multi-level sign-off workflow orchestrating financial compliance for global business units.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Power Apps</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Automate</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Dataverse</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-body-sm">lock</span> PRIVATE CODE
+          </span>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> SPECS
+          </a>
+</div>
+</div>
+<!-- Game Card 7 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Vector database high dimensional embeddings space graphic with glowing cyan search vectors and semantic similarity maps" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCR6ngkPpg1BnC3DjKRKqGqRmmarm8jHYGBrGavmHR9C4yZTiW_F_xatxJgXjlmcbg4IUTRYNZ4ryzZ7kTUnCv1NXO1gxJT6vMEFVLlCMv5NsVE-UZcsuQaCYK0zOJbzYheRtzz3b5pt-205iruYS2XYT2LgVSmX7Ms2Xx1et85tVoDlSFoO1biB7BIFzZHRassuuBjBYE1Ww1Lni7jedrX3oliJyE_Of4OTBREVY-d')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-primary-container/20 text-primary-container font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              IN DEV
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              4.6 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Knowledge Search</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Vectorized semantic search platform indexing internal wikis, documentation, and troubleshooting manuals.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Embeddings</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">FAISS</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Next.js</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">science</span> LAB PREVIEW
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="#">
+<span class="material-symbols-outlined text-body-sm">info</span> REPO
+          </a>
+</div>
+</div>
+<!-- Game Card 8 -->
+<div class="bg-surface-container-low hover:bg-surface-container rounded-lg overflow-hidden flex flex-col justify-between group shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(102,192,244,0.3)]">
+<div>
+<div class="relative w-full aspect-[460/215] overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" data-alt="Retro modern video game launcher client UI mockup with holographic HUD badges and game library banner style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyPJVIhKukS64qgNwjKJ0caPNzZTifQdkXYc-9FYMgeY2_jJdqND7YJwGg_WWUjXpXCUO4D7X3emcw0YvvH8bz_U-HhadkeKBzHCagJrdjTUJW2njVzq-J76TcopvC7iIdp_abfXOpmfbdTVZdsgVwBuLmB9EaDPa5JHuL7zIw8SGKi4XMoXoj2gs3AP0pulfU0Lf10wmHwvG8A1cR9YFIKdIZl8b6gKPylo17e5Gs')"></div>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase backdrop-blur-md">
+              RELEASED v2.4
+            </div>
+<div class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-surface-container-lowest/80 text-primary font-label-sm text-label-sm font-bold">
+              5.0 ★
+            </div>
+</div>
+<div class="p-space-sm space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Arcade Web Launcher</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Static client-side gamified portfolio shell built with extreme performance scores and custom themes.
+            </p>
+<div class="flex flex-wrap gap-1 pt-1">
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Tailwind</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">Vanilla JS</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high rounded font-label-sm text-label-sm text-outline">GH Pages</span>
+</div>
+</div>
+</div>
+<div class="px-space-sm pb-space-sm pt-space-xs flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-fixed font-bold" href="#">
+<span class="material-symbols-outlined text-body-sm">check_circle</span> CURRENT APP
+          </a>
+<a class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-0.5" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-body-sm">code</span> SOURCE
+          </a>
+</div>
+</div>
+</div>
+<!-- View Full Library Footer Trigger -->
+<div class="mt-space-xl flex justify-center">
+<a class="inline-flex items-center gap-space-sm px-space-xl py-space-md rounded bg-surface-container-high hover:bg-surface-bright text-on-surface hover:text-primary font-headline-sm text-headline-sm uppercase tracking-wider transition-all duration-200 shadow-md" href="#">
+<span>VIEW FULL REPOSITORY CATALOGUE (12 TITLES)</span>
+<span class="material-symbols-outlined text-headline-sm">east</span>
+</a>
+</div>
+</section>
+<!-- Interactive Telemetry Graph Section -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-md w-full">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-2xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-md">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest">PERFORMANCE BENCHMARKS</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sub-Second Cold Starts & High Concurrency</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Pipelines engineered for real-world enterprise constraints: robust error handling, automated fallback LLM routes, and zero serverless runtime bloat.
+        </p>
+</div>
+<!-- Inline Telemetry SVG Visualizer Chart -->
+<div class="w-full md:w-auto flex-1 max-w-lg bg-surface-container-lowest p-space-sm rounded">
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm mb-2">
+<span>AI AGENT RESPONSE SPECTRUM (ms)</span>
+<span class="text-tertiary">AVG: 210ms</span>
+</div>
+<svg class="w-full h-24 overflow-visible" fill="none" viewbox="0 0 400 90">
+<!-- Background Grid Lines -->
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="2 2" x1="0" x2="400" y1="20" y2="20"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="2 2" x1="0" x2="400" y1="50" y2="50"></line>
+<line class="text-outline-variant/30" stroke="currentColor" stroke-dasharray="2 2" x1="0" x2="400" y1="80" y2="80"></line>
+<!-- Area Gradient -->
+<path class="text-primary-container/15" d="M0,75 Q 60,60 120,40 T 240,30 T 320,15 T 400,10 L 400,90 L 0,90 Z" fill="currentColor"></path>
+<!-- Smooth Telemetry Curve -->
+<path class="text-primary-container" d="M0,75 Q 60,60 120,40 T 240,30 T 320,15 T 400,10" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<!-- Active Target Marker -->
+<circle class="fill-tertiary animate-pulse" cx="320" cy="15" r="4"></circle>
+<text class="font-label-sm text-[9px] fill-tertiary font-bold" x="270" y="10">gpt-4o: 142ms</text>
+</svg>
+</div>
+</div>
+</section>
+<!-- LET'S CO-OP / Join Lobby Contact Teaser -->
+<section class="max-w-7xl mx-auto px-margin md:px-margin-desktop pt-space-xl pb-space-xl w-full">
+<div class="relative rounded-2xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest p-space-lg md:p-space-xl shadow-2xl overflow-hidden">
+<!-- Glow Accent Ring -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/20 rounded-full blur-[90px] pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
+<div class="lg:col-span-8 space-y-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-bold uppercase">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+            MULTIPLAYER LOBBY OPEN
+          </div>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-on-surface uppercase tracking-tight">
+            READY TO CO-OP ON YOUR NEXT SHIPMENT?
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Currently open to high-impact Senior AI Engineer roles, Azure cloud architecture consults, and complex generative tooling initiatives.
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
+<!-- Mailto CTA -->
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-headline-sm font-bold transition-all shadow-[0_0_16px_rgba(102,192,244,0.4)]" href="mailto:chaitanya@arcade.dev">
+<span class="material-symbols-outlined text-headline-sm">group_add</span>
+<span>JOIN LOBBY (SEND INVITE)</span>
+</a>
+<!-- Quick Copy Email Button -->
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-lowest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all shadow-sm" id="copy-email-btn" onclick="navigator.clipboard.writeText('chaitanya@arcade.dev'); this.querySelector('span:last-child').innerText = 'COPIED TO CLIPBOARD!';">
+<span class="material-symbols-outlined text-body-md text-tertiary">content_copy</span>
+<span>chaitanya@arcade.dev</span>
+</button>
+</div>
+</div>
+<!-- Social Badges Rail -->
+<div class="lg:col-span-4 flex flex-col space-y-space-sm bg-surface-container-lowest/80 p-space-md rounded-xl shadow-lg">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">DIRECT CHANNELS</span>
+<a class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" href="https://github.com" rel="noreferrer" target="_blank">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="font-headline-sm text-headline-sm">GITHUB</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">@chaitanya</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-bright text-on-surface transition-colors" href="https://linkedin.com" rel="noreferrer" target="_blank">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container">badge</span>
+<span class="font-headline-sm text-headline-sm">LINKEDIN</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">/in/chaitanya-ai</span>
+</a>
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container text-on-surface">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary">graphic_eq</span>
+<span class="font-headline-sm text-headline-sm">DISCORD</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">chaitanya#0001</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Keyboard Command Helper Floating Prompt -->
+<div class="hidden 2xl:flex fixed bottom-12 right-8 items-center gap-2 bg-surface-container-lowest/90 px-space-sm py-1.5 rounded-full shadow-2xl backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PRESS</span>
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">~</kbd>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FOR REPO DEV CONSOLE</span>
+</div>
+<script>
+    // Simple micro-interaction for copy feedback reset
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('mouseleave', () => {
+        setTimeout(() => {
+          const span = copyBtn.querySelector('span:last-child');
+          if (span) span.innerText = 'chaitanya@arcade.dev';
+        }, 1200);
+      });
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-sm shadow-[0_-1px_6px_rgba(0,0,0,0.5)]"><div class="max-w-7xl mx-auto px-margin-desktop flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md text-outline"><span class="flex items-center gap-space-xs text-tertiary"><span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>SYSTEM READY</span><span class="text-outline-variant">·</span><span>GH-PAGES BUILD v2.4</span><span class="text-outline-variant">·</span><span>100% STATIC</span><span class="text-outline-variant">·</span><span class="text-primary-container font-semibold">STEAM MODE ACTIVE</span></div><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">terminal</span><span>GITHUB</span></a><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">share</span><span>LINKEDIN</span></a><button class="hover:text-primary transition-colors flex items-center gap-space-xs" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="material-symbols-outlined text-body-md">north</span><span>TOP</span></button></div></div></footer></body></html>

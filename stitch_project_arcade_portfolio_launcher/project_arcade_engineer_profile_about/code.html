@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#191c23", "inverse-surface": "#e0e2ec", "on-surface": "#e0e2ec", "on-secondary-fixed-variant": "#00497b", "tertiary-fixed": "#c5f33a", "error": "#ffb4ab", "surface-dim": "#10131a", "surface-container": "#1d2027", "on-tertiary-container": "#3c4e00", "on-secondary-fixed": "#001d35", "primary": "#a1d9ff", "primary-fixed-dim": "#82cfff", "inverse-primary": "#00658d", "on-tertiary-fixed": "#161f00", "secondary-fixed": "#d0e4ff", "on-error": "#690005", "primary-fixed": "#c6e7ff", "secondary": "#9dcaff", "on-background": "#e0e2ec", "surface-bright": "#363941", "outline": "#89929a", "on-secondary-container": "#002e50", "on-primary-fixed": "#001e2d", "inverse-on-surface": "#2d3038", "on-error-container": "#ffdad6", "outline-variant": "#3f484f", "background": "#10131a", "secondary-container": "#0098f7", "surface-container-lowest": "#0b0e15", "surface-variant": "#32353c", "secondary-fixed-dim": "#9dcaff", "on-secondary": "#003257", "on-primary-container": "#004d6c", "tertiary-container": "#9bc500", "surface": "#10131a", "primary-container": "#66c0f4", "on-tertiary": "#283500", "error-container": "#93000a", "surface-tint": "#82cfff", "on-surface-variant": "#bfc8d0", "surface-container-highest": "#32353c", "tertiary": "#b5e227", "on-primary": "#00344b", "tertiary-fixed-dim": "#aad615", "surface-container-high": "#272a31", "on-primary-fixed-variant": "#004c6b", "on-tertiary-fixed-variant": "#3b4d00" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin": "1rem", "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "display-lg": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "label-lg": ["JetBrains Mono"], "body-lg": ["Inter"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Space Grotesk"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["JetBrains Mono"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="Project Arcade Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCEMGFV685mUVrnRQdAAQP-gkuY3z15F0g0W0Uuirz4tja69JeVlZAFgpBcDO8QuN3zwqGK6qOaVycyf-vWhhby4PQaYwk3dtw68daHWE21pYyGXx8IwRp5NiX1nRP8oybU--9019GvVgLEbufB_KoJWyhab9zF13-UYAv2mXDqbOsW6uuNbaMdh8DQHbA2s4oxRYcG-riZNBYUZrMe0vV78JjuGsdobq8VXBRiiNLYiA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">CHAITANYA.JS</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold mt-space-xs">PROJECT ARCADE</span></div></div><nav class="hidden lg:flex items-center gap-space-lg h-full" data-active-classes="text-primary-container border-b-2 border-primary-container font-headline-sm"><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="store" href="#">STORE</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="library" href="#">LIBRARY</a><a aria-current="page" class="h-full flex items-center px-space-xs transition-colors tracking-wide text-primary-container border-b-2 border-primary-container font-headline-sm" data-path="profile" href="#">PROFILE</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="co-op" href="#">CO-OP</a></nav><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-sm bg-surface-container-high px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-body-lg text-outline">search</span><span class="font-label-sm text-label-sm text-outline">LAUNCH COMMAND</span><kbd class="bg-surface-container-lowest px-space-xs py-0.5 rounded font-label-sm text-label-sm text-primary">⌘K</kbd></button><div class="hidden md:flex items-center bg-surface-container-high p-space-xs rounded"><span class="font-label-sm text-label-sm px-space-xs text-primary-container font-bold">STEAM</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">CYBER</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">XBOX</span></div><a class="hidden xl:flex items-center gap-space-xs bg-primary-container hover:bg-secondary-container text-on-primary-container px-space-md py-space-xs rounded font-headline-sm text-label-lg font-bold tracking-wide transition-all shadow-[0_0_12px_rgba(102,192,244,0.35)]" href="#"><span class="material-symbols-outlined text-body-lg">download</span><span>RESUME</span></a><div class="flex items-center gap-space-sm pl-space-xs"><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVAJLhEKPdcAkv_HqEE09-v5ZDXoh3XIs6X_ty0Ydq6vUHUqVNmNcof13h0g8gSU1H2jybFKMg-qOcT9L6ePfHaDHYzQFFNJRP_GFAPEeoLeVklA2Tt7Hn8Emc8fDJAmcTFU79czemHXWNLENEboVoLDKXZLQ3q38K1Kfp5ED3fEUXGLBN7pSyFPNbQMuLoKzEXIhcHTQBXznZOmz8RyJrxO2MH8b4PAcRZKcKQsAi"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span></div><div class="hidden 2xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-none">LVL 6</span><span class="font-label-sm text-label-sm text-tertiary leading-none mt-space-xs">ONLINE</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-6rem)]"><div class="flex flex-col w-full">
+<!-- AMBIENT SCANLINE & CYBER GLOW CANVAS -->
+<div class="relative w-full max-w-7xl mx-auto px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+<!-- 1. PLAYER IDENTITY HEADER CARD (STEAM RPG TACTICAL DOSSIER) -->
+<section class="relative bg-surface-container-low rounded-xl p-space-lg shadow-xl overflow-hidden">
+<!-- Background Cyber Aura -->
+<div class="absolute -top-32 -right-32 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-20 w-80 h-80 bg-tertiary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Top Telemetry Micro-Rail -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md text-on-surface-variant font-label-sm text-label-sm border-b border-surface-variant/40">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-bold tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            MATCHMAKING READY
+          </span>
+<span class="text-outline-variant">•</span>
+<span class="text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-body-sm">dns</span>
+            SERVER: AP-SOUTH-1 (BENGALURU)
+          </span>
+<span class="text-outline-variant">•</span>
+<span class="font-mono text-outline">PING: 14ms</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="text-outline">SECURITY ENCLAVE: ACTIVE</span>
+<span class="text-primary-container font-mono">STEAM ID: 7656119802492100</span>
+</div>
+</div>
+<!-- Main Profile Core -->
+<div class="pt-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Avatar + Level Badge Column -->
+<div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center lg:items-start gap-space-md">
+<div class="relative group">
+<!-- Ambient Hex Rim Backdrop -->
+<div class="w-36 h-36 rounded-xl bg-gradient-to-tr from-primary-container/40 via-surface-container-high to-tertiary/30 p-1 shadow-[0_0_25px_rgba(102,192,244,0.3)]">
+<div class="w-full h-full bg-surface-container-lowest rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic cybernetic developer avatar in tactical cyber techwear with glowing teal telemetry overlays, holographic interface reflections, neon rim lighting, dynamic atmospheric studio game aesthetic in dark slate and cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARJJGQ6_p5VbWwbZ2LAa6ZKHrrBY5muanWx0EqIqX5IiTz-r3aMeuoVesHcow6k4W-j5xQ9cvRT4cBcuzpXLi-LYcacv8Ed_xYzMbLrgV87HNFTXwZWvYxz0lJJyUYX0AxNmDT_lwMvWcCwstozzGwX19eYFK-LtrXJta1YIPZo5mPO8KT00eSfrxY366j-d_FS7aRCsynMkAPw519QyGBagxeItHQ-aAEcrlUpKhk"/>
+<!-- Scan Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<span class="absolute bottom-1 left-2 font-label-sm text-label-sm text-primary tracking-widest font-bold">CHAITANYA</span>
+</div>
+</div>
+<!-- Level 6 Hex Badge Float -->
+<div class="absolute -bottom-2 -right-2 bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container px-2.5 py-1 rounded-md shadow-lg flex items-center gap-1 font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span>LVL 6</span>
+</div>
+</div>
+<div class="flex flex-col text-center sm:text-left lg:text-left">
+<div class="flex items-center justify-center sm:justify-start gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-wide uppercase">CHAITANYA.JS</h1>
+<span class="material-symbols-outlined text-primary-container text-body-lg" title="Verified Staff Architect">verified</span>
+</div>
+<p class="font-label-md text-label-md text-tertiary uppercase tracking-widest font-semibold mt-0.5">MASTER ARCHITECT · CLOUD & AI</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-center sm:justify-start gap-1 mt-1">
+<span class="material-symbols-outlined text-body-sm text-outline">location_on</span>
+              Bengaluru, India (Server: AP-SOUTH)
+            </p>
+</div>
+</div>
+<!-- Bio + Real-Time Telemetry HUD -->
+<div class="lg:col-span-8 flex flex-col justify-between gap-space-md">
+<div class="bg-surface-container/60 rounded-lg p-space-md">
+<div class="flex items-center gap-2 mb-1 text-primary-container font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-body-md">terminal</span>
+<span>Primary Directives</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-snug">
+              Building Products, Automations & AI. High-performance software engineer shipping production enterprise LLM architectures, multi-tenant cloud backbones, and zero-touch workflows.
+            </p>
+</div>
+<!-- Stats HUD Quad -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="bg-surface-container-high/80 rounded-lg p-space-sm flex flex-col">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>RANK</span>
+<span class="material-symbols-outlined text-body-sm text-tertiary">military_tech</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">L6 STAFF</span>
+<span class="font-label-sm text-label-sm text-outline">Senior Architect</span>
+</div>
+<div class="bg-surface-container-high/80 rounded-lg p-space-sm flex flex-col">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>QUESTS</span>
+<span class="material-symbols-outlined text-body-sm text-primary">task_alt</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary-container mt-1">12 CLEARED</span>
+<span class="font-label-sm text-label-sm text-outline">Major Enterprise Ops</span>
+</div>
+<div class="bg-surface-container-high/80 rounded-lg p-space-sm flex flex-col">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>PLAYTIME</span>
+<span class="material-symbols-outlined text-body-sm text-tertiary-fixed">schedule</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">6+ YEARS</span>
+<span class="font-label-sm text-label-sm text-outline">Industry Active</span>
+</div>
+<div class="bg-surface-container-high/80 rounded-lg p-space-sm flex flex-col">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>MANA / REPO</span>
+<span class="material-symbols-outlined text-body-sm text-secondary">bolt</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-secondary mt-1">2,400+</span>
+<span class="font-label-sm text-label-sm text-outline">Git Commits / Yr</span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<a class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-primary-container hover:bg-secondary-container text-on-primary-container px-space-md py-space-sm rounded-lg font-headline-sm text-label-lg font-bold transition-all shadow-[0_0_15px_rgba(102,192,244,0.35)]" href="#coop-lobby">
+<span class="material-symbols-outlined text-body-lg">download</span>
+<span>DOWNLOAD RESUME (PDF)</span>
+</a>
+<a class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-space-sm rounded-lg font-headline-sm text-label-lg font-semibold transition-all" href="#coop-lobby">
+<span class="material-symbols-outlined text-body-lg text-tertiary">sports_esports</span>
+<span>JOIN CO-OP LOBBY</span>
+</a>
+<a class="flex items-center justify-center gap-2 bg-surface-container-high hover:bg-surface-bright text-outline hover:text-primary px-space-md py-space-sm rounded-lg font-label-sm text-label-sm transition-all" href="https://github.com" rel="noreferrer" target="_blank">
+<span class="material-symbols-outlined text-body-lg">star</span>
+<span>GITHUB PROFILE</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. CURRENT LOADOUT (BENTO TACTICAL DECK) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-headline-sm">military_tech</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">CURRENT LOADOUT</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase">EQUIPMENT & RUNTIME RIG</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-sm">
+<!-- Loadout Item 1 -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-bright transition-all group">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm">
+<span>SLOT 01 // IDE</span>
+<span class="material-symbols-outlined text-body-sm group-hover:text-primary-container transition-colors">code</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">VS Code</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Dark+ Neon Tactical Edition</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span>HYPER-OPTIMIZED</span>
+</div>
+</div>
+<!-- Loadout Item 2 -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-bright transition-all group">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm">
+<span>SLOT 02 // WEAPON</span>
+<span class="material-symbols-outlined text-body-sm group-hover:text-tertiary transition-colors">precision_manufacturing</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">TS & Python</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Dual-Wield Polyglot Engine</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>PRIMARY SYNTAX</span>
+</div>
+</div>
+<!-- Loadout Item 3 -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-bright transition-all group">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm">
+<span>SLOT 03 // CLOUD ENGINE</span>
+<span class="material-symbols-outlined text-body-sm group-hover:text-secondary transition-colors">cloud_sync</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">Microsoft Azure</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">App Service, Event Hubs, AI</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>PRODUCTION TIER</span>
+</div>
+</div>
+<!-- Loadout Item 4 -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-bright transition-all group">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm">
+<span>SLOT 04 // AI FAMILIAR</span>
+<span class="material-symbols-outlined text-body-sm group-hover:text-primary-container transition-colors">smart_toy</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">Claude 3.7 & GPT-4o</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">RAG Reasoning & Code Copilot</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>NEURAL ENHANCED</span>
+</div>
+</div>
+<!-- Loadout Item 5 -->
+<div class="bg-surface-container rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-bright transition-all group">
+<div class="flex items-center justify-between text-outline text-label-sm font-label-sm">
+<span>SLOT 05 // TERMINAL RIG</span>
+<span class="material-symbols-outlined text-body-sm group-hover:text-tertiary-fixed transition-colors">terminal</span>
+</div>
+<div class="my-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">Warp & Starship</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">ZSH Pipeline + Git Telemetry</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>LOW-LATENCY CLI</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. SKILL TREE (RPG CHARACTER PERK TREES) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-headline-sm">account_tree</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">MASTERY SKILL TREE</h2>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span class="text-tertiary">MAXED NODES: 13/16</span>
+<span>•</span>
+<span>ALLOCATION RATIO: 94%</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Branch 1: AI & Machine Learning -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-body-lg">neurology</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">AI & MACHINE LEARNING</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container font-mono">TREE A</span>
+</div>
+<!-- Perk 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Azure OpenAI & LLMs</span>
+<span class="text-primary-container font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container shadow-[0_0_8px_rgba(102,192,244,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">RAG Pipelines & Vector DBs</span>
+<span class="text-primary-container font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container shadow-[0_0_8px_rgba(102,192,244,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Prompt Engineering</span>
+<span class="text-primary-container font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container shadow-[0_0_8px_rgba(102,192,244,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">LangChain & Agents</span>
+<span class="text-primary font-mono">LVL 4/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+</div>
+<!-- Branch 2: Cloud & Architecture -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-body-lg">cloud_done</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">CLOUD & ARCHITECTURE</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container font-mono">TREE B</span>
+</div>
+<!-- Perk 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Microsoft Azure Platform</span>
+<span class="text-secondary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container shadow-[0_0_8px_rgba(0,152,247,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Serverless Functions</span>
+<span class="text-secondary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container shadow-[0_0_8px_rgba(0,152,247,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Docker & Containers</span>
+<span class="text-secondary font-mono">LVL 4/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+<!-- Perk 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">CI/CD & GitHub Actions</span>
+<span class="text-secondary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-sm bg-secondary-container shadow-[0_0_8px_rgba(0,152,247,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Branch 3: Frontend & UI -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-body-lg">devices</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">FRONTEND & UI</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">TREE C</span>
+</div>
+<!-- Perk 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">React 19 / Next.js</span>
+<span class="text-tertiary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary shadow-[0_0_8px_rgba(181,226,39,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">TypeScript Master</span>
+<span class="text-tertiary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary shadow-[0_0_8px_rgba(181,226,39,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Tailwind CSS & DS</span>
+<span class="text-tertiary font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary shadow-[0_0_8px_rgba(181,226,39,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">State / Telemetry Mesh</span>
+<span class="text-tertiary font-mono">LVL 4/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-tertiary"></div>
+<div class="h-2 flex-1 rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+</div>
+<!-- Branch 4: Automation & Data -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed text-body-lg">tune</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">AUTOMATION & DATA</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed font-mono">TREE D</span>
+</div>
+<!-- Perk 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Python Scripting & ETL</span>
+<span class="text-primary-fixed font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary shadow-[0_0_8px_rgba(161,217,255,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Power Platform / Automate</span>
+<span class="text-primary-fixed font-mono">LVL 5/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary shadow-[0_0_8px_rgba(161,217,255,0.6)]"></div>
+</div>
+</div>
+<!-- Perk 3 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">REST & GraphQL APIs</span>
+<span class="text-primary-fixed font-mono">LVL 4/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+<!-- Perk 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">Event Streaming / Webhooks</span>
+<span class="text-primary-fixed font-mono">LVL 4/5</span>
+</div>
+<div class="flex items-center gap-1">
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-primary"></div>
+<div class="h-2 flex-1 rounded-sm bg-surface-container-high"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. QUEST LOG (CAREER JOURNEY RPG TIMELINE) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-headline-sm">history_edu</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">CAMPAIGN QUEST LOG</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">PRIMARY MISSIONS TIMELINE</span>
+</div>
+<div class="relative flex flex-col gap-space-md pl-4 sm:pl-8 before:absolute before:left-1 sm:before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-surface-variant">
+<!-- Quest 1 (Active Campaign) -->
+<div class="relative bg-surface-container-low rounded-xl p-space-lg shadow-lg">
+<!-- Tracker Pin on Timeline -->
+<div class="absolute -left-[25px] sm:-left-[33px] top-6 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<div class="w-3 h-3 rounded-full bg-primary-container animate-ping"></div>
+<div class="absolute w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-space-xs border-b border-surface-variant/30">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-0.5 rounded bg-primary-container/20 text-primary-container font-label-sm text-label-sm font-bold tracking-wider">
+                [ACTIVE MAIN QUEST]
+              </span>
+<span class="font-label-sm text-label-sm text-outline font-mono">ID: QST-03-ENTERPRISE-AI</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">2023 — PRESENT</span>
+</div>
+<div class="mt-space-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Lead AI Solutions Architect</h3>
+<p class="font-label-md text-label-md text-primary font-mono">Enterprise AI Initiatives & Cloud Platform</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Commanded the rollout of multi-agent LLM systems, internal telemetry intelligence engines, and automated incident diagnosis platforms across Azure cloud ecosystems. Decreased mean time to resolution (MTTR) by 42% through self-healing automation workflows.
+            </p>
+<!-- Rewards & Loot Dropped -->
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">LOOT & STACK:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Azure OpenAI</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">LangChain</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Python ETL</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Vector Embeddings</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Next.js 14</span>
+</div>
+</div>
+</div>
+<!-- Quest 2 (Completed Campaign) -->
+<div class="relative bg-surface-container-low rounded-xl p-space-lg shadow-md">
+<div class="absolute -left-[25px] sm:-left-[33px] top-6 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-space-xs border-b border-surface-variant/30">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-sm text-label-sm font-bold tracking-wider">
+                [QUEST COMPLETED]
+              </span>
+<span class="font-label-sm text-label-sm text-outline font-mono">ID: QST-02-CLOUD-AUTO</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">2021 — 2023</span>
+</div>
+<div class="mt-space-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Senior Cloud Automation Engineer</h3>
+<p class="font-label-md text-label-md text-secondary font-mono">Cloud Ops & Infrastructure Engineering</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Architected serverless pipelines, microservice event queues, and automated tenant deployment systems. Eliminated 600+ manual sysadmin hours per quarter via zero-touch GitHub Actions and Azure Logic Apps integrations.
+            </p>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">LOOT & STACK:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Azure Functions</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Docker</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Terraform</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Power Automate</span>
+</div>
+</div>
+</div>
+<!-- Quest 3 (Completed Campaign) -->
+<div class="relative bg-surface-container-low rounded-xl p-space-lg shadow-md">
+<div class="absolute -left-[25px] sm:-left-[33px] top-6 w-5 h-5 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-outline"></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-space-xs border-b border-surface-variant/30">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-0.5 rounded bg-outline/15 text-outline font-label-sm text-label-sm font-bold tracking-wider">
+                [QUEST COMPLETED]
+              </span>
+<span class="font-label-sm text-label-sm text-outline font-mono">ID: QST-01-FULLSTACK</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">2019 — 2021</span>
+</div>
+<div class="mt-space-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Full-Stack Software Engineer</h3>
+<p class="font-label-md text-label-md text-outline font-mono">Product Studio & Web Systems</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Crafted resilient customer-facing web apps with high frame-rate interactive visualizations. Engineered Node.js microservices and REST APIs handling upwards of 12M monthly API calls with sub-80ms p95 latency.
+            </p>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">LOOT & STACK:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">React</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Node.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">TypeScript</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">PostgreSQL</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. PLAYER ACHIEVEMENTS (TROPHY ROOM) -->
+<section class="flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-headline-sm">military_tech</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">ACHIEVEMENT SHOWCASE</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Unlocked engineering trophies across production scale, reliability, and code throughput.</p>
+</div>
+<div class="flex flex-col gap-1.5 w-full md:w-72">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-bold">TROPHY PROGRESS</span>
+<span class="text-primary-container font-mono">9 OF 12 (75%)</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-tertiary w-3/4 rounded-full shadow-[0_0_10px_rgba(102,192,244,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- 6 Trophy Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Trophy 1: Legendary -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-tertiary shadow-[0_0_12px_rgba(181,226,39,0.3)]">
+<span class="material-symbols-outlined text-headline-sm">workspace_premium</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">99.99% Uptime Hero</span>
+<span class="px-2 py-0.5 rounded bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold shrink-0">LEGENDARY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Architected failover cluster surviving 3 region outages without customer data loss.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: OCT 2023</span>
+</div>
+</div>
+<!-- Trophy 2: Legendary -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary-container shadow-[0_0_12px_rgba(102,192,244,0.3)]">
+<span class="material-symbols-outlined text-headline-sm">psychology</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Neural Engine Pioneer</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container font-label-sm text-label-sm font-bold shrink-0">LEGENDARY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Deployed production RAG reasoning agent to 50,000+ enterprise active seats.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: FEB 2024</span>
+</div>
+</div>
+<!-- Trophy 3: Epic -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-secondary shadow-[0_0_12px_rgba(157,202,255,0.3)]">
+<span class="material-symbols-outlined text-headline-sm">speed</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Sub-100ms Maestro</span>
+<span class="px-2 py-0.5 rounded bg-secondary/20 text-secondary font-label-sm text-label-sm font-bold shrink-0">EPIC</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Slashed global edge API response latency from 450ms down to 82ms.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: AUG 2023</span>
+</div>
+</div>
+<!-- Trophy 4: Epic -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-secondary shadow-[0_0_12px_rgba(157,202,255,0.3)]">
+<span class="material-symbols-outlined text-headline-sm">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Automation Warlord</span>
+<span class="px-2 py-0.5 rounded bg-secondary/20 text-secondary font-label-sm text-label-sm font-bold shrink-0">EPIC</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configured 100+ zero-touch workflows saving 2,500 developer hours annually.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: MAY 2023</span>
+</div>
+</div>
+<!-- Trophy 5: Rare -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-headline-sm">star_half</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Open Source Contributor</span>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-bold shrink-0">RARE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Merged pull requests into core developer frameworks & developer tooling.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: NOV 2022</span>
+</div>
+</div>
+<!-- Trophy 6: Rare -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md hover:bg-surface-container transition-all group">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-headline-sm">diversity_3</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Squad Mentor</span>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-label-sm text-label-sm font-bold shrink-0">RARE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Guided 14 junior engineers to level up to mid/senior rank through active paired coding.</p>
+<span class="font-label-sm text-label-sm text-outline mt-2 font-mono">UNLOCKED: JAN 2023</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. LET'S CO-OP (MULTIPLAYER INVITE LOBBY / CONTACT SECTION) -->
+<section class="relative bg-surface-container-low rounded-xl p-space-lg shadow-xl overflow-hidden" id="coop-lobby">
+<!-- Glow Underlay -->
+<div class="absolute -top-24 right-0 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Invite Pitch -->
+<div class="lg:col-span-6 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-sm text-label-sm font-bold tracking-wider">
+              LOBBY STATUS: OPEN FOR MATCHES
+            </span>
+<span class="font-label-sm text-label-sm text-outline font-mono">SLOT 2/4</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface leading-tight">
+            Looking for a Senior AI & Cloud Engineer to join your party?
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Whether you are launching an LLM-native enterprise application, refactoring high-traffic cloud infrastructure, or orchestrating hyper-scalable automations, let's build together.
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<!-- Email Copy Chip -->
+<button class="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-on-surface px-space-md py-space-sm rounded-lg font-label-sm text-label-sm transition-all" id="copy-email-btn" onclick="navigator.clipboard.writeText('chaitanya.builds@gmail.com'); const el = document.getElementById('copy-label'); el.innerText = 'COPIED TO CLIPBOARD!'; setTimeout(() => { el.innerText = 'chaitanya.builds@gmail.com'; }, 2500);" type="button">
+<span class="material-symbols-outlined text-body-md text-primary">content_copy</span>
+<span class="font-mono" id="copy-label">chaitanya.builds@gmail.com</span>
+</button>
+<!-- Quick Resume Downloader -->
+<a class="flex items-center gap-2 bg-surface-container-high hover:bg-surface-bright text-outline hover:text-primary px-space-md py-space-sm rounded-lg font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined text-body-md">description</span>
+<span>CURRICULUM_VITAE.PDF</span>
+</a>
+</div>
+</div>
+<!-- Interactive Quick Ping Terminal Form -->
+<div class="lg:col-span-6 bg-surface-container rounded-xl p-space-md shadow-inner flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-body-md">send</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">TRANSMIT CO-OP PING</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">PORT: 8080 // SECURE</span>
+</div>
+<form class="flex flex-col gap-space-sm mt-space-xs" onsubmit="event.preventDefault(); const btn = document.getElementById('tx-btn'); btn.innerText = 'TRANSMISSION SENT!'; btn.classList.add('bg-tertiary', 'text-on-tertiary'); setTimeout(() => { btn.innerText = 'TRANSMIT SIGNAL'; btn.classList.remove('bg-tertiary', 'text-on-tertiary'); }, 3000);">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">CALLSIGN / NAME</label>
+<input class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-space-sm py-space-xs rounded focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-outline/50" placeholder="e.g. Commander Shepard" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">COMMS CHANNEL (EMAIL)</label>
+<input class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-space-sm py-space-xs rounded focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-outline/50" placeholder="contact@enterprise.com" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline">MISSION OBJECTIVE / MESSAGE</label>
+<textarea class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-space-sm py-space-xs rounded focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 resize-none" placeholder="Brief the project scope, timeline, stack, or open leadership roles..." required="" rows="3"></textarea>
+</div>
+<button class="w-full bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-lg font-bold py-space-sm rounded transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(102,192,244,0.3)] mt-space-xs" id="tx-btn" type="submit">
+<span class="material-symbols-outlined text-body-lg">satellite_alt</span>
+<span>TRANSMIT SIGNAL</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-sm shadow-[0_-1px_6px_rgba(0,0,0,0.5)]"><div class="max-w-7xl mx-auto px-margin-desktop flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md text-outline"><span class="flex items-center gap-space-xs text-tertiary"><span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>SYSTEM READY</span><span class="text-outline-variant">·</span><span>GH-PAGES BUILD v2.4</span><span class="text-outline-variant">·</span><span>100% STATIC</span><span class="text-outline-variant">·</span><span class="text-primary-container font-semibold">STEAM MODE ACTIVE</span></div><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">terminal</span><span>GITHUB</span></a><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">share</span><span>LINKEDIN</span></a><button class="hover:text-primary transition-colors flex items-center gap-space-xs" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="material-symbols-outlined text-body-md">north</span><span>TOP</span></button></div></div></footer></body></html>

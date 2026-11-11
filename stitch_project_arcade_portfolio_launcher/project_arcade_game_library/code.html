@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#191c23", "inverse-surface": "#e0e2ec", "on-surface": "#e0e2ec", "on-secondary-fixed-variant": "#00497b", "tertiary-fixed": "#c5f33a", "error": "#ffb4ab", "surface-dim": "#10131a", "surface-container": "#1d2027", "on-tertiary-container": "#3c4e00", "on-secondary-fixed": "#001d35", "primary": "#a1d9ff", "primary-fixed-dim": "#82cfff", "inverse-primary": "#00658d", "on-tertiary-fixed": "#161f00", "secondary-fixed": "#d0e4ff", "on-error": "#690005", "primary-fixed": "#c6e7ff", "secondary": "#9dcaff", "on-background": "#e0e2ec", "surface-bright": "#363941", "outline": "#89929a", "on-secondary-container": "#002e50", "on-primary-fixed": "#001e2d", "inverse-on-surface": "#2d3038", "on-error-container": "#ffdad6", "outline-variant": "#3f484f", "background": "#10131a", "secondary-container": "#0098f7", "surface-container-lowest": "#0b0e15", "surface-variant": "#32353c", "secondary-fixed-dim": "#9dcaff", "on-secondary": "#003257", "on-primary-container": "#004d6c", "tertiary-container": "#9bc500", "surface": "#10131a", "primary-container": "#66c0f4", "on-tertiary": "#283500", "error-container": "#93000a", "surface-tint": "#82cfff", "on-surface-variant": "#bfc8d0", "surface-container-highest": "#32353c", "tertiary": "#b5e227", "on-primary": "#00344b", "tertiary-fixed-dim": "#aad615", "surface-container-high": "#272a31", "on-primary-fixed-variant": "#004c6b", "on-tertiary-fixed-variant": "#3b4d00" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin": "1rem", "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-md": "1rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "display-lg": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-sm": ["Space Grotesk"], "label-lg": ["JetBrains Mono"], "body-lg": ["Inter"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Space Grotesk"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["JetBrains Mono"] }, "fontSize": { "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600"}], "label-lg": ["13px", {"lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500"}], "body-lg": ["16px", {"lineHeight": "26px", "fontWeight": "400"}], "label-md": ["11px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-margin-desktop flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md"><img alt="Project Arcade Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCEMGFV685mUVrnRQdAAQP-gkuY3z15F0g0W0Uuirz4tja69JeVlZAFgpBcDO8QuN3zwqGK6qOaVycyf-vWhhby4PQaYwk3dtw68daHWE21pYyGXx8IwRp5NiX1nRP8oybU--9019GvVgLEbufB_KoJWyhab9zF13-UYAv2mXDqbOsW6uuNbaMdh8DQHbA2s4oxRYcG-riZNBYUZrMe0vV78JjuGsdobq8VXBRiiNLYiA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface leading-none">CHAITANYA.JS</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-container font-semibold mt-space-xs">PROJECT ARCADE</span></div></div><nav class="hidden lg:flex items-center gap-space-lg h-full" data-active-classes="text-primary-container border-b-2 border-primary-container font-headline-sm"><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="store" href="#">STORE</a><a aria-current="page" class="h-full flex items-center px-space-xs transition-colors tracking-wide text-primary-container border-b-2 border-primary-container font-headline-sm" data-path="library" href="#">LIBRARY</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="profile" href="#">PROFILE</a><a class="h-full flex items-center px-space-xs font-headline-sm text-headline-sm text-on-surface-variant hover:text-on-surface transition-colors tracking-wide" data-path="co-op" href="#">CO-OP</a></nav><div class="flex items-center gap-space-md"><button class="hidden sm:flex items-center gap-space-sm bg-surface-container-high px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-body-lg text-outline">search</span><span class="font-label-sm text-label-sm text-outline">LAUNCH COMMAND</span><kbd class="bg-surface-container-lowest px-space-xs py-0.5 rounded font-label-sm text-label-sm text-primary">⌘K</kbd></button><div class="hidden md:flex items-center bg-surface-container-high p-space-xs rounded"><span class="font-label-sm text-label-sm px-space-xs text-primary-container font-bold">STEAM</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">CYBER</span><span class="font-label-sm text-label-sm px-space-xs text-outline hover:text-on-surface cursor-pointer">XBOX</span></div><a class="hidden xl:flex items-center gap-space-xs bg-primary-container hover:bg-secondary-container text-on-primary-container px-space-md py-space-xs rounded font-headline-sm text-label-lg font-bold tracking-wide transition-all shadow-[0_0_12px_rgba(102,192,244,0.35)]" href="#"><span class="material-symbols-outlined text-body-lg">download</span><span>RESUME</span></a><div class="flex items-center gap-space-sm pl-space-xs"><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVAJLhEKPdcAkv_HqEE09-v5ZDXoh3XIs6X_ty0Ydq6vUHUqVNmNcof13h0g8gSU1H2jybFKMg-qOcT9L6ePfHaDHYzQFFNJRP_GFAPEeoLeVklA2Tt7Hn8Emc8fDJAmcTFU79czemHXWNLENEboVoLDKXZLQ3q38K1Kfp5ED3fEUXGLBN7pSyFPNbQMuLoKzEXIhcHTQBXznZOmz8RyJrxO2MH8b4PAcRZKcKQsAi"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"></span></div><div class="hidden 2xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-none">LVL 6</span><span class="font-label-sm text-label-sm text-tertiary leading-none mt-space-xs">ONLINE</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-6rem)]"><div class="flex flex-col w-full">
+<!-- Steam Client Shell Sub-Header Bar (Telemetry & Session Bar) -->
+<section class="w-full bg-surface-container-lowest px-margin-desktop py-space-sm shadow-md">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-primary-container bg-surface-container-high px-space-sm py-0.5 rounded">
+<span class="material-symbols-outlined text-body-sm animate-pulse">sports_esports</span>
+<span>LIBRARY DECK</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant">/</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">ALL LOCAL & CLOUD TITLES</span>
+</div>
+<div class="flex items-center gap-space-lg font-label-sm text-label-sm text-outline">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-on-surface">12 INSTALLED</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs text-outline">
+<span class="material-symbols-outlined text-body-sm">cloud_sync</span>
+<span>CLOUD SYNCED 100%</span>
+</div>
+<div class="hidden md:flex items-center gap-space-xs text-outline">
+<span class="material-symbols-outlined text-body-sm">memory</span>
+<span>DEV RUNTIME: 2,840 TOTAL HRS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Steam Client Split View Container -->
+<div class="w-full max-w-7xl mx-auto px-margin-desktop py-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+<!-- LEFT SIDEBAR: Library Filters & Index (~280px equivalent in 12-col) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-lg">
+<!-- Search Input -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left- space-sm top-1/2 -translate-y-1/2 text-body-md text-outline">search</span>
+<input class="w-full pl-9 pr-space-md py-space-xs bg-surface-container-lowest text-on-surface rounded font-label-sm text-label-sm outline-none placeholder:text-outline focus:bg-surface-container-high transition-colors" id="librarySearchInput" placeholder="Filter library... (press /)" type="text"/>
+</div>
+<!-- Collections Category Filter -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between px-space-xs py-space-xs">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold">COLLECTIONS</span>
+<span class="font-label-sm text-label-sm text-outline-variant">6</span>
+</div>
+<nav class="flex flex-col gap-0.5" id="collectionsNav">
+<button class="collection-btn active flex items-center justify-between px-space-sm py-space-xs rounded bg-surface-container text-primary-container font-headline-sm text-headline-sm transition-all text-left" data-collection="all" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">sports_esports</span>
+<span>All Games</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary-container font-bold px-1.5 py-0.5 rounded bg-surface-container-high">12</span>
+</button>
+<button class="collection-btn flex items-center justify-between px-space-sm py-space-xs rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all text-left" data-collection="ai" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">smart_toy</span>
+<span>AI & LLM Systems</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">5</span>
+</button>
+<button class="collection-btn flex items-center justify-between px-space-sm py-space-xs rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all text-left" data-collection="automation" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">bolt</span>
+<span>Automation & Workflows</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">4</span>
+</button>
+<button class="collection-btn flex items-center justify-between px-space-sm py-space-xs rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all text-left" data-collection="cloud" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">cloud</span>
+<span>Cloud & Azure Infra</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">6</span>
+</button>
+<button class="collection-btn flex items-center justify-between px-space-sm py-space-xs rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all text-left" data-collection="web" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">language</span>
+<span>Web Applications</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">7</span>
+</button>
+<button class="collection-btn flex items-center justify-between px-space-sm py-space-xs rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-all text-left" data-collection="tools" type="button">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-body-md">build</span>
+<span>Developer Tools</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">3</span>
+</button>
+</nav>
+</div>
+<!-- STATUS Checkbox Filter -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold px-space-xs">DEPLOY STATUS</span>
+<div class="flex flex-col gap-1 px-space-xs">
+<label class="flex items-center justify-between text-on-surface-variant hover:text-on-surface font-label-md text-label-md cursor-pointer select-none py-0.5">
+<div class="flex items-center gap-space-xs">
+<input checked="" class="accent-primary-container rounded cursor-pointer w-3.5 h-3.5" data-filter-status="released" type="checkbox"/>
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Released
+                </span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">8</span>
+</label>
+<label class="flex items-center justify-between text-on-surface-variant hover:text-on-surface font-label-md text-label-md cursor-pointer select-none py-0.5">
+<div class="flex items-center gap-space-xs">
+<input class="accent-primary-container rounded cursor-pointer w-3.5 h-3.5" data-filter-status="early-access" type="checkbox"/>
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                  Early Access
+                </span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">2</span>
+</label>
+<label class="flex items-center justify-between text-on-surface-variant hover:text-on-surface font-label-md text-label-md cursor-pointer select-none py-0.5">
+<div class="flex items-center gap-space-xs">
+<input class="accent-primary-container rounded cursor-pointer w-3.5 h-3.5" data-filter-status="in-dev" type="checkbox"/>
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  In Development
+                </span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">1</span>
+</label>
+<label class="flex items-center justify-between text-on-surface-variant hover:text-on-surface font-label-md text-label-md cursor-pointer select-none py-0.5">
+<div class="flex items-center gap-space-xs">
+<input class="accent-primary-container rounded cursor-pointer w-3.5 h-3.5" data-filter-status="enterprise-nda" type="checkbox"/>
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  Enterprise NDA
+                </span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">1</span>
+</label>
+</div>
+</div>
+<!-- TECH STACK Multi-Select Tags -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm tracking-widest text-outline uppercase font-bold px-space-xs">TECH MATRIX</span>
+<div class="flex flex-wrap gap-1.5 px-space-xs" id="techStackTags">
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="azure" type="button">Azure</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="openai" type="button">OpenAI</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="python" type="button">Python</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="react" type="button">React</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="typescript" type="button">TypeScript</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="nextjs" type="button">Next.js</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="powerplatform" type="button">Power Platform</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="tailwind" type="button">Tailwind</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="docker" type="button">Docker</button>
+<button class="tech-tag font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary transition-all" data-tag="graphql" type="button">GraphQL</button>
+</div>
+</div>
+<!-- CLEAR ALL FILTERS Button -->
+<button class="mt-space-xs w-full py-space-xs px-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface-variant hover:text-primary rounded font-label-sm text-label-sm tracking-wider uppercase flex items-center justify-center gap-space-xs transition-colors" id="clearFiltersBtn" type="button">
+<span class="material-symbols-outlined text-body-sm">filter_alt_off</span>
+<span>CLEAR ALL FILTERS</span>
+</button>
+</aside>
+<!-- RIGHT PANEL: Main Game Library View Area -->
+<main class="lg:col-span-9 flex flex-col gap-space-md">
+<!-- Top Control & Sort Toolbar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-low p-space-sm px-space-md rounded-xl shadow-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm font-bold text-primary tracking-widest uppercase" id="resultsCounter">
+              SHOWING 12 OF 12 GAMES
+            </span>
+<div class="flex items-center gap-1.5" id="activeFilterPills">
+<span class="flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant">
+<span>Collection: All</span>
+<button class="hover:text-primary" onclick="resetActiveCollection()" type="button"><span class="material-symbols-outlined text-body-sm">close</span></button>
+</span>
+<span class="flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant">
+<span>Status: Any</span>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md justify-between sm:justify-end">
+<!-- Sort dropdown -->
+<div class="flex items-center gap-space-xs">
+<label class="font-label-sm text-label-sm text-outline uppercase hidden md:inline" for="librarySortSelect">SORT BY:</label>
+<select class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded font-label-sm text-label-sm outline-none cursor-pointer hover:bg-surface-container-high" id="librarySortSelect">
+<option value="featured">FEATURED</option>
+<option value="newest">NEWEST</option>
+<option value="impact">IMPACT SCORE</option>
+<option value="playtime">PLAYTIME (DEV)</option>
+<option value="alpha">A — Z</option>
+</select>
+</div>
+<!-- View toggle icons -->
+<div class="flex items-center bg-surface-container-lowest p-0.5 rounded">
+<button class="p-1.5 rounded bg-surface-container-high text-primary-container transition-colors" id="viewGridBtn" title="Grid View" type="button">
+<span class="material-symbols-outlined text-body-md">grid_view</span>
+</button>
+<button class="p-1.5 rounded text-outline hover:text-on-surface transition-colors" id="viewListBtn" title="List View" type="button">
+<span class="material-symbols-outlined text-body-md">format_list_bulleted</span>
+</button>
+<button class="p-1.5 rounded text-outline hover:text-on-surface transition-colors" id="viewCompactBtn" title="Compact Capsules" type="button">
+<span class="material-symbols-outlined text-body-md">view_agenda</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 12-Card Dynamic Steam Capsule Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-desktop" id="gamesGridContainer">
+<!-- Card 1: Legendary / AI & LLM Systems -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="ai" data-date="2025-01" data-impact="5.0" data-playtime="410" data-status="released" data-title="NeuralOrchestrator v2">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic neon holographic interface displaying neural network flow graphs with glowing cyan and electric lime synapse vectors against a dark industrial server bay, rendered in hyper-sharp digital tactical game art style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-itMRezfRTV0zrgU-_dabzVy6Dvt-TL17VWjIMYkVOcJ1ZnWs0f_BGfzhstvJMQbKSNTGvumpE39GWEz0ENzJcqk3UX5iOObO-w-JfBk0If2G1Y1XNZYnOjthYcB7nHCeVCN-5JGAiaxTD3es6eAeeI61qVddXVA_w1EY3JANovG-BcZR5yxS2dqYgO6xvc-fRw4ca4jmQazu9M-URiU1sOHIWu7UUKx7GAtg7MmG')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>5.0</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>JAN 2025 – MAR 2025</span>
+<span class="text-primary-container font-bold">v2.0</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">NeuralOrchestrator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Autonomous multi-agent copilot routing high-throughput inference chains across enterprise vector stores.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>410 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">OpenAI · Next.js</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Cloud Infra / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="cloud" data-date="2024-11" data-impact="4.9" data-playtime="340" data-status="released" data-title="AetherCloud Kubernetes Mesh">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Atmospheric isometric 3D render of decentralized cloud datacenter clusters connected by glowing azure fiber optic rings, subtle atmospheric volumetric fog, dark sci-fi launcher banner art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJudxfe7uK3idWtq1JR0SI08yGW3r2t8QR737WYxodi76G8HHSI38yQ7iUOsyHZISGmcdqm9E7iChHKdl3x9PQLX7Y_3V5zls6Gh74VdVjbOR7ycBlkEAu2gbz0TxESPbV92nx3PIK5IQqDqxh2-IIEdQTiV9MXR3FrfPNfHCVjy2LUNnngC6tY0xGTyaq7xRIbE3wYPAOr09oOD-UnvNyiWiYPHn8vigTYf9FEUQA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>OCT 2024 – DEC 2024</span>
+<span class="text-primary-container font-bold">v3.4</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">AetherCloud Mesh</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Multi-region Azure Kubernetes ingress controller with automated Canary rollouts and BGP failover.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>340 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Azure · Docker</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Web Apps / Early Access -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="web" data-date="2025-02" data-impact="4.8" data-playtime="290" data-status="early-access" data-title="PixelForge Canvas Studio">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Digital web-based 3D workspace graphic showing reactive geometric nodes, glowing wireframes on dark glass canvas, vibrant electric cyan spotlights, tactical creative software aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApCvm116g-rd3_MHQBBq5IyxWthC6m-E8X2eh6BZN336-EvOtu4YzynwMQ56_rR49QDE2rNNuD7Jh1kVu4NzPCTTh967_xIT3nIjkvQBEM7fhSNDbMgAZqhGu6-boGh3F9-TgxDuqzlEuOcNBs2vOy7XyMMjjlIVVimB8wDNz9IaF_GfTEEi1zlMwl3smqs3v74rN65nvoSNqyR8G_Vawc5u1rXzOt-gzzHpqyKRGU')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.8</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary-container/20 text-primary-container">
+                  EARLY ACCESS
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>FEB 2025 – PRESENT</span>
+<span class="text-primary-container font-bold">v0.9-beta</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">PixelForge Studio</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Browser-native WebGL sprite generator and animation matrix with real-time layer shader compositing.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>290 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">React · TypeScript</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4: Automation & Workflows / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="automation" data-date="2024-09" data-impact="4.7" data-playtime="210" data-status="released" data-title="SentinelFlow CI/CD Bot">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract mechanical pipeline glowing with electric blue signals, laser sensors scanning code packets on a conveyor belt in a tactical cyber factory, sleek metallic surfaces." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8A6ueJX6rAYB6ysLPscplOApY8GfwhEvOzAcI5wF2J5Y34ujW0-AnTaNqrMHXGGp0jjxUYsG4l2X2BxiSQCR6LWc9J37B4fTs8p-dOc7NcGiNau6Y2634NnOzO-T4yD9Bi2ZohkiRApgojiZSRuVB0ms7GsT9Hxwcfn6xVP7to6r_IR9MlhLaJPzXLwsWgp1Tg7bMroPXm5-GSBssQO1gh70NoDUsTd_NVi6KXA03')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.7</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>AUG 2024 – OCT 2024</span>
+<span class="text-primary-container font-bold">v1.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">SentinelFlow CI/CD</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Self-healing GitHub Actions orchestration bot that detects broken deployments and reverts via zero-downtime Blue/Green switches.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>210 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Python · Docker</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5: AI & LLM Systems / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="ai" data-date="2025-01" data-impact="5.0" data-playtime="380" data-status="released" data-title="ChromaGraph RAG Engine">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="3D knowledge graph constellation visualization, luminous multi-colored data nodes linked by light filaments inside a deep space cyber void, pristine technical game art aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTjeFI_t_FmGZA2ztP40TwBps7Kpg_mqyNxcZ4FQQ53bppVEoT6LHAz10gjasMFEiYS4r9iIZKB4bQeDXLDw1pMcu8b3ONmcFtBEVEc-8xdsitMNe1npr122xe-HBWM-5x8SyoM6n4pwLbORHoNrOwkgfV7Lg3txFjW5jEC2ASYfnuuRvSJRi2d2bYfY66jan-kYuNvLxQgHWycmwaiQoZjHG-SJHaa6YGepeNeEI8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>5.0</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>NOV 2024 – JAN 2025</span>
+<span class="text-primary-container font-bold">v2.1</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">ChromaGraph RAG</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Graph neural network hybrid with Milvus vector search delivering sub-15ms semantic document lookups.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>380 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Python · GraphQL</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 6: Developer Tools / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="tools" data-date="2024-07" data-impact="4.6" data-playtime="160" data-status="released" data-title="OmniCLI Terminal Toolkit">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Monochromatic terminal emulator on a curved CRT display showing hyper-fast compilation logs, neon lime green text against deep void black, retro-futuristic arcade hacker mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8GYYMLA7vnpd5Xc5OevKbYYVPLomuA2ZtwvFSPvhttyrvk4MYBx8b83cP9-Rl9HapWlVvd9YFXO4EnKvXuIotVi7bN38RqG6_M8uljTr63gURvrmxMbnW6bSVkH6fWSsQb36-G70bmnMNP6m864YMHaXaWXy9n5ZNSe-G0_tUiaJTcPed-INfZb0MFNLmoQJ7Ps5oaHY4t0AdW6eGGnhFchHiSF1paaS8PXvpF3qE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.6</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>JUN 2024 – AUG 2024</span>
+<span class="text-primary-container font-bold">v1.4</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">OmniCLI Shell</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Rust-compiled cross-platform command line suite for instant local microservice mocking and DNS proxying.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>160 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">TypeScript · Docker</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 7: Cloud & Azure Infra / Enterprise NDA -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="cloud" data-date="2024-05" data-impact="4.9" data-playtime="520" data-status="enterprise-nda" data-title="FortressCore FinTech Gateway">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Tactical biometric vault door with illuminated digital cipher locks and gold cryptographic circuit traces, industrial dark steel aesthetic with steam vents and warning indicators." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvPj88QuUfwsoQj7tzGPxjn1Y1WJeXAve5Lc4cVOQraANmtUxvGP6feiDTn85KhqAZ_zLh_OtNXDcXNfcm-IJQnNF-kXOAFjB0-wjUjr93fO8SDK0pd0FLpZUVvZiNrPQYvtS7aja80mhnaha5RL6cfHpVZEiId_2pWsPNBMqgQPg-0gV2TxOLBdYQXomj3fzrJgBHbdKMAngqmZdkkQFEyMOn-luYu09qjLz2WVG-')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant">
+                  ENTERPRISE NDA
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>JAN 2024 – MAY 2024</span>
+<span class="text-primary-container font-bold">LTS</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">FortressCore Banking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">High-security payment ingestion engine running PCI-DSS Tier-1 compliance under confidential computing enclaves.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>520 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Azure · Power Platform</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-surface-container-high hover:bg-surface-bright text-on-surface font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">lock</span>
+<span>RESTRICTED</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 8: Automation / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="automation" data-date="2024-08" data-impact="4.5" data-playtime="190" data-status="released" data-title="SyncForge ERP Integrator">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Intricate gear-work constructed of glowing glass and electric cyan energy pulses running sync operations between two holographic cubes, gaming inventory art style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAObf7MSct6_s4rqd0z-dm48FahZwyYJA6tCHhkEYj3EsZ4J-ry-mKIwETz1fqweTTKW3kT5_l2XS1Qicwu6BUi8_IK6LO3467AcV-BzTRfRCg9IcySABe1TUILp8_keVC8eaPWD3LRLvMuQB4cwdpDhSqG-1CpKxWRU1jVwAat6bzq7OoOpBHiJr2w0X-nSduaTIl4pNIZuUO2GKMoS0AiUZNOrvef_1bd7D0uyzo4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.5</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>JUN 2024 – AUG 2024</span>
+<span class="text-primary-container font-bold">v1.2</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">SyncForge ERP</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Real-time bi-directional sync hub bridging Microsoft Power Automate with custom NetSuite webhooks.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>190 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Power Platform · Python</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 9: Web Applications / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="web" data-date="2024-10" data-impact="4.8" data-playtime="270" data-status="released" data-title="PulseTelemetry Dashboard">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Sci-fi control room multi-display heads up telemetry radar dashboard with live heatmaps and particle graphs, neon cyan and midnight obsidian palette, cinematic shooter UI style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFQaVp7_t3jGHU3NdYQ5AZ22VG-o07MoIWblzdsi3aB1BPPwHb_VKIA__4hecGS4rcV6R3M3IhpwenHoDo1W1Wf9M3WVOkvuBIa_0MKmpeexXVPrInQQ4hV9G-kH-BqY5UIQQWBc4mS858pIKefUuZTk0-3DOggNjf7YvEcWongCYe1Smz13pUZmBGpWT-YCeGAQorpKLO2m1Ab0WYUxgZjQVmBPceL0gnbVkzuYv4')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.8</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>SEP 2024 – OCT 2024</span>
+<span class="text-primary-container font-bold">v2.4</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">PulseTelemetry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Streaming real-time metric observatory visualising 50,000 live websocket clients with dynamic threshold alerts.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>270 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">React · Tailwind</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 10: Developer Tools / Released -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="tools" data-date="2024-06" data-impact="4.7" data-playtime="150" data-status="released" data-title="KubeLens Profiler">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Digital microscope HUD inspecting holographic code blocks, scanning beam projecting cyan target rings over miniature server modules, crisp clean gaming art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDb7o3ZVp2TDegCRGoTYJmpfK98OlTqWBC3CtsPwp1Pz-p47QNICms2U-hCjppj1Nuy-9NMKBfQ8HLUceUvojB_7kEuKiwUeiCXvDFXnl9nZS14OK4mCJ-o6nUzepF0JdGjmXrq7oHmwPRcKpS1Lry5-5IxUNRgtxiHhcbFO9Fs09Lm7B3riwDrrTQvg_ga4k61LFKFRNlvTpEpRHkhGGAcNR3uqdEBDGXikL0LW_I')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.7</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-tertiary/20 text-tertiary">
+                  RELEASED
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>APR 2024 – JUN 2024</span>
+<span class="text-primary-container font-bold">v1.1</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">KubeLens Profiler</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Lightweight memory heap scanner for containerized Node.js runtimes with automatic flamegraph generation.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>150 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">TypeScript · Docker</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 11: In Development / AI & LLM Systems -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="ai" data-date="2025-03" data-impact="4.9" data-playtime="120" data-status="in-dev" data-title="SynapseOS Agent Kernel">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Digital bio-mechanical human head silhouette constructed of neon blue fiber optic conduits and crystalline processors, floating inside an anti-gravity chamber, AAA video game cover art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-idT1CMuS7_um4TcmcTYCYuPTNZ8wNTDZA0PFGCJZ5dnETsT_LdjVhGaIy0P8XYVpB-j-02SnZQaTf1xT3HuxFHmVOo-qwcqiXl9n3n-8Bjk7Exxep0wZbqpW34Llb5ljf05ZG4rFQ_LQwqTkdCM2BYOoycdQEwryNK0OomJYRHca9YNJ0uxOFk0wMz1U55STZ62meOGBJJOh9CnyFduePcnU5IL0PMYNtAtnb-vS')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-secondary/20 text-secondary">
+                  IN DEVELOPMENT
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>MAR 2025 – FUTURE</span>
+<span class="text-primary-container font-bold">v0.3-alpha</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">SynapseOS Kernel</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Deterministic event-driven execution kernel allowing autonomous agentic swarms to self-correct during runtime.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>120 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Python · OpenAI</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">terminal</span>
+<span>DEV REPO</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 12: Web Applications / Early Access -->
+<article class="game-capsule group flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:translate-y-[-2px] transition-all" data-collection="web" data-date="2024-12" data-impact="4.6" data-playtime="230" data-status="early-access" data-title="BeaconPay Cryptographic POS">
+<div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic cybernetic payment terminal hovering on dark metallic pedestal, laser emitter scanning payment credentials with electric lime confirmation halo, video game storefront art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDt-Gi0Paa_RzSmYaoyphetGHLN1JUNjCMA0rivNPSkp1B-Yb75afs-yZheeVvHxSa-UPr2HS-imcV5fiO2ohb-LaI7R4z40YZg-4YxJZQSMOr2GioOPSXyvA7C9jrrwXLzp57kpd-RnqfNs3n8SP7YqX6y08MCMRImwneecV6QKN1A78CbjEOIVcL7KDgD6Ib2QtCcA5asULeiRN6zwqdb4xUmV_cZ0S1y5CIM8NiR')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
+<div class="absolute top-space-xs right-space-xs flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.6</span>
+</div>
+<div class="absolute bottom-space-xs left-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-primary-container/20 text-primary-container">
+                  EARLY ACCESS
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>DEC 2024 – PRESENT</span>
+<span class="text-primary-container font-bold">v0.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">BeaconPay POS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Zero-knowledge offline transaction ledger with QR proximity handshakes built for mobile browser webviews.</p>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm">schedule</span>230 hrs dev</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-mono">Next.js · Tailwind</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 px-space-sm bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-md font-bold rounded flex items-center justify-center gap-1 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-body-md">play_arrow</span>
+<span>LAUNCH</span>
+</button>
+<button class="p-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded transition-colors" title="View Architecture Specs" type="button">
+<span class="material-symbols-outlined text-body-md">info</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State Fallback (Hidden by default, shown via filter logic) -->
+<div class="hidden flex-col items-center justify-center py-space-xl px-space-md bg-surface-container-low rounded-xl text-center shadow-lg" id="emptyStateNotice">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-space-md text-outline">
+<span class="material-symbols-outlined text-display-lg">search_off</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">NO GAMES MATCH YOUR CRITERIA</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs mb-space-lg">
+            Your current telemetry query yielded zero active repositories. Try modifying your search parameters or clearing filters.
+          </p>
+<button class="py-space-xs px-space-lg bg-primary-container hover:bg-secondary-container text-on-primary-container font-headline-sm text-label-lg font-bold rounded shadow-md transition-all flex items-center gap-space-xs" onclick="resetAllLibraryFilters()" type="button">
+<span class="material-symbols-outlined text-body-md">refresh</span>
+<span>RESET ALL FILTERS</span>
+</button>
+</div>
+<!-- Telemetry Bottom Shelf Stats -->
+<div class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl mt-space-xs shadow-md">
+<div class="flex items-center gap-space-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">LATEST DEPLOYMENT</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">March 2025 (v2.0.4)</span>
+</div>
+<div class="hidden sm:flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">TOTAL CODEBASE WEIGHT</span>
+<span class="font-headline-sm text-headline-sm text-primary">1.4 GB Compressed</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="text-tertiary flex items-center gap-1 font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+              ALL SERVICES NOMINAL
+            </span>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Interactive filter and search state
+    let activeCollection = 'all';
+    let searchQuery = '';
+    let selectedTags = new Set();
+    let selectedStatuses = new Set(['released', 'early-access', 'in-dev', 'enterprise-nda']);
+
+    const searchInput = document.getElementById('librarySearchInput');
+    const collectionButtons = document.querySelectorAll('.collection-btn');
+    const statusCheckboxes = document.querySelectorAll('input[data-filter-status]');
+    const techTags = document.querySelectorAll('.tech-tag');
+    const clearBtn = document.getElementById('clearFiltersBtn');
+    const sortSelect = document.getElementById('librarySortSelect');
+    const capsules = Array.from(document.querySelectorAll('.game-capsule'));
+    const container = document.getElementById('gamesGridContainer');
+    const emptyState = document.getElementById('emptyStateNotice');
+    const resultsCounter = document.getElementById('resultsCounter');
+
+    // Filter Logic
+    function applyFilters() {
+      let visibleCount = 0;
+
+      capsules.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const collection = card.getAttribute('data-collection');
+        const status = card.getAttribute('data-status');
+        const cardText = card.innerText.toLowerCase();
+
+        // 1. Text Search
+        const matchesSearch = !searchQuery || title.includes(searchQuery) || cardText.includes(searchQuery);
+
+        // 2. Collection
+        const matchesCollection = (activeCollection === 'all') || (collection === activeCollection);
+
+        // 3. Status
+        const matchesStatus = selectedStatuses.has(status);
+
+        // 4. Tags
+        let matchesTags = true;
+        if (selectedTags.size > 0) {
+          matchesTags = Array.from(selectedTags).every(tag => cardText.includes(tag.toLowerCase()));
+        }
+
+        if (matchesSearch && matchesCollection && matchesStatus && matchesTags) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      resultsCounter.textContent = `SHOWING ${visibleCount} OF ${capsules.length} GAMES`;
+
+      if (visibleCount === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        container.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    // Sort Logic
+    function applySort(criteria) {
+      const sorted = [...capsules].sort((a, b) => {
+        if (criteria === 'impact') {
+          return parseFloat(b.getAttribute('data-impact')) - parseFloat(a.getAttribute('data-impact'));
+        } else if (criteria === 'playtime') {
+          return parseInt(b.getAttribute('data-playtime'), 10) - parseInt(a.getAttribute('data-playtime'), 10);
+        } else if (criteria === 'newest') {
+          return (b.getAttribute('data-date') || '').localeCompare(a.getAttribute('data-date') || '');
+        } else if (criteria === 'alpha') {
+          return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+        }
+        return 0; // Default: Featured original markup order
+      });
+
+      sorted.forEach(card => container.appendChild(card));
+    }
+
+    // Keyboard shortcut listener ('/' to focus search)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Search Input Listener
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      applyFilters();
+    });
+
+    // Collection Click Listeners
+    collectionButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        collectionButtons.forEach(b => {
+          b.classList.remove('active', 'bg-surface-container', 'text-primary-container');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('active', 'bg-surface-container', 'text-primary-container');
+        btn.classList.remove('text-on-surface-variant');
+        activeCollection = btn.getAttribute('data-collection');
+        applyFilters();
+      });
+    });
+
+    // Status Checkbox Listeners
+    statusCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        selectedStatuses.clear();
+        statusCheckboxes.forEach(box => {
+          if (box.checked) {
+            selectedStatuses.add(box.getAttribute('data-filter-status'));
+          }
+        });
+        applyFilters();
+      });
+    });
+
+    // Tech Tags Listeners
+    techTags.forEach(tagBtn => {
+      tagBtn.addEventListener('click', () => {
+        const tag = tagBtn.getAttribute('data-tag');
+        if (selectedTags.has(tag)) {
+          selectedTags.delete(tag);
+          tagBtn.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+          tagBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        } else {
+          selectedTags.add(tag);
+          tagBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+          tagBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        }
+        applyFilters();
+      });
+    });
+
+    // Sort Dropdown Listener
+    sortSelect.addEventListener('change', (e) => {
+      applySort(e.target.value);
+    });
+
+    // Reset Function
+    window.resetAllLibraryFilters = function() {
+      searchQuery = '';
+      searchInput.value = '';
+      activeCollection = 'all';
+      selectedTags.clear();
+      selectedStatuses = new Set(['released', 'early-access', 'in-dev', 'enterprise-nda']);
+
+      collectionButtons.forEach((b, i) => {
+        if (i === 0) {
+          b.classList.add('active', 'bg-surface-container', 'text-primary-container');
+          b.classList.remove('text-on-surface-variant');
+        } else {
+          b.classList.remove('active', 'bg-surface-container', 'text-primary-container');
+          b.classList.add('text-on-surface-variant');
+        }
+      });
+
+      statusCheckboxes.forEach(cb => { cb.checked = true; });
+      techTags.forEach(t => {
+        t.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        t.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+
+      sortSelect.value = 'featured';
+      applySort('featured');
+      applyFilters();
+    };
+
+    window.resetActiveCollection = function() {
+      const allBtn = document.querySelector('[data-collection="all"]');
+      if (allBtn) allBtn.click();
+    };
+
+    clearBtn.addEventListener('click', window.resetAllLibraryFilters);
+
+    // View Mode Toggle (Grid vs List vs Compact layout adjustments)
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    const viewCompactBtn = document.getElementById('viewCompactBtn');
+
+    function setActiveViewBtn(active) {
+      [viewGridBtn, viewListBtn, viewCompactBtn].forEach(b => {
+        b.classList.remove('bg-surface-container-high', 'text-primary-container');
+        b.classList.add('text-outline');
+      });
+      active.classList.add('bg-surface-container-high', 'text-primary-container');
+      active.classList.remove('text-outline');
+    }
+
+    viewGridBtn.addEventListener('click', () => {
+      setActiveViewBtn(viewGridBtn);
+      container.className = "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-desktop";
+    });
+
+    viewListBtn.addEventListener('click', () => {
+      setActiveViewBtn(viewListBtn);
+      container.className = "grid grid-cols-1 gap-space-sm";
+    });
+
+    viewCompactBtn.addEventListener('click', () => {
+      setActiveViewBtn(viewCompactBtn);
+      container.className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-space-sm";
+    });
+
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest py-space-sm shadow-[0_-1px_6px_rgba(0,0,0,0.5)]"><div class="max-w-7xl mx-auto px-margin-desktop flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><div class="flex items-center gap-space-md text-outline"><span class="flex items-center gap-space-xs text-tertiary"><span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>SYSTEM READY</span><span class="text-outline-variant">·</span><span>GH-PAGES BUILD v2.4</span><span class="text-outline-variant">·</span><span>100% STATIC</span><span class="text-outline-variant">·</span><span class="text-primary-container font-semibold">STEAM MODE ACTIVE</span></div><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://github.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">terminal</span><span>GITHUB</span></a><a class="hover:text-primary transition-colors flex items-center gap-space-xs" href="https://linkedin.com" rel="noreferrer" target="_blank"><span class="material-symbols-outlined text-body-md">share</span><span>LINKEDIN</span></a><button class="hover:text-primary transition-colors flex items-center gap-space-xs" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="material-symbols-outlined text-body-md">north</span><span>TOP</span></button></div></div></footer></body></html>
