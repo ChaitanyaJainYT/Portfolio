@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Gamepad2, Search, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
+import { Button, IconButton, Kbd } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/types";
 
@@ -82,30 +83,29 @@ export default function Navbar({
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <IconButton
+            icon={<Search className="h-4 w-4 shrink-0" />}
+            label="Open search (Command+K)"
+            variant="outline"
             onClick={openSearch}
-            aria-label="Open search (Command+K)"
-            className="flex h-11 items-center gap-2 rounded border border-border bg-bg-elevated px-3 text-muted transition-colors hover:border-accent/60 hover:text-text"
+            className="w-auto gap-2 px-3"
           >
-            <Search className="h-4 w-4 shrink-0" aria-hidden />
             <span className="telemetry hidden xl:inline">Launch Command</span>
-            <kbd className="telemetry hidden rounded border border-border bg-surface px-1 py-0.5 text-[10px] text-muted sm:inline-block">
-              ⌘K
-            </kbd>
-          </button>
+            <Kbd className="hidden sm:inline-block">⌘K</Kbd>
+          </IconButton>
 
           <ThemeSwitcher />
 
           {resume ? (
-            <a
+            <Button
               href={resume}
               download
-              className="hidden min-h-[44px] items-center gap-2 rounded bg-accent px-4 font-display text-sm font-bold uppercase tracking-wider text-bg shadow-[0_0_20px_var(--glow)] transition-all hover:bg-accent-2 hover:text-white active:scale-[0.97] sm:inline-flex"
+              className="hidden sm:inline-flex"
+              variant="primary"
             >
               <Download className="h-4 w-4" aria-hidden />
               Resume
-            </a>
+            </Button>
           ) : null}
         </div>
       </div>

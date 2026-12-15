@@ -1,19 +1,8 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { IconButton, SocialIcon } from "@/components/ui";
 import type { Social } from "@/types";
-
-function socialIcon(type: string, className?: string) {
-  switch (type.toLowerCase()) {
-    case "github":
-      return <GitHubIcon className={className} />;
-    case "linkedin":
-      return <LinkedInIcon className={className} />;
-    default:
-      return null;
-  }
-}
 
 /** Global footer: sign-off, socials, back-to-top (plan §8.4). */
 export default function Footer({ socials = [] }: { socials?: Social[] }) {
@@ -31,35 +20,30 @@ export default function Footer({ socials = [] }: { socials?: Social[] }) {
             Thanks for playing 🎮
           </p>
           <div className="flex items-center gap-1">
-            {socials.map((s) => {
-              const icon = socialIcon(s.type, "h-5 w-5");
-              return icon ? (
-                <a
-                  key={s.url}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.type}
-                  className="flex h-11 w-11 items-center justify-center rounded text-muted transition-colors hover:bg-surface hover:text-accent"
-                >
-                  {icon}
-                </a>
-              ) : null;
-            })}
+            {socials.map((s) => (
+              <IconButton
+                key={s.url}
+                href={s.url}
+                label={s.type}
+                variant="ghost"
+                icon={<SocialIcon type={s.type} className="h-5 w-5" />}
+              />
+            ))}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="telemetry text-muted">Built with Next.js · Hosted on GitHub Pages</span>
           <span className="telemetry text-muted">© {year}</span>
-          <button
-            type="button"
+          <IconButton
+            icon={<ArrowUp className="h-4 w-4" />}
+            label="Back to top"
+            variant="ghost"
             onClick={toTop}
-            className="telemetry flex min-h-[44px] items-center gap-1 rounded px-2 text-muted transition-colors hover:text-accent"
+            className="w-auto gap-1 px-2"
           >
-            <ArrowUp className="h-4 w-4" aria-hidden />
-            Top
-          </button>
+            <span className="telemetry">Top</span>
+          </IconButton>
         </div>
       </div>
     </footer>

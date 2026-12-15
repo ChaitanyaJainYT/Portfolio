@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Palette, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { IconButton, SegmentedControl, type SegmentedOption } from "@/components/ui";
 import type { ThemeName } from "@/types";
 
 const THEMES: { id: ThemeName; label: string; swatch: [string, string] }[] = [
@@ -10,6 +10,11 @@ const THEMES: { id: ThemeName; label: string; swatch: [string, string] }[] = [
   { id: "cyberpunk", label: "Cyber", swatch: ["#0a0a0a", "#00f5ff"] },
   { id: "xbox", label: "Xbox", swatch: ["#0b0b0b", "#9bf00b"] },
 ];
+
+const OPTIONS: SegmentedOption<ThemeName>[] = THEMES.map((t) => ({
+  value: t.id,
+  label: t.label,
+}));
 
 function applyTheme(id: ThemeName) {
   document.documentElement.setAttribute("data-theme", id);
@@ -63,37 +68,25 @@ export default function ThemeSwitcher() {
   return (
     <div ref={wrapRef} className="relative">
       {/* Inline toggles — desktop */}
-      <div className="hidden items-center gap-0.5 rounded border border-border bg-bg-elevated p-0.5 lg:flex" role="group" aria-label="Theme">
-        {THEMES.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => choose(t.id)}
-            aria-pressed={active === t.id}
-            className={cn(
-              "telemetry rounded px-2 py-1.5 transition-colors",
-              active === t.id
-                ? "bg-accent/15 text-accent"
-                : "text-muted hover:bg-surface hover:text-text",
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="hidden lg:block">
+        <SegmentedControl
+          ariaLabel="Theme"
+          value={active ?? "steam"}
+          onChange={choose}
+          options={OPTIONS}
+        />
       </div>
 
       {/* Icon + popover — mobile/tablet */}
-      <button
+      <IconButton
         ref={buttonRef}
-        type="button"
-        className="flex h-11 w-11 items-center justify-center rounded border border-border bg-bg-elevated text-muted transition-colors hover:text-accent lg:hidden"
-        aria-label="Switch theme"
+        icon={<Palette className="h-5 w-5" aria-hidden />}
+        label="Switch theme"
         aria-haspopup="menu"
         aria-expanded={open}
+        className="lg:hidden"
         onClick={() => setOpen((v) => !v)}
-      >
-        <Palette className="h-5 w-5" aria-hidden />
-      </button>
+      />
 
       {open ? (
         <div

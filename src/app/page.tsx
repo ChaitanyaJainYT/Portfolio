@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { Play, Download } from "lucide-react";
 import { getProfile } from "@/lib/content";
 import { withBase } from "@/lib/paths";
+import { Button } from "@/components/ui";
 
 /**
  * Phase 1 placeholder home — a minimal "Press Start" hero so the shell can be
@@ -28,21 +28,18 @@ export default function HomePage() {
       </p>
 
       <div className="flex flex-wrap gap-3">
-        <Link
-          href="/projects/"
-          className="inline-flex min-h-[48px] items-center gap-2 rounded bg-accent px-6 font-display text-sm font-bold uppercase tracking-wider text-bg shadow-[0_0_20px_var(--glow)] transition-all hover:bg-accent-2 hover:text-white active:scale-[0.97]"
-        >
+        <Button href="/projects/">
           <Play className="h-4 w-4" aria-hidden fill="currentColor" />
           Explore Library
-        </Link>
-        <a
+        </Button>
+        <Button
           href={withBase(profile.resume ?? "/resume/Chaitanya-Resume.pdf")}
+          variant="secondary"
           download
-          className="inline-flex min-h-[48px] items-center gap-2 rounded border border-accent/60 bg-surface px-6 font-display text-sm font-bold uppercase tracking-wider text-text transition-all hover:border-accent hover:bg-bg-elevated active:scale-[0.97]"
         >
           <Download className="h-4 w-4" aria-hidden />
           Resume
-        </a>
+        </Button>
       </div>
     </section>
   );
