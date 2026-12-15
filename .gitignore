@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# opencode local config — contains an MCP API key, never commit (plan §0.6)
+opencode.json

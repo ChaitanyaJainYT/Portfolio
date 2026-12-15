@@ -55,7 +55,7 @@ These override anything else in this document if there is a conflict.
 | Lint/format | ESLint (next config), Prettier, `prettier-plugin-tailwindcss` | |
 | Tests | Vitest + React Testing Library (unit), Playwright (smoke e2e on built site) | |
 | CI/CD | GitHub Actions → GitHub Pages | See Section 14. |
-| Package manager | `pnpm` (or npm if the owner prefers; keep lockfile committed) | |
+| Package manager | `npm` | |
 
 ### Static-export rules the agent must follow
 - `next.config.ts` must set `output: 'export'`, `images: { unoptimized: true }`, `trailingSlash: true`.
