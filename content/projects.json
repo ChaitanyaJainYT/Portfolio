@@ -1,0 +1,200 @@
+{
+  "$schema": "../schemas/projects.schema.json",
+  "projects": [
+    {
+      "title": "AI Incident Analyzer",
+      "slug": "ai-incident-analyzer",
+      "tagline": "Turns production incidents into RCA reports in minutes.",
+      "description": "Support engineers spent hours writing root-cause analyses by hand. This tool ingests incident data and drafts a structured RCA with an LLM, cutting turnaround from days to minutes.",
+      "longDescription": [
+        "The problem: RCA documents were slow, inconsistent, and often skipped entirely during busy weeks.",
+        "The solution: a pipeline on Azure that collects logs and tickets, summarizes them with Azure OpenAI, and produces a reviewed draft for a human to sign off."
+      ],
+      "status": "Released",
+      "version": "v2.0",
+      "startDate": "2025-01",
+      "endDate": "2025-03",
+      "role": "Solo developer",
+      "categories": ["AI", "Automation", "Cloud"],
+      "tags": ["RCA", "incident management", "LLM"],
+      "tech": ["Azure", "Azure OpenAI", "Python", "React"],
+      "impactScore": 5,
+      "featured": true,
+      "featuredOrder": 1,
+      "demo": "https://example.com/demo",
+      "repo": "https://github.com/your-username/ai-incident-analyzer",
+      "links": [{ "label": "Case study", "url": "https://example.com/case-study", "type": "case-study" }],
+      "achievements": [
+        "Reduced manual effort by 80%",
+        { "title": "Saved 20+ engineering hours per week", "rarity": "epic" },
+        { "title": "Used by 100+ support engineers", "rarity": "legendary" }
+      ],
+      "metrics": { "Users": "100+", "Hours saved / week": "20+" },
+      "related": ["ai-rca-generator"]
+    },
+    {
+      "title": "AI RCA Generator",
+      "slug": "ai-rca-generator",
+      "tagline": "Keeps root-cause drafts up to date as evidence arrives.",
+      "description": "An evolution of the incident analyzer: a continuously running pipeline that watches incoming tickets, regenerates root-cause drafts as new evidence arrives, and keeps a review queue for engineers.",
+      "status": "In Development",
+      "version": "v3.0",
+      "startDate": "2024-10",
+      "role": "Tech lead",
+      "categories": ["AI", "Automation"],
+      "tags": ["RCA", "LLM", "pipeline"],
+      "tech": ["Azure", "Azure OpenAI", "Python", "TypeScript"],
+      "impactScore": 5,
+      "featured": true,
+      "featuredOrder": 2,
+      "repo": "https://github.com/your-username/ai-rca-generator",
+      "achievements": [
+        { "title": "300+ drafts reviewed", "rarity": "epic" },
+        "Median review time under 10 minutes"
+      ],
+      "metrics": { "Drafts / month": "120+", "Review time": "< 10 min" },
+      "related": ["ai-incident-analyzer"]
+    },
+    {
+      "title": "Teams Productivity Bot",
+      "slug": "teams-productivity-bot",
+      "tagline": "Standups, reminders and polls without leaving Teams.",
+      "description": "A Microsoft Teams bot that runs async standups, nudges overdue tasks, and posts scheduled reminders. Used by several squads to keep rituals moving across time zones.",
+      "status": "Released",
+      "version": "v2.1",
+      "startDate": "2023-06",
+      "endDate": "2024-02",
+      "role": "Backend developer",
+      "categories": ["Automation", "Tools"],
+      "tags": ["bots", "productivity", "Teams"],
+      "tech": ["Microsoft Teams", "Node.js", "Azure", "TypeScript"],
+      "impactScore": 4,
+      "featured": true,
+      "featuredOrder": 3,
+      "repo": "https://github.com/your-username/teams-productivity-bot",
+      "achievements": [
+        { "title": "40+ squads onboarded", "rarity": "rare" },
+        "Cut standup status-chasing to zero"
+      ],
+      "metrics": { "Squads": "40+", "Messages / week": "2k+" },
+      "related": ["ai-meeting-bot"]
+    },
+    {
+      "title": "AI Meeting Bot",
+      "slug": "ai-meeting-bot",
+      "tagline": "Joins meetings, transcribes, and ships action items.",
+      "description": "A bot that joins scheduled meetings, records transcripts with speaker labels, and produces a summary with owners and action items pushed straight back into the chat.",
+      "status": "Released",
+      "startDate": "2024-03",
+      "endDate": "2024-08",
+      "role": "Solo developer",
+      "categories": ["AI", "Automation"],
+      "tags": ["meetings", "transcription", "summarization"],
+      "tech": ["Python", "Microsoft Teams", "Azure", "Azure OpenAI"],
+      "impactScore": 4,
+      "featured": true,
+      "featuredOrder": 4,
+      "demo": "https://example.com/meeting-bot",
+      "repo": "https://github.com/your-username/ai-meeting-bot",
+      "achievements": [
+        { "title": "1,000+ meetings summarized", "rarity": "epic" },
+        "Speaker-labelled transcripts in 6 languages"
+      ],
+      "metrics": { "Meetings": "1k+", "Action items tracked": "5k+" },
+      "related": ["teams-productivity-bot", "ai-incident-analyzer"]
+    },
+    {
+      "title": "Azure Monitoring Dashboard",
+      "slug": "azure-monitoring-dashboard",
+      "tagline": "One pane of glass for alerts, spend and service health.",
+      "description": "A React dashboard over Azure Monitor and Cost Management APIs that rolls up alerts, spend trends and service health for a fleet of subscriptions with drill-down by resource group.",
+      "status": "Released",
+      "version": "v1.4",
+      "startDate": "2023-01",
+      "endDate": "2023-09",
+      "role": "Full-stack engineer",
+      "categories": ["Cloud", "Data", "Web"],
+      "tags": ["monitoring", "dashboards", "finops"],
+      "tech": ["Azure", "SQL", "React", "TypeScript"],
+      "impactScore": 4,
+      "featured": true,
+      "featuredOrder": 5,
+      "repo": "https://github.com/your-username/azure-monitoring-dashboard",
+      "achievements": [
+        { "title": "12 subscriptions on one screen", "rarity": "rare" },
+        "Alert noise reduced by 45%"
+      ],
+      "metrics": { "Subscriptions": "12", "MTTR improved": "35%" },
+      "related": ["support-knowledge-search"]
+    },
+    {
+      "title": "Support Knowledge Search",
+      "slug": "support-knowledge-search",
+      "tagline": "Semantic search over ten thousand support articles.",
+      "description": "Enterprise search that embeds the internal knowledge base and answers support queries with cited passages. Delivered under NDA, so the details here are deliberately high-level.",
+      "status": "Released",
+      "startDate": "2024-05",
+      "endDate": "2024-11",
+      "role": "AI engineer",
+      "categories": ["AI", "Data"],
+      "tags": ["search", "RAG", "knowledge base"],
+      "tech": ["Azure", "Azure OpenAI", "Python", "SQL"],
+      "impactScore": 5,
+      "confidential": true,
+      "achievements": [
+        { "title": "10k+ articles indexed", "rarity": "epic" },
+        { "title": "22% ticket deflection", "rarity": "legendary" }
+      ],
+      "metrics": { "Articles indexed": "10k+", "Deflection rate": "22%" },
+      "related": ["ai-rca-generator"]
+    },
+    {
+      "title": "Power Platform Approval Suite",
+      "slug": "power-platform-approval-suite",
+      "tagline": "Approval workflows that people actually follow.",
+      "description": "A suite of Power Apps and Power Automate flows that replaced email approvals for procurement and access requests, with SLA tracking and a full audit trail. Enterprise rollout under NDA.",
+      "status": "Released",
+      "startDate": "2022-09",
+      "endDate": "2023-04",
+      "role": "Solution developer",
+      "categories": ["Automation", "Tools"],
+      "tags": ["approvals", "Power Platform", "workflow"],
+      "tech": ["Power Platform", "Microsoft Teams", "SQL"],
+      "impactScore": 4,
+      "confidential": true,
+      "achievements": [
+        { "title": "500+ approvals per month", "rarity": "rare" },
+        "Cycle time cut by 60%"
+      ],
+      "metrics": { "Approvals / month": "500+", "Cycle time": "-60%" }
+    },
+    {
+      "title": "Portfolio Website",
+      "slug": "portfolio-website",
+      "tagline": "This launcher — a static, JSON-driven portfolio.",
+      "description": "A static, content-driven portfolio built like a game launcher: themes, a library deck, a skill tree and a quest log — all generated from JSON at build time with zero runtime data fetching.",
+      "status": "In Development",
+      "startDate": "2026-10",
+      "role": "Designer & developer",
+      "categories": ["Web"],
+      "tags": ["portfolio", "Next.js", "design system"],
+      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+      "impactScore": 3,
+      "repo": "https://github.com/your-username/portfolio",
+      "achievements": [
+        { "title": "Three switchable themes", "rarity": "rare" },
+        "Lighthouse budgets enforced at build time"
+      ],
+      "metrics": { "Themes": "3", "Bundle budget": "180 kB" },
+      "related": ["ai-incident-analyzer"]
+    },
+    {
+      "title": "Quick Demo Bot",
+      "description": "A minimal entry: only the four required fields are needed for a project to appear.",
+      "startDate": "2026-05",
+      "tech": ["TODO"],
+      "hidden": true,
+      "_todo": "Documented example — the minimal 4-field entry (plus hidden). Delete or fill in, then set hidden to false."
+    }
+  ]
+}

@@ -31,6 +31,217 @@ export const Slug = z
 /** Owner bookkeeping key allowed on any object (plan §5.9). */
 const todo = z.string().optional().describe("Placeholder marker for the owner");
 
+/** Derive a kebab-case slug from a title (plan §5.4). */
+export function deriveSlug(title: string): string {
+  return (
+    title
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "project"
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Issue formatting (shared by the loader and scripts/validate-content) */
+/* ------------------------------------------------------------------ */
+
+export interface ContentIssue {
+  /** Content file the issue belongs to, e.g. "projects.json". */
+  file: ContentFileName;
+  path: PropertyKey[];
+  message: string;
+}
+
+function getByPath(data: unknown, path: PropertyKey[]): unknown {
+  let cur: unknown = data;
+  for (const key of path) {
+    if (cur === null || cur === undefined) return undefined;
+    cur = (cur as Record<PropertyKey, unknown>)[key];
+  }
+  return cur;
+}
+
+/** Deepest object along the path that has a title/name/label, for the error header. */
+function getEntryLabel(data: unknown, path: PropertyKey[]): string | undefined {
+  let cur: unknown = data;
+  let label: string | undefined;
+  for (const key of path) {
+    if (cur === null || cur === undefined || typeof cur !== "object") break;
+    cur = (cur as Record<PropertyKey, unknown>)[key];
+    if (cur && typeof cur === "object" && !Array.isArray(cur)) {
+      const obj = cur as Record<string, unknown>;
+      const candidate = obj.title ?? obj.name ?? obj.label;
+      if (typeof candidate === "string") label = candidate;
+    }
+  }
+  return label;
+}
+
+function formatPath(path: PropertyKey[]): string {
+  let out = "";
+  for (const part of path) {
+    if (typeof part === "number") out += `[${part}]`;
+    else out = out ? `${out}.${String(part)}` : String(part);
+  }
+  return out;
+}
+
+function repr(value: unknown): string {
+  if (value === undefined) return "undefined";
+  if (typeof value === "string") return value; // messages wrap {VALUE} in quotes
+  try {
+    return JSON.stringify(value) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+
+/**
+ * One human-friendly line: `✖ content/projects.json → projects[2] ("Teams Bot") → startDate: … (got "March 2025")`.
+ * Interpolates the `{VALUE}` / `{LENGTH}` placeholders used in schema messages.
+ */
+export function issueLine(
+  file: string,
+  path: PropertyKey[],
+  data: unknown,
+  message: string,
+  mark = "✖",
+): string {
+  const value = getByPath(data, path);
+  const len = typeof value === "string" ? value.length : String(value ?? "").length;
+  const msg = message
+    .replaceAll("{VALUE}", repr(value))
+    .replaceAll("{LENGTH}", String(len));
+
+  if (path.length === 0) return `${mark} content/${file} → ${msg}`;
+
+  const last = path[path.length - 1];
+  const hasField = typeof last === "string";
+  const headPath = hasField ? path.slice(0, -1) : path;
+  const headStr = formatPath(headPath);
+  const entry = getEntryLabel(data, path);
+  const head = headStr ? `${headStr}${entry ? ` ("${entry}")` : ""} → ` : "";
+  const field = hasField ? `${String(last)}: ` : "";
+  return `${mark} content/${file} → ${head}${field}${msg}`;
+}
+
+/** Format a batch of Zod issues as one multi-line error message. */
+export function formatZodIssues(
+  file: string,
+  issues: readonly { path: PropertyKey[]; message: string }[],
+  data: unknown,
+): string {
+  return issues.map((i) => issueLine(file, i.path, data, i.message)).join("\n");
+}
+
+/* ------------------------------------------------------------------ */
+/* Cross-file checks (shared: loader fails build, script fails CI)     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Checks Zod cannot express: duplicate slugs (incl. derived), `related`
+ * and `activity.project` pointing at missing slugs, unknown `tech`
+ * (warning — plan §5.4), tagline length warning, missing demo/repo.
+ */
+export function crossCheckProjects(
+  projects: z.infer<typeof ProjectsFile>,
+  skills?: z.infer<typeof SkillsFile>,
+  activity?: z.infer<typeof ActivityFile>,
+): { errors: ContentIssue[]; warnings: ContentIssue[] } {
+  const errors: ContentIssue[] = [];
+  const warnings: ContentIssue[] = [];
+
+  const slugIndex = new Map<string, number>();
+  projects.projects.forEach((p, i) => {
+    const slug = p.slug ?? deriveSlug(p.title);
+    const prev = slugIndex.get(slug);
+    if (prev !== undefined) {
+      errors.push({
+        file: "projects.json",
+        path: ["projects", i],
+        message: `duplicate slug "${slug}" — already used by projects[${prev}] ("${projects.projects[prev].title}")`,
+      });
+    } else {
+      slugIndex.set(slug, i);
+    }
+  });
+
+  projects.projects.forEach((p, i) => {
+    for (const rel of p.related) {
+      if (!slugIndex.has(rel)) {
+        errors.push({
+          file: "projects.json",
+          path: ["projects", i, "related"],
+          message: `no project with slug "${rel}"`,
+        });
+      }
+    }
+    // Hidden drafts are expected to be incomplete — no noise for them.
+    if (p.hidden) return;
+    if (!p.demo && !p.repo && !p.confidential) {
+      warnings.push({
+        file: "projects.json",
+        path: ["projects", i],
+        message: "no demo and no repo — the tile's Launch button will be disabled",
+      });
+    }
+    if (p.tagline && p.tagline.length > 90) {
+      warnings.push({
+        file: "projects.json",
+        path: ["projects", i, "tagline"],
+        message: `tagline is ${p.tagline.length} chars — keep it under 90`,
+      });
+    }
+    p.screenshots?.forEach((s, si) => {
+      if (typeof s === "object" && !s.alt) {
+        warnings.push({
+          file: "projects.json",
+          path: ["projects", i, "screenshots", si],
+          message: "missing alt text",
+        });
+      }
+    });
+  });
+
+  if (skills) {
+    const lookup = new Set<string>();
+    for (const group of skills.groups) {
+      for (const skill of group.skills) {
+        lookup.add(skill.key.toLowerCase());
+        lookup.add(skill.label.toLowerCase());
+        for (const alias of skill.aliases) lookup.add(alias.toLowerCase());
+      }
+    }
+    projects.projects.forEach((p, i) => {
+      if (p.hidden) return;
+      for (const tech of p.tech) {
+        if (!lookup.has(tech.toLowerCase())) {
+          warnings.push({
+            file: "projects.json",
+            path: ["projects", i, "tech"],
+            message: `unknown tech "${tech}" — add it to content/skills.json (renders a generic badge)`,
+          });
+        }
+      }
+    });
+  }
+
+  if (activity) {
+    activity.items.forEach((item, i) => {
+      if (item.project && !slugIndex.has(item.project)) {
+        errors.push({
+          file: "activity.json",
+          path: ["items", i, "project"],
+          message: `no project with slug "${item.project}"`,
+        });
+      }
+    });
+  }
+
+  return { errors, warnings };
+}
+
 /* ------------------------------------------------------------------ */
 /* projects.json                                                       */
 /* ------------------------------------------------------------------ */
@@ -326,12 +537,13 @@ export const ActivityFile = z
 /* site.json                                                           */
 /* ------------------------------------------------------------------ */
 
-export const ThemeName = z.enum(["steam", "cyberpunk", "xbox"]);
+export const ThemeNameSchema = z.enum(["steam", "cyberpunk", "xbox"]);
+export type ThemeName = z.infer<typeof ThemeNameSchema>;
 
 export const SiteFile = z
   .object({
     $schema: z.string().optional(),
-    defaultTheme: ThemeName.default("steam"),
+    defaultTheme: ThemeNameSchema.default("steam"),
     sections: z
       .object({
         featured: z.boolean().default(true),
@@ -377,6 +589,93 @@ export type SiteConfigType = z.infer<typeof SiteFile>;
 export type SocialType = z.infer<typeof SocialInput>;
 export type ProjectStatusType = z.infer<typeof ProjectStatus>;
 export type RarityType = z.infer<typeof Rarity>;
+
+/** Content shapes as written by the owner (defaults applied by Zod). */
+export type Project = ProjectInputType;
+export type Profile = z.infer<typeof ProfileFile>;
+export type SiteConfig = SiteConfigType;
+export type Social = SocialType;
+export type Skills = z.infer<typeof SkillsFile>;
+export type Skill = SkillInputType;
+export type SkillGroup = SkillGroupInputType;
+export type Timeline = z.infer<typeof TimelineFile>;
+export type TimelineItem = TimelineItemInputType;
+export type Achievements = z.infer<typeof AchievementsFile>;
+export type Achievement = AchievementInputType;
+export type Activity = z.infer<typeof ActivityFile>;
+export type ActivityItem = ActivityInputType;
+export type ProjectsData = z.infer<typeof ProjectsFile>;
+
+/* ------------------------------------------------------------------ */
+/* Normalized shape (post loader) — what components actually consume   */
+/* ------------------------------------------------------------------ */
+
+export interface NormalizedAchievement {
+  title: string;
+  description?: string;
+  /** Always present after normalization (defaults to 🏆). */
+  icon: string;
+  rarity: RarityType;
+}
+
+export interface NormalizedScreenshot {
+  /** Path relative to /public (leading slash), no base path applied. */
+  src: string;
+  /** Never empty — falls back to a humanized filename + project title. */
+  alt: string;
+  caption?: string;
+}
+
+export interface NormalizedLink {
+  label: string;
+  url: string;
+  type?: "demo" | "repo" | "case-study" | "docs" | "video" | "other";
+}
+
+/**
+ * The fully normalized project: slug derived, defaults applied, tagline and
+ * longDescription always present, achievements always objects, images
+ * resolved by convention (explicit paths kept as written — validation
+ * errors if they don't exist), duration derived. Never written by hand.
+ */
+export interface NormalizedProject {
+  title: string;
+  slug: string;
+  tagline: string;
+  description: string;
+  longDescription: string[];
+  status: ProjectStatusType;
+  startDate: string;
+  endDate?: string;
+  /** Derived, e.g. "3 months" or "1 year, 2 months". */
+  duration: string;
+  role: string;
+  categories: string[];
+  tags: string[];
+  tech: string[];
+  impactScore: number;
+  featured: boolean;
+  featuredOrder?: number;
+  pinned: boolean;
+  hidden: boolean;
+  version?: string;
+  playtime?: string;
+  confidential: boolean;
+  demo?: string;
+  repo?: string;
+  links: NormalizedLink[];
+  video?: string;
+  achievements: NormalizedAchievement[];
+  metrics: Record<string, string>;
+  related: string[];
+  /** undefined → placeholder art (deterministic gradient, plan §13/D2). */
+  cover?: string;
+  hero?: string;
+  logo?: string;
+  screenshots: NormalizedScreenshot[];
+  diagram?: { steps: { label: string; sub?: string }[] };
+  _todo?: string;
+}
 
 export const FileSchemas = {
   "projects.json": ProjectsFile,

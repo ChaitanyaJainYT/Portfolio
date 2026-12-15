@@ -2,12 +2,16 @@
   "name": "project-arcade",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "validate": "node scripts/validate-content.mjs",
+    "schemas": "node scripts/generate-schemas.mjs",
+    "new:project": "node scripts/new-project.mjs",
     "test:viewports": "node tests/viewport-check.mjs",
     "preview:pages": "node scripts/preview-pages.mjs"
   },
@@ -18,8 +22,7 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "server-only": "^0.0.1",
-    "zod": "^4.6.7",
-    "zod-to-json-schema": "^3.25.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

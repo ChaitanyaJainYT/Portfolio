@@ -24,7 +24,7 @@ const HIDE = {
  * On small screens columns marked `hideBelow` collapse; wrap in a
  * horizontally scrollable container when nothing can hide.
  */
-export function Table<T extends Record<string, unknown>>({
+export function Table<T extends object>({
   columns,
   rows,
   rowKey,
@@ -81,7 +81,9 @@ export function Table<T extends Record<string, unknown>>({
                     col.className,
                   )}
                 >
-                  {col.render ? col.render(row) : String(row[col.key] ?? "")}
+                  {col.render
+                    ? col.render(row)
+                    : String((row as Record<string, unknown>)[col.key] ?? "")}
                 </td>
               ))}
             </tr>

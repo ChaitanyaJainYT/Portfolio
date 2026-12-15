@@ -1,0 +1,67 @@
+{
+  "$schema": "../schemas/skills.schema.json",
+  "groups": [
+    {
+      "name": "Cloud & AI",
+      "icon": "cloud",
+      "skills": [
+        { "key": "azure", "label": "Azure", "level": 5, "yearsUsed": 6 },
+        { "key": "azure-openai", "label": "Azure OpenAI", "aliases": ["AOAI"], "level": 4, "yearsUsed": 2 },
+        { "key": "aws", "label": "AWS", "level": 3, "yearsUsed": 2 },
+        { "key": "azure-functions", "label": "Azure Functions", "level": 4, "yearsUsed": 4 }
+      ]
+    },
+    {
+      "name": "Languages",
+      "icon": "code",
+      "skills": [
+        { "key": "python", "label": "Python", "level": 5, "yearsUsed": 6 },
+        { "key": "typescript", "label": "TypeScript", "level": 4, "yearsUsed": 4 },
+        { "key": "javascript", "label": "JavaScript", "level": 4, "yearsUsed": 6 },
+        { "key": "sql", "label": "SQL", "level": 4, "yearsUsed": 5 },
+        { "key": "csharp", "label": "C#", "level": 3, "yearsUsed": 2 }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "icon": "layout",
+      "skills": [
+        { "key": "react", "label": "React", "level": 5, "yearsUsed": 5 },
+        { "key": "nextjs", "label": "Next.js", "aliases": ["next"], "level": 4, "yearsUsed": 3 },
+        { "key": "tailwind", "label": "Tailwind CSS", "aliases": ["tailwind"], "level": 4, "yearsUsed": 3 },
+        { "key": "htmlcss", "label": "HTML/CSS", "aliases": ["html", "css"], "level": 5, "yearsUsed": 8 }
+      ]
+    },
+    {
+      "name": "Backend & Automation",
+      "icon": "server",
+      "skills": [
+        { "key": "node", "label": "Node.js", "aliases": ["node"], "level": 4, "yearsUsed": 5 },
+        { "key": "express", "label": "Express", "level": 3, "yearsUsed": 3 },
+        { "key": "power-platform", "label": "Power Platform", "aliases": ["power automate", "powerapps"], "level": 4, "yearsUsed": 4 },
+        { "key": "teams", "label": "Microsoft Teams", "aliases": ["teams"], "level": 5, "yearsUsed": 5 }
+      ]
+    },
+    {
+      "name": "Data & Storage",
+      "icon": "database",
+      "skills": [
+        { "key": "mongodb", "label": "MongoDB", "level": 3, "yearsUsed": 3 },
+        { "key": "cosmos", "label": "Cosmos DB", "aliases": ["cosmos db"], "level": 3, "yearsUsed": 2 },
+        { "key": "blob-storage", "label": "Azure Blob Storage", "aliases": ["blob storage"], "level": 4, "yearsUsed": 4 },
+        { "key": "redis", "label": "Redis", "level": 2, "yearsUsed": 1 }
+      ]
+    },
+    {
+      "name": "DevOps & Tools",
+      "icon": "tool",
+      "skills": [
+        { "key": "docker", "label": "Docker", "level": 4, "yearsUsed": 4 },
+        { "key": "kubernetes", "label": "Kubernetes", "aliases": ["k8s"], "level": 3, "yearsUsed": 3 },
+        { "key": "github-actions", "label": "GitHub Actions", "aliases": ["github actions", "ci/cd"], "level": 4, "yearsUsed": 4 },
+        { "key": "git", "label": "Git", "level": 5, "yearsUsed": 8 },
+        { "key": "playwright", "label": "Playwright", "level": 3, "yearsUsed": 2 }
+      ]
+    }
+  ]
+}

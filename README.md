@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Arcade — Portfolio
 
-## Getting Started
+A static, JSON-driven portfolio built like a game launcher: a Steam-style
+library deck, a skill tree, a quest log and switchable themes. **All content
+lives in `/content/*.json`** — adding a project never requires touching source
+code. Everything is validated at build time; invalid content fails the build
+and nothing deploys.
 
-First, run the development server:
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev           # dev server → http://localhost:3000
+npm run build         # static export → out/ (runs content validation first)
+npm run lint          # eslint
+npm run typecheck     # tsc --noEmit
+npm run validate      # validate content/*.json (errors + warnings)
+npm run schemas       # regenerate schemas/*.schema.json after schema changes
+npm run new:project "My New Project"   # scaffold a project entry + image folder
+npm run preview:pages # serve ./out locally the way GitHub Pages will
+npm run test:viewports # viewport regression checks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content (no code changes)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every file in `content/` starts with a `"$schema"` key so VS Code (or any
+JSON-Schema editor) autocompletes and inline-validates it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | What it holds |
+|---|---|
+| `content/projects.json` | **The main file** — all projects (plan §5.4) |
+| `content/profile.json` | Name, headline, bio, socials, resume, stats, rank/XP |
+| `content/skills.json` | Skill groups + icon/label lookup for tech badges |
+| `content/timeline.json` | Career quest log |
+| `content/achievements.json` | Profile achievements (unlocked / in progress) |
+| `content/activity.json` | Hand-written "Recent Releases" feed |
+| `content/site.json` | Default theme, section toggles, nav labels, section titles, SEO |
 
-## Learn More
+**Ways to add a project:**
 
-To learn more about Next.js, take a look at the following resources:
+1. **On GitHub:** open `content/projects.json` → pencil icon → add an object →
+   *Commit*. Upload images with *Add file → Upload files* into
+   `public/projects/<slug>/` (screenshots in `shots/`). The deploy runs
+   automatically; if validation fails, the Actions log shows the exact error
+   (`✖ content/projects.json → projects[2] ("Teams Bot") → startDate: …`) and
+   the live site stays unchanged.
+2. **Locally:** `npm run new:project "My New Project"` appends a hidden stub
+   entry and creates `public/projects/<slug>/shots/` with an image-size README.
+   Fill it in, run `npm run validate && npm run dev`, then set
+   `"hidden": false` to publish.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Minimum viable entry** — four required fields:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "title": "Quick Demo Bot",
+  "description": "A minimal entry: only the four required fields are needed.",
+  "startDate": "2026-05",
+  "tech": ["Node.js"]
+}
+```
 
-## Deploy on Vercel
+Everything else has a sensible default or is derived (slug from title,
+tagline from description, duration, screenshots auto-discovered from
+`public/projects/<slug>/shots/`). Set `"hidden": true` to draft a project
+without publishing it anywhere.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Images:** drop `cover|hero|logo.(webp|png|jpg)` into
+`public/projects/<slug>/` and screenshots (`01-hero.webp`, `02-….webp`) into
+`shots/` — they are picked up automatically. Missing images never break a
+page: a deterministic gradient placeholder is generated instead.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## The `_todo` convention
+
+Placeholder content is marked with an optional `"_todo"` key (allowed by the
+schema on any object) and should be replaced before going live:
+
+- `content/profile.json` — email, social URLs, resume PDF, avatar, GitHub username
+- `content/projects.json` — `example.com` demo/case-study URLs, `your-username`
+  repo URLs, the `Quick Demo Bot` example entry
+- `content/timeline.json` — placeholder employer/institution names
+- Seed projects ship without real screenshots (placeholder art is used)
+
+## Dev-only pages (not in production)
+
+- **`/dev/ui`** — component gallery for `src/components/ui`
+- **`/dev/content`** — content loader debug view (all projects, derived
+  fields, validation warnings). In production builds it renders a stub with
+  no data.
+
+## Validation & schemas
+
+- `src/lib/schemas.ts` is the single source of truth (Zod). Types are
+  `z.infer` — never hand-written.
+- `npm run validate` runs the same checks as the build: JSON syntax, schema
+  violations, duplicate slugs, broken `related`/`activity` references,
+  missing image files. Errors fail (exit 1); warnings (unknown `tech`, missing
+  screenshots, images > 300 KB, long taglines) print but don't fail.
+- `npm run schemas` regenerates `schemas/*.schema.json` — commit the output.
+
+## Deployment
+
+Static export (`output: 'export'`) → GitHub Pages via GitHub Actions.
+`NEXT_PUBLIC_BASE_PATH` configures the base path for project pages;
+`npm run preview:pages` reproduces the Pages URL structure locally.
+
+See `BUILD_PLAN.md` (architecture), `cj_project_portfolio_plan.md` (functional
+spec) and `DECISIONS.md` (decision log D1–D11).

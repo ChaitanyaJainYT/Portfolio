@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "defaultTheme": {
+      "default": "steam",
+      "type": "string",
+      "enum": [
+        "steam",
+        "cyberpunk",
+        "xbox"
+      ]
+    },
+    "sections": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "featured": {
+          "default": true,
+          "type": "boolean"
+        },
+        "library": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skills": {
+          "default": true,
+          "type": "boolean"
+        },
+        "timeline": {
+          "default": true,
+          "type": "boolean"
+        },
+        "stats": {
+          "default": true,
+          "type": "boolean"
+        },
+        "activity": {
+          "default": true,
+          "type": "boolean"
+        },
+        "contact": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sectionTitles": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "nav": {
+      "type": "object",
+      "properties": {
+        "store": {
+          "type": "string",
+          "minLength": 1
+        },
+        "library": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "store",
+        "library",
+        "profile",
+        "contact"
+      ],
+      "additionalProperties": false
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "defaultTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleTemplate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultDescription": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "defaultTitle",
+        "titleTemplate",
+        "defaultDescription"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "nav",
+    "seo"
+  ],
+  "additionalProperties": false
+}

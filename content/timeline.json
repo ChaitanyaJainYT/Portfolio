@@ -1,0 +1,72 @@
+{
+  "$schema": "../schemas/timeline.schema.json",
+  "items": [
+    {
+      "type": "work",
+      "title": "Senior Software Engineer",
+      "org": "Enterprise Software Company",
+      "_todo": "Replace placeholder org names with real employers.",
+      "start": "2024-01",
+      "summary": "Leading AI-powered tooling for support and engineering workflows.",
+      "highlights": [
+        "Shipped an LLM-based RCA pipeline used by 100+ support engineers",
+        "Cut incident review time from days to under an hour",
+        "Mentored 4 engineers through their first production launches"
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Software Engineer",
+      "org": "Cloud Services Company",
+      "_todo": "Replace placeholder org names with real employers.",
+      "start": "2021-06",
+      "end": "2023-12",
+      "summary": "Built internal platforms: bots, dashboards and approval workflows.",
+      "highlights": [
+        "Launched a Teams bot adopted by 40+ squads",
+        "Replaced email approvals with audited Power Platform flows",
+        "Owned CI/CD for 6 services"
+      ]
+    },
+    {
+      "type": "work",
+      "title": "Associate Software Engineer",
+      "org": "Software Services Company",
+      "_todo": "Replace placeholder org names with real employers.",
+      "start": "2020-01",
+      "end": "2021-05",
+      "summary": "Full-stack feature work across web apps and integrations.",
+      "highlights": [
+        "Delivered 20+ client features across 3 product teams",
+        "Introduced automated regression suite that caught 30+ escapes"
+      ]
+    },
+    {
+      "type": "education",
+      "title": "Bachelor of Technology, Computer Science",
+      "org": "State University",
+      "_todo": "Replace placeholder institution with your university.",
+      "start": "2016-06",
+      "end": "2020-05",
+      "summary": "Focus on distributed systems and machine learning.",
+      "highlights": ["Graduated with distinction", "Led the coding club"]
+    },
+    {
+      "type": "milestone",
+      "title": "First open-source contribution merged",
+      "org": "Open Source Community",
+      "start": "2022-08",
+      "summary": "A fix to a popular Node.js toolkit — hooked ever since.",
+      "highlights": ["20+ contributions since"]
+    },
+    {
+      "type": "award",
+      "title": "Automation Award — Employee of the Quarter",
+      "org": "Enterprise Software Company",
+      "_todo": "Replace with your real award if applicable.",
+      "start": "2023-10",
+      "summary": "Recognized for saving 40+ hours of manual work per week across teams.",
+      "highlights": ["Nominated by 3 peer teams"]
+    }
+  ]
+}

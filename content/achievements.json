@@ -1,0 +1,77 @@
+{
+  "$schema": "../schemas/achievements.schema.json",
+  "items": [
+    {
+      "title": "Cloud Architect",
+      "description": "Designed and shipped 12+ production Azure solutions.",
+      "icon": "☁️",
+      "rarity": "epic",
+      "unlocked": true,
+      "unlockedDate": "2025-06"
+    },
+    {
+      "title": "AI Pioneer",
+      "description": "Built LLM-powered tools used by 100+ people.",
+      "icon": "🤖",
+      "rarity": "legendary",
+      "unlocked": true,
+      "unlockedDate": "2025-03"
+    },
+    {
+      "title": "Automation Wizard",
+      "description": "Automated 40+ hours of manual work away, every week.",
+      "icon": "🪄",
+      "rarity": "epic",
+      "unlocked": true,
+      "unlockedDate": "2024-11"
+    },
+    {
+      "title": "Full-Stack Flex",
+      "description": "Shipped features across frontend, backend and pipelines.",
+      "icon": "🎭",
+      "rarity": "rare",
+      "unlocked": true,
+      "unlockedDate": "2024-02"
+    },
+    {
+      "title": "Team Player",
+      "description": "Mentored 5 engineers through their first production launches.",
+      "icon": "🤝",
+      "rarity": "common",
+      "unlocked": true,
+      "unlockedDate": "2025-09"
+    },
+    {
+      "title": "Ship It",
+      "description": "100+ releases with zero rollbacks.",
+      "icon": "🚀",
+      "rarity": "common",
+      "unlocked": true,
+      "unlockedDate": "2026-04"
+    },
+    {
+      "title": "Kubernetes wrangler",
+      "description": "Run production workloads on Kubernetes.",
+      "icon": "☸️",
+      "rarity": "rare",
+      "unlocked": false,
+      "progress": 40
+    },
+    {
+      "title": "Certified Cloud Pro",
+      "description": "Pass the advanced cloud certification exam.",
+      "icon": "🏅",
+      "rarity": "epic",
+      "unlocked": false,
+      "progress": 60
+    },
+    {
+      "title": "Open Source Hero",
+      "description": "Land 25 merged contributions to external projects.",
+      "icon": "🌟",
+      "rarity": "legendary",
+      "unlocked": false,
+      "progress": 20
+    }
+  ]
+}

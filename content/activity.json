@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/activity.schema.json",
+  "items": [
+    {
+      "title": "AI RCA Generator v3 kickoff",
+      "date": "2026-12-05",
+      "project": "ai-rca-generator",
+      "version": "v3.0",
+      "description": "Review queue and evidence streaming in progress."
+    },
+    {
+      "title": "Portfolio launcher redesign shipped",
+      "date": "2026-11-02",
+      "project": "portfolio-website",
+      "description": "Steam-style library deck, skill tree and quest log."
+    },
+    {
+      "title": "Teams Productivity Bot v2.1 released",
+      "date": "2026-09-15",
+      "project": "teams-productivity-bot",
+      "version": "v2.1",
+      "description": "Faster poll results and timezone-aware reminders."
+    },
+    {
+      "title": "Monitoring dashboard: alert rules view",
+      "date": "2026-08-03",
+      "project": "azure-monitoring-dashboard",
+      "description": "Drill down from subscription to resource-group alerts."
+    },
+    {
+      "title": "Support Knowledge Search goes live",
+      "date": "2026-06-20",
+      "project": "support-knowledge-search",
+      "description": "Rolled out to the support org under NDA."
+    }
+  ]
+}

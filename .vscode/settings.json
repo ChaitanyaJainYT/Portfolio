@@ -1,0 +1,14 @@
+{
+  // Map each content file to its generated JSON Schema (plan §5.5).
+  // Regenerate with `npm run schemas` after editing src/lib/schemas.ts.
+  "json.schemas": [
+    { "fileMatch": ["/content/projects.json"], "url": "./schemas/projects.schema.json" },
+    { "fileMatch": ["/content/profile.json"], "url": "./schemas/profile.schema.json" },
+    { "fileMatch": ["/content/skills.json"], "url": "./schemas/skills.schema.json" },
+    { "fileMatch": ["/content/timeline.json"], "url": "./schemas/timeline.schema.json" },
+    { "fileMatch": ["/content/achievements.json"], "url": "./schemas/achievements.schema.json" },
+    { "fileMatch": ["/content/activity.json"], "url": "./schemas/activity.schema.json" },
+    { "fileMatch": ["/content/site.json"], "url": "./schemas/site.schema.json" }
+  ],
+  "json.schemaDownloadEnable": false
+}
