@@ -191,4 +191,106 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+
+  /* ---------------------------------------------------------------- */
+  /* Phase 3: hero backdrop, ticker, hex avatar, GameTile hover (D12)  */
+  /* ---------------------------------------------------------------- */
+
+  /* Slow aurora drift behind the hero (kills itself under reduced motion) */
+  .aurora {
+    background:
+      radial-gradient(
+        55% 70% at 82% 8%,
+        color-mix(in oklab, var(--accent) 20%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 60% at 8% 92%,
+        color-mix(in oklab, #66c0f4 14%, transparent),
+        transparent 70%
+      );
+    animation: aurora-drift 16s ease-in-out infinite alternate;
+  }
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(-1.5%, -1%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(1.5%, 1.5%, 0) scale(1.05);
+    }
+  }
+
+  /* Perspective floor grid (decorative, aria-hidden) */
+  .hero-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--accent) 35%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in oklab, var(--accent) 35%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 78%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 78%);
+    transform: perspective(560px) rotateX(62deg) scale(1.8);
+    transform-origin: bottom center;
+  }
+
+  /* "Now playing" marquee ticker */
+  .marquee-track {
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Futuristic hex avatar frame: rotating conic neon border */
+  .hex-clip {
+    clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+  }
+  .hex-spin {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 130deg,
+      var(--accent) 210deg,
+      #66c0f4 290deg,
+      transparent 360deg
+    );
+    animation: hex-spin-rotate 5s linear infinite;
+  }
+  @keyframes hex-spin-rotate {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* GameTile lift/scale/glow — fine-pointer devices with motion allowed (D12) */
+  .game-tile {
+    transition:
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+  .game-tile__cover {
+    transition: transform 240ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .game-tile:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+      box-shadow:
+        0 0 20px var(--glow),
+        0 10px 24px rgb(0 0 0 / 0.45);
+    }
+    .game-tile:hover .game-tile__cover {
+      transform: scale(1.04);
+    }
+  }
 }

@@ -97,15 +97,15 @@ export default function Navbar({
           <ThemeSwitcher />
 
           {resume ? (
-            <Button
-              href={resume}
-              download
-              className="hidden sm:inline-flex"
-              variant="primary"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              Resume
-            </Button>
+            /* Wrapper (not Button className) — `hidden` + `inline-flex` on one
+               element is a CSS-order coin flip; Tailwind emits .inline-flex
+               after .hidden, which left this visible at 360px (viewport check). */
+            <span className="hidden sm:inline-flex">
+              <Button href={resume} download variant="primary">
+                <Download className="h-4 w-4" aria-hidden />
+                Resume
+              </Button>
+            </span>
           ) : null}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
-import { collectAssetIssues } from "@/lib/assets";
+import { PUBLIC_DIR, collectAssetIssues } from "@/lib/assets";
 import { normalizeProject, sortForLibrary } from "@/lib/normalize";
 import type { NavLink } from "@/types";
 import {
@@ -191,4 +191,49 @@ export function getNavLinks(): NavLink[] {
     links.push({ label: site.nav.contact, href: "/#contact", match: "/#contact" });
   }
   return links;
+}
+
+/* ------------------------------------------------------------------ */
+/* Home helpers (Phase 3)                                              */
+/* ------------------------------------------------------------------ */
+
+export interface HomeStats {
+  /** Visible project count unless profile.stats.projectsBuilt overrides it. */
+  projectsBuilt: number;
+  /** Unique tech names across skill groups unless overridden. */
+  technologies: number;
+  yearsExperience: number | null;
+  contributions: number | null;
+}
+
+/**
+ * Stat-strip numbers (plan §9.7): explicit `profile.stats` values win;
+ * anything null is computed from content so the strip can never drift
+ * from the library it describes.
+ */
+export function getStats(): HomeStats {
+  const explicit = getProfile().stats ?? {};
+  const techNames = new Set(
+    getSkills().groups.flatMap((g) => g.skills.map((s) => s.label)),
+  );
+  return {
+    projectsBuilt: explicit.projectsBuilt ?? getProjects().length,
+    technologies: explicit.technologies ?? techNames.size,
+    yearsExperience: explicit.yearsExperience ?? null,
+    contributions: explicit.contributions ?? null,
+  };
+}
+
+/**
+ * Avatar path from profile.json if the file actually exists under /public,
+ * else undefined — callers fall back to `<CoverArt variant="avatar">`
+ * (plan §5, no broken images). Remote URLs pass through untouched.
+ * No basePath prefix here; callers apply `withBase()` at render time.
+ */
+export function getProfileAvatar(): string | undefined {
+  const configured = getProfile().avatar;
+  if (!configured) return undefined;
+  if (/^https?:\/\//.test(configured)) return configured;
+  const rel = configured.replace(/^\//, "");
+  return fs.existsSync(path.join(PUBLIC_DIR, rel)) ? configured : undefined;
 }

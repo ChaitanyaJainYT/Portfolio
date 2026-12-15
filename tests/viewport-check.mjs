@@ -102,6 +102,24 @@ for (const vp of VIEWPORTS) {
       if (badResponses.length) failures.push(`${label}: bad responses → ${badResponses.slice(0, 5).join(" | ")}`);
       if (forbidden.length) failures.push(`${label}: forbidden third-party request → ${forbidden[0]}`);
 
+      // Scroll through the page so ScrollReveal/Counter animations run, then
+      // settle — otherwise artifacts capture mid-count numbers and empty reveals.
+      // inline `scroll-behavior: auto` overrides the site's smooth scrolling so
+      // each scrollTo lands instantly (smooth retargeting never reaches row 2).
+      await page.evaluate(async () => {
+        const html = document.documentElement;
+        const prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        const step = 500;
+        for (let y = 0; y <= document.body.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        window.scrollTo(0, 0);
+        html.style.scrollBehavior = prev;
+      });
+      await page.waitForTimeout(1600); // Counter ≤1.2s + reveal 0.5s + margin
+
       await page.screenshot({
         path: join(ARTIFACTS, `${vp.name}-${slug(route)}.png`),
         fullPage: true,

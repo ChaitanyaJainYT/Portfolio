@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
 import { getNavLinks, getProfile, getSiteConfig } from "@/lib/content";
-import { SITE_URL, withBase } from "@/lib/paths";
+import { SITE_URL } from "@/lib/paths";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -47,7 +47,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar
           handle={profile.handle}
           links={getNavLinks()}
-          resume={profile.resume ? withBase(profile.resume) : undefined}
+          /* Raw path: next/link applies basePath itself (paths.ts rule) */
+          resume={profile.resume ?? undefined}
         />
         <main id="main">{children}</main>
         <Footer socials={profile.socials} />

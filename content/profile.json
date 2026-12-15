@@ -29,5 +29,11 @@
     "current": 9420,
     "max": 10000,
     "nextLabel": "Next: Principal Engineer"
-  }
+  },
+  "loadout": [
+    { "label": "Primary", "value": "TypeScript / React", "_todo": "Replace with your real stack" },
+    { "label": "Backend", "value": "Node · Python", "_todo": "Replace with your real stack" },
+    { "label": "Cloud", "value": "AWS · GCP", "_todo": "Replace with your real stack" },
+    { "label": "AI", "value": "LLM agents · RAG", "_todo": "Replace with your real stack" }
+  ]
 }

@@ -20,6 +20,7 @@ export function ProgressBar({
   label,
   tone = "accent",
   showValue = false,
+  valueLabel,
   className,
   barClassName,
 }: {
@@ -28,6 +29,8 @@ export function ProgressBar({
   label?: string;
   tone?: Tone;
   showValue?: boolean;
+  /** Overrides the default `value/max` readout (e.g. "9,420 XP"). */
+  valueLabel?: string;
   className?: string;
   barClassName?: string;
 }) {
@@ -38,9 +41,7 @@ export function ProgressBar({
         <div className="mb-1 flex items-baseline justify-between gap-2">
           {label ? <span className="telemetry text-muted">{label}</span> : <span />}
           {showValue ? (
-            <span className="telemetry text-text">
-              {value}/{max}
-            </span>
+            <span className="telemetry text-text">{valueLabel ?? `${value}/${max}`}</span>
           ) : null}
         </div>
       ) : null}
