@@ -107,7 +107,14 @@ export function Modal({
           <IconButton icon={<X className="h-4 w-4" />} label="Close dialog" size="sm" onClick={onClose} />
         </div>
         <div className="text-sm text-text">{children}</div>
-        {footer ? <div className="mt-4 flex justify-end gap-2 border-t border-border pt-3">{footer}</div> : null}
+        {/* Sticky so the primary action stays reachable in tall (sheet)
+ content; -1rem cancels the panel's bottom padding so no
+            content slips through under the bar. */}
+        {footer ? (
+          <div className="sticky bottom-[-1rem] -mx-4 -mb-4 mt-4 flex justify-end gap-2 border-t border-border bg-bg-elevated px-4 pb-4 pt-3">
+            {footer}
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body,
