@@ -237,3 +237,14 @@ export function getProfileAvatar(): string | undefined {
   const rel = configured.replace(/^\//, "");
   return fs.existsSync(path.join(PUBLIC_DIR, rel)) ? configured : undefined;
 }
+
+/**
+ * Featured carousel slides (plan §9.2): visible + `featured` projects in
+ * `featuredOrder` (missing orders sort last; stable sort keeps library
+ * order as tiebreaker).
+ */
+export function getFeaturedProjects(): NormalizedProject[] {
+  return getProjects()
+    .filter((p) => p.featured)
+    .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER));
+}

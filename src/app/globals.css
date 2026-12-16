@@ -251,6 +251,17 @@
     }
   }
 
+  /* Featured carousel slide timer (plan §9.2) — element is re-keyed per
+     slide and paused via animation-play-state while the carousel is paused */
+  @keyframes carousel-progress {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
   /* Futuristic hex avatar frame: rotating conic neon border */
   .hex-clip {
     clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
