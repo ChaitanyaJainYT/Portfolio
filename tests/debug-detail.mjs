@@ -20,7 +20,13 @@ const check = (name, ok, detail = "") => {
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+/** True while intentionally visiting a missing URL (real hosts log the 404). */
+let expecting404 = false;
+page.on("console", (m) => {
+  if (m.type() !== "error") return;
+  if (expecting404 && m.text().includes("404")) return;
+  errors.push(m.text());
+});
 page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 page.on("requestfailed", (r) => {
   const err = r.failure()?.errorText ?? "";
@@ -148,8 +154,10 @@ check("counter 08 / 08", lastNav.includes("08 / 08"), lastNav);
 check("next = end of library", lastNav.includes("End of library"));
 
 console.log("unknown slug → 404:");
+expecting404 = true; // real hosts (GitHub Pages) serve a true HTTP 404 here
 const resp = await page.goto(`${BASE}/projects/does-not-exist/`, { waitUntil: "load" });
 const body = await page.locator("body").textContent();
+expecting404 = false;
 check("404 page renders", (body ?? "").toLowerCase().includes("404"), `status ${resp?.status()}`);
 
 console.log("mobile 360:");
