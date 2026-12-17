@@ -141,7 +141,19 @@ export function getSiteConfig(): SiteConfig {
 }
 
 export function getProfile(): Profile {
-  return load().profile;
+  const profile = load().profile;
+  // Omit the resume link while the PDF isn't in /public — a dead
+  // Navbar/Hero button (and the RSC prefetch 404 it triggers) is worse
+  // than no button. The buttons reappear on the next build once the file
+  // lands at the configured path (plan §5: missing assets are omitted).
+  if (
+    profile.resume &&
+    !/^https?:\/\//.test(profile.resume) &&
+    !fs.existsSync(path.join(PUBLIC_DIR, profile.resume.replace(/^\//, "")))
+  ) {
+    return { ...profile, resume: undefined };
+  }
+  return profile;
 }
 
 /** Visible (non-hidden) projects in library order. */
