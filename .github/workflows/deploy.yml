@@ -1,0 +1,97 @@
+# Deploy to GitHub Pages (plan §14.1, adapted to npm per D6).
+#
+# Push to main (or manual dispatch) → validate content → lint/typecheck →
+# static export with the computed base path → smoke-test the real artifact
+# the way GitHub Pages serves it (base path + 404 fallback) → deploy.
+# If validation or the smoke tests fail, no artifact is uploaded and the
+# live site stays unchanged (plan §3).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Project site → /repo-name, user site (owner.github.io) → ''.
+      # SITE_URL stays origin-only: src/lib/paths.ts appends the base path
+      # itself (withBase), and metadataBase adds it for relative urls.
+      - name: Compute base path
+        id: base
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER="${GITHUB_REPOSITORY_OWNER}"
+          if [ "$REPO" = "${OWNER}.github.io" ]; then
+            echo "path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/${REPO}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "url=https://${OWNER}.github.io" >> "$GITHUB_OUTPUT"
+
+      - name: Validate content
+        run: npm run validate && npm run schemas && git diff --exit-code schemas/
+
+      - name: Lint & typecheck
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.base.outputs.url }}
+
+      # Verify the export the way GitHub Pages serves it (plan §14.3):
+      # base-path assets/links, deep links, 404 fallback, no console errors.
+      - name: Smoke test the export
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
+          BASE_URL: http://localhost:4173${{ steps.base.outputs.path }}
+        run: |
+          npx playwright install --with-deps chromium
+          npm run preview:pages &
+          for i in $(seq 1 30); do
+            curl -sf "http://localhost:4173${NEXT_PUBLIC_BASE_PATH:-}/" >/dev/null && break
+            sleep 1
+          done
+          node tests/debug-basepath.mjs
+          node tests/debug-detail.mjs
+          node tests/debug-404.mjs
+          npm run test:viewports
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

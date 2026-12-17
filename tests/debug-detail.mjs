@@ -6,6 +6,8 @@
 import { chromium } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:4173";
+/** Base path prefix ("/repo") so href assertions work with and without one. */
+const BP = new URL(BASE).pathname.replace(/\/$/, "");
 const errors = [];
 let failures = 0;
 const check = (name, ok, detail = "") => {
@@ -81,10 +83,10 @@ const techLinks = await page.locator('[aria-labelledby="stack-heading"] a');
 check("tech badges link to filtered library", (await techLinks.count()) >= 4);
 check(
   "first tech link = ?tech=Azure",
-  (await techLinks.first().getAttribute("href")) === "/projects/?tech=Azure",
+  (await techLinks.first().getAttribute("href")) === `${BP}/projects/?tech=Azure`,
 );
 const tagHref = await page.locator('[aria-labelledby="stack-heading"] a[href*="?q="]').first().getAttribute("href");
-check("tags link via ?q=", tagHref === "/projects/?q=RCA", String(tagHref));
+check("tags link via ?q=", tagHref === `${BP}/projects/?q=RCA`, String(tagHref));
 
 // Related (plan §11.8)
 const relatedTitles = await page

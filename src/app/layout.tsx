@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
 import { getNavLinks, getProfile, getSiteConfig } from "@/lib/content";
-import { SITE_URL } from "@/lib/paths";
+import { BASE_PATH, SITE_URL } from "@/lib/paths";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -26,7 +26,10 @@ const profile = getProfile();
 const themeScript = `(function(){try{var t=localStorage.getItem("arcade-theme");if(t==="steam"||t==="cyberpunk"||t==="xbox"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  /* SITE_URL is origin-only (paths.ts); the base path must be added here so
+     relative canonicals/OG urls resolve to /repo-name/… on a project site
+     (plan §4: metadataBase = NEXT_PUBLIC_SITE_URL + base path). */
+  metadataBase: new URL(`${BASE_PATH}/`, SITE_URL),
   title: { default: site.seo.defaultTitle, template: site.seo.titleTemplate },
   description: site.seo.defaultDescription,
 };
