@@ -75,8 +75,18 @@ export function Button(props: ButtonProps) {
         </a>
       );
     }
+    // File downloads are not app routes: render a plain anchor so the
+    // router never prefetches them (static export requests `<href>.txt`
+    // for RSC payloads, which 404s for real files on GitHub Pages).
+    if (download) {
+      return (
+        <a href={href} className={cls} aria-label={ariaLabel} download="">
+          {children}
+        </a>
+      );
+    }
     return (
-      <Link href={href} className={cls} aria-label={ariaLabel} download={download ? "" : undefined}>
+      <Link href={href} className={cls} aria-label={ariaLabel}>
         {children}
       </Link>
     );
