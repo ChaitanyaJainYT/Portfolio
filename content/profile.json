@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/profile.schema.json",
-  "_todo": "Replace placeholder email, social URLs, resume PDF, avatar and stats with real data before going live.",
+  "_todo": "Pending: real email (Phase 7 About), avatar image, bio, stats, loadout values. Resume PDF must exist at public/resume/Chaitanya-Resume.pdf.",
   "name": "Chaitanya",
   "handle": "CHAITANYA.JS",
   "headline": "Building Products, Automations & AI",
@@ -15,10 +15,10 @@
     "Placeholder bio paragraph two: replace this in content/profile.json."
   ],
   "socials": [
-    { "type": "github", "url": "https://github.com/your-username" },
-    { "type": "linkedin", "url": "https://linkedin.com/in/your-username" }
+    { "type": "github", "url": "https://github.com/ChaitanyaJainYT" },
+    { "type": "linkedin", "url": "https://www.linkedin.com/in/chaitanya-jain-896741222/" }
   ],
-  "githubUsername": "your-username",
+  "githubUsername": "ChaitanyaJainYT",
   "stats": {
     "yearsExperience": 6,
     "technologies": null,
