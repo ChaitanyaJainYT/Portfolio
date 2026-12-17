@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { fileHref } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "./Tooltip";
 
@@ -81,13 +82,25 @@ export function IconButton(props: IconButtonProps) {
         >
           {inner}
         </a>
+      ) : download ? (
+        // Plain anchor for file downloads: the router would prefetch
+        // `<href>.txt` (static-export RSC convention) and would not apply
+        // basePath — fileHref() covers the prefix here instead.
+        <a
+          href={fileHref(href)}
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          className={cls}
+          aria-label={label}
+          download=""
+        >
+          {inner}
+        </a>
       ) : (
         <Link
           href={href}
           ref={ref as React.Ref<HTMLAnchorElement>}
           className={cls}
           aria-label={label}
-          download={download ? "" : undefined}
         >
           {inner}
         </Link>

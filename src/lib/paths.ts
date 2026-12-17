@@ -17,3 +17,13 @@ export function withBase(p: string): string {
 export function absoluteUrl(p: string): string {
   return `${SITE_URL}${withBase(p)}`;
 }
+
+/**
+ * Href for file downloads rendered as a plain `<a>` (Button/IconButton skip
+ * the router for downloads, so nothing else applies basePath to them).
+ * Idempotent: paths already carrying the base prefix pass through untouched.
+ */
+export function fileHref(href: string): string {
+  if (!href.startsWith("/") || href.startsWith(`${BASE_PATH}/`)) return href;
+  return `${BASE_PATH}${href}`;
+}

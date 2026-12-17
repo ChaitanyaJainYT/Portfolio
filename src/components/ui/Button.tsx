@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { fileHref } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -78,9 +79,11 @@ export function Button(props: ButtonProps) {
     // File downloads are not app routes: render a plain anchor so the
     // router never prefetches them (static export requests `<href>.txt`
     // for RSC payloads, which 404s for real files on GitHub Pages).
+    // Plain anchors also bypass next/link's basePath handling, so the
+    // href gets the base prefix here instead.
     if (download) {
       return (
-        <a href={href} className={cls} aria-label={ariaLabel} download="">
+        <a href={fileHref(href)} className={cls} aria-label={ariaLabel} download="">
           {children}
         </a>
       );

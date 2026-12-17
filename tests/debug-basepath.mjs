@@ -36,6 +36,11 @@ const info = await page.evaluate((bp) => {
   );
   return {
     resume: hrefs.filter((h) => h && h.includes("resume")),
+    // Plain <a> file links must carry the base prefix themselves (the
+    // router does not touch them) — a raw "/resume/…" would 404 on Pages.
+    resumePrefixOk: hrefs
+      .filter((h) => h && h.includes("resume"))
+      .every((h) => h.startsWith("http") || h.startsWith(bp ? `${bp}/` : "/")),
     sampleAssets: assets.slice(0, 4),
     navSample: [...new Set(nav)].slice(0, 6),
     doublePrefix: [...hrefs, ...assets].filter(
@@ -53,11 +58,14 @@ const ok =
   result.status === 200 &&
   consoleErrors.length === 0 &&
   info.doublePrefix.length === 0 &&
+  info.resumePrefixOk &&
   info.bodyText &&
   info.tiles > 0;
 await browser.close();
 if (!ok) {
-  console.error("✗ base path check failed");
+  console.error(
+    `✗ base path check failed${info.resumePrefixOk ? "" : " (resume href missing base prefix)"}`,
+  );
   process.exit(1);
 }
 console.log("✓ base path check passed");
