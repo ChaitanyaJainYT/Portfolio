@@ -70,13 +70,17 @@ export default function Navbar({
                 )}
               >
                 {link.label}
-                {active ? (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute inset-x-2 bottom-0 h-0.5 bg-accent"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                ) : null}
+                {/* Always rendered (visibility toggles) so the static 404
+                    page hydrates cleanly at any pathname — an extra
+                    element here would be a structural hydration mismatch. */}
+                <motion.span
+                  layoutId={active ? "nav-underline" : undefined}
+                  className={cn(
+                    "absolute inset-x-2 bottom-0 h-0.5 bg-accent transition-opacity duration-200",
+                    active ? "opacity-100" : "opacity-0",
+                  )}
+                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                />
               </Link>
             );
           })}

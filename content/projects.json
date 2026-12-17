@@ -30,6 +30,14 @@
         { "title": "Used by 100+ support engineers", "rarity": "legendary" }
       ],
       "metrics": { "Users": "100+", "Hours saved / week": "20+" },
+      "diagram": {
+        "steps": [
+          { "label": "Incident alert", "sub": "Azure webhook" },
+          { "label": "Log ingest", "sub": "Kusto + tickets" },
+          { "label": "LLM synthesis", "sub": "Azure OpenAI" },
+          { "label": "RCA draft", "sub": "Human review" }
+        ]
+      },
       "related": ["ai-rca-generator"]
     },
     {
@@ -77,6 +85,13 @@
         "Cut standup status-chasing to zero"
       ],
       "metrics": { "Squads": "40+", "Messages / week": "2k+" },
+      "diagram": {
+        "steps": [
+          { "label": "Teams command", "sub": "Message trigger" },
+          { "label": "Bot core", "sub": "Node.js router" },
+          { "label": "Card response", "sub": "Poll / reminder" }
+        ]
+      },
       "related": ["ai-meeting-bot"]
     },
     {

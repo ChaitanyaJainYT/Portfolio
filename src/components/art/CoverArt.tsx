@@ -20,6 +20,11 @@ interface Props {
   category?: string;
   /** Project status — paints the top edge (plan §5.1). */
   status?: string;
+  /**
+   * Skip the painted title text (e.g. MetaBox, where an HTML `h1`
+   * overlays the art and the duplicate would collide with it).
+   */
+  hideTitle?: boolean;
   className?: string;
 }
 
@@ -78,6 +83,7 @@ export function CoverArt({
   variant = "capsule",
   category,
   status,
+  hideTitle = false,
   className,
 }: Props) {
   const { w, h, chars, titleSize } = DIMS[variant];
@@ -153,7 +159,8 @@ export function CoverArt({
       {/* Title (uppercase, wrapped, Space Grotesk via .font-display).
           Capsule baseline sits at y=158 so the HTML category chip
           (bottom-left overlay, top edge ≈166 units) never covers it. */}
-      {variant === "avatar" ? (
+      {!hideTitle && (
+        variant === "avatar" ? (
         <text
           x={w / 2}
           y={h / 2}
@@ -189,7 +196,7 @@ export function CoverArt({
             </tspan>
           ))}
         </text>
-      )}
+      ))}
 
       {/* Mono corner tag */}
       <text

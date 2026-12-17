@@ -57,9 +57,16 @@ export default function MobileTabBar({ nav }: { nav: NavLabels }) {
                   active ? "text-accent" : "text-muted",
                 )}
               >
-                {active ? (
-                  <span aria-hidden className="absolute inset-x-4 top-0 h-0.5 bg-accent" />
-                ) : null}
+                {/* Always rendered (visibility toggles): an extra element in
+                   only one branch breaks hydration of the prerendered 404
+                   page when it is served under a matching pathname. */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-4 top-0 h-0.5 bg-accent transition-opacity duration-200",
+                    active ? "opacity-100" : "opacity-0",
+                  )}
+                />
                 <Icon className="h-5 w-5" aria-hidden />
                 <span className="telemetry text-[10px]">{tab.label}</span>
               </Link>
