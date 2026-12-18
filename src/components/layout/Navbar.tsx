@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Gamepad2, Search, Download } from "lucide-react";
+import { Gamepad2, Search, Download, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { Button, IconButton, Kbd } from "@/components/ui";
+import { loadFx, onFxChange, saveFx } from "@/lib/fx";
+import { playBlip } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import type { NavLink } from "@/types";
 
@@ -28,6 +30,7 @@ export default function Navbar({
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [sound, setSound] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -35,6 +38,18 @@ export default function Navbar({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  /* Sound toggle (plan §13: navbar switch, default OFF, never autoplay) */
+  useEffect(() => {
+    setSound(loadFx().sound);
+    return onFxChange(() => setSound(loadFx().sound));
+  }, []);
+
+  const toggleSound = () => {
+    const next = saveFx({ sound: !sound }).sound;
+    setSound(next);
+    if (next) playBlip("click"); // audible confirmation the moment it's on
+  };
 
   const openSearch = () => {
     window.dispatchEvent(new CustomEvent("arcade:open-search"));
@@ -103,6 +118,26 @@ export default function Navbar({
           </IconButton>
 
           <ThemeSwitcher />
+
+          {/* Wrapper span (same CSS-order rule as the resume button below):
+              hidden below lg — at 768px the action row overflows by one
+              button's width. Tablet/mobile users get the same toggle in the
+              command palette's Settings group. */}
+          <span className="hidden lg:inline-flex">
+            <IconButton
+              icon={
+                sound ? (
+                  <Volume2 className="h-4 w-4 shrink-0" />
+                ) : (
+                  <VolumeX className="h-4 w-4 shrink-0" />
+                )
+              }
+              label={sound ? "Sound on — click to mute" : "Sound off — click to enable"}
+              aria-pressed={sound}
+              variant="outline"
+              onClick={toggleSound}
+            />
+          </span>
 
           {resume ? (
             /* Wrapper (not Button className) — `hidden` + `inline-flex` on one

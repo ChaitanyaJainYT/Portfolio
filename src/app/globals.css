@@ -55,6 +55,25 @@
   --glow: rgba(155, 240, 11, 0.3);
 }
 
+/* Konami-code easter-egg theme (plan §13) — applied at runtime only and
+   never written to localStorage, so the no-flash script ignores it and a
+   reload reverts to the saved theme. */
+[data-theme="rainbow"] {
+  color-scheme: dark;
+  --bg: #150a26;
+  --bg-elevated: #1e1138;
+  --surface: #251645;
+  --border: rgba(255, 0, 230, 0.35);
+  --accent: #ff00e6;
+  --accent-2: #00ffc8;
+  --text: #fff7ff;
+  --text-muted: #d8b8f0;
+  --success: #00ffc8;
+  --warn: #ffe600;
+  --danger: #ff5c8a;
+  --glow: rgba(255, 0, 230, 0.4);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
@@ -142,6 +161,11 @@
        the component can stay hydration-identical for every preference) */
     .timeline-fill {
       transform: none !important;
+    }
+    /* Cursor glow (plan §13: disabled on reduced motion) — it tracks the
+       pointer, which is exactly the kind of motion this preference bans */
+    .cursor-glow {
+      display: none !important;
     }
   }
 }
@@ -323,6 +347,102 @@
     }
     .game-tile:hover .game-tile__cover {
       transform: scale(1.04);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Phase 8: page fade, cursor glow, 404 blink, cheat toast           */
+  /* ---------------------------------------------------------------- */
+
+  /* Route-change fade (template.tsx). Remounted per navigation, so the
+     animation replays once per route change — never a blocking exit.
+     Reduced motion: the global * rule collapses it to 0.01ms; the fx pref
+     (`data-fx-transitions="off"`) kills it outright. */
+  .page-enter {
+    animation: page-enter 180ms ease-out both;
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  [data-fx-transitions="off"] .page-enter {
+    animation: none;
+  }
+
+  /* Cursor-following glow (FxLayer): fine pointers only (JS gate), hidden
+     on reduced motion (base rule) and when the `cursor` pref is off. */
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 360px;
+    height: 360px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: -1; /* behind content, above the body background */
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--accent) 15%, transparent),
+      transparent 65%
+    );
+    transform: translate3d(-9999px, -9999px, 0);
+    will-change: transform;
+  }
+  [data-fx-cursor="off"] .cursor-glow {
+    display: none;
+  }
+
+  /* 404 "INSERT COIN" blink (plan §13) — static under reduced motion
+     (global rule collapses it to a single 0.01ms frame, no fill mode). */
+  .insert-coin {
+    animation: insert-coin-blink 1.2s step-end infinite;
+  }
+  @keyframes insert-coin-blink {
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  /* Cheat-code toast (FxLayer) — role="status" live region, hidden when
+     empty so it never occupies space. */
+  .fx-toast {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    z-index: 55;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    box-shadow: 0 0 20px var(--glow);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    animation: toast-in 200ms ease-out both;
+  }
+  .fx-toast:empty {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .fx-toast {
+      bottom: 1.5rem;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 }

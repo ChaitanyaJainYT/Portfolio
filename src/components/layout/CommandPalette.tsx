@@ -3,7 +3,19 @@
 import Fuse from "fuse.js";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Download, Gamepad2, LayoutGrid, Mail, Palette, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  Gamepad2,
+  LayoutGrid,
+  Mail,
+  MousePointer,
+  Palette,
+  Search,
+  Sparkles,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -14,6 +26,7 @@ import {
   type ReactNode,
 } from "react";
 import { GitHubIcon, Kbd, Modal } from "@/components/ui";
+import { FX_DEFAULTS, loadFx, onFxChange, saveFx, type FxPrefs } from "@/lib/fx";
 import { fileHref } from "@/lib/paths";
 import { applyTheme, nextTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -99,6 +112,7 @@ export default function CommandPalette({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [recents, setRecents] = useState<string[]>([]);
+  const [fx, setFx] = useState<FxPrefs>(FX_DEFAULTS);
   const inputRef = useRef<HTMLInputElement>(null);
   const openRef = useRef(false);
   const pathname = usePathname();
@@ -110,11 +124,14 @@ export default function CommandPalette({
   useEffect(() => {
     pathnameRef.current = pathname;
   }, [pathname]);
+  /* Settings labels must reflect the live toggles (navbar switches them too). */
+  useEffect(() => onFxChange(() => setFx(loadFx())), []);
 
   const openPalette = useCallback(() => {
     setQuery("");
     setActive(0);
     setRecents(loadRecents());
+    setFx(loadFx());
     setOpen(true);
   }, []);
   const closePalette = useCallback(() => setOpen(false), []);
@@ -233,6 +250,42 @@ export default function CommandPalette({
         )
       : actions;
 
+    /* Per-effect disable switches (plan §20: extras individually
+       disableable) — same prefs the navbar toggle writes. */
+    const settings: Option[] = [
+      {
+        id: "set-sound",
+        label: `Sound: ${fx.sound ? "ON" : "OFF"}`,
+        hint: "UI blips",
+        icon: fx.sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />,
+        onSelect: () => saveFx({ sound: !fx.sound }),
+      },
+      {
+        id: "set-cursor",
+        label: `Cursor glow: ${fx.cursor ? "ON" : "OFF"}`,
+        hint: "desktop only",
+        icon: <MousePointer className="h-4 w-4" />,
+        onSelect: () => saveFx({ cursor: !fx.cursor }),
+      },
+      {
+        id: "set-transitions",
+        label: `Page transitions: ${fx.transitions ? "ON" : "OFF"}`,
+        hint: "route fade",
+        icon: <ArrowRight className="h-4 w-4" />,
+        onSelect: () => saveFx({ transitions: !fx.transitions }),
+      },
+      {
+        id: "set-eggs",
+        label: `Easter eggs: ${fx.eggs ? "ON" : "OFF"}`,
+        hint: "Konami code…",
+        icon: <Sparkles className="h-4 w-4" />,
+        onSelect: () => saveFx({ eggs: !fx.eggs }),
+      },
+    ];
+    const settingOpts = q
+      ? settings.filter((s) => s.label.toLowerCase().includes(q))
+      : settings;
+
     const toOption = (p: PaletteProject, prefix: string): Option => ({
       id: `${prefix}-${p.slug}`,
       label: p.title,
@@ -251,6 +304,7 @@ export default function CommandPalette({
       if (recentOpts.length > 0) out.push({ heading: "Recent", options: recentOpts });
     }
     if (actionOpts.length > 0) out.push({ heading: "Actions", options: actionOpts });
+    if (settingOpts.length > 0) out.push({ heading: "Settings", options: settingOpts });
 
     const projectOpts = (
       q ? fuse.search(q).map((r) => r.item) : projects
@@ -258,7 +312,7 @@ export default function CommandPalette({
     if (projectOpts.length > 0) out.push({ heading: "Projects", options: projectOpts });
 
     return out;
-  }, [open, query, projects, recents, fuse, resume, github, email]);
+  }, [open, query, projects, recents, fuse, resume, github, email, fx]);
 
   const flat = useMemo(
     () => groups.flatMap((g) => g.options),
