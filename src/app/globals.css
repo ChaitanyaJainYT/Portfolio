@@ -99,6 +99,21 @@
     text-wrap: balance;
   }
 
+  /* Nav underline (D16: the span is always rendered, visibility toggles).
+     Framer's `layoutId` handoff writes an inline `opacity: 1` onto any span
+     that ever lost the underline and never cleans it up — inline styles
+     beat the Tailwind `opacity-0` class, so inactive tabs kept a stuck
+     underline after the first navigation. Pin the computed value to
+     `aria-current` instead: `!important` wins over inline, the element's
+     `transition-opacity` still fades when the attribute flips, and framer
+     keeps animating `transform` (the slide between tabs). */
+  .nav-underline {
+    opacity: 0 !important;
+  }
+  [aria-current="page"] > .nav-underline {
+    opacity: 1 !important;
+  }
+
   /* Visible focus ring in every theme — never remove (plan §15) */
   :focus-visible {
     outline: 2px solid var(--accent);

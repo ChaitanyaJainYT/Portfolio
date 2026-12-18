@@ -72,11 +72,15 @@ export default function Navbar({
                 {link.label}
                 {/* Always rendered (visibility toggles) so the static 404
                     page hydrates cleanly at any pathname — an extra
-                    element here would be a structural hydration mismatch. */}
+                    element here would be a structural hydration mismatch.
+                    Visibility is pinned by the `.nav-underline` rules in
+                    globals.css: framer's layoutId handoff leaves an inline
+                    `opacity: 1` on spans that lost the underline, which
+                    would beat these classes and stick around forever. */}
                 <motion.span
                   layoutId={active ? "nav-underline" : undefined}
                   className={cn(
-                    "absolute inset-x-2 bottom-0 h-0.5 bg-accent transition-opacity duration-200",
+                    "nav-underline absolute inset-x-2 bottom-0 h-0.5 bg-accent transition-opacity duration-200",
                     active ? "opacity-100" : "opacity-0",
                   )}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
