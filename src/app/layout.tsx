@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
 import CommandPalette, { type PaletteProject } from "@/components/layout/CommandPalette";
+import FxLayer from "@/components/layout/FxLayer";
 import { getNavLinks, getProfile, getProjects, getSiteConfig } from "@/lib/content";
 import { BASE_PATH, SITE_URL } from "@/lib/paths";
 
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <Footer socials={profile.socials} />
         <MobileTabBar nav={site.nav} />
+        <FxLayer handle={profile.handle} email={profile.email ?? undefined} />
       </body>
     </html>
   );
