@@ -24,6 +24,11 @@ export function Modal({
   className,
   /** Width class; default is a centered 32rem panel. */
   panelClassName,
+  /**
+   * Element to focus when the dialog opens instead of the first focusable
+   * node in the panel (the command palette focuses its search input).
+   */
+  initialFocus,
 }: {
   open: boolean;
   onClose: () => void;
@@ -33,6 +38,7 @@ export function Modal({
   footer?: ReactNode;
   className?: string;
   panelClassName?: string;
+  initialFocus?: { current: HTMLElement | null };
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -43,7 +49,7 @@ export function Modal({
 
     const panel = panelRef.current;
     const first = panel?.querySelector<HTMLElement>(FOCUSABLE);
-    (first ?? panel)?.focus();
+    (initialFocus?.current ?? first ?? panel)?.focus();
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -74,7 +80,7 @@ export function Modal({
       document.body.style.overflow = prevOverflow;
       restoreRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open, onClose, initialFocus]);
 
   if (!open || typeof document === "undefined") return null;
 

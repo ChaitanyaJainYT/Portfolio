@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Palette, Check } from "lucide-react";
 import { IconButton, SegmentedControl, type SegmentedOption } from "@/components/ui";
+import { applyTheme } from "@/lib/theme";
 import type { ThemeName } from "@/types";
 
 const THEMES: { id: ThemeName; label: string; swatch: [string, string] }[] = [
@@ -15,15 +16,6 @@ const OPTIONS: SegmentedOption<ThemeName>[] = THEMES.map((t) => ({
   value: t.id,
   label: t.label,
 }));
-
-function applyTheme(id: ThemeName) {
-  document.documentElement.setAttribute("data-theme", id);
-  try {
-    localStorage.setItem("arcade-theme", id);
-  } catch {
-    /* Safari private mode */
-  }
-}
 
 /**
  * Desktop (≥lg): inline STEAM / CYBER / XBOX text toggles (Stitch navbar).

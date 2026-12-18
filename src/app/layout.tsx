@@ -4,7 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
-import { getNavLinks, getProfile, getSiteConfig } from "@/lib/content";
+import CommandPalette, { type PaletteProject } from "@/components/layout/CommandPalette";
+import { getNavLinks, getProfile, getProjects, getSiteConfig } from "@/lib/content";
 import { BASE_PATH, SITE_URL } from "@/lib/paths";
 
 const spaceGrotesk = Space_Grotesk({
@@ -21,6 +22,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 const site = getSiteConfig();
 const profile = getProfile();
+
+/* Command-palette props: only the searchable fields cross into the client
+   bundle (plan §21 — never the full project JSON). */
+const paletteProjects: PaletteProject[] = getProjects().map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  tagline: p.tagline,
+  tags: p.tags,
+  tech: p.tech,
+  categories: p.categories,
+}));
+const githubUrl =
+  profile.socials.find((s) => s.type.toLowerCase() === "github")?.url ??
+  (profile.githubUsername ? `https://github.com/${profile.githubUsername}` : undefined);
 
 /** No-flash theme restore — runs before first paint (plan §6.1). */
 const themeScript = `(function(){try{var t=localStorage.getItem("arcade-theme");if(t==="steam"||t==="cyberpunk"||t==="xbox"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
@@ -54,6 +69,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           resume={profile.resume ?? undefined}
         />
         <main id="main">{children}</main>
+        <CommandPalette
+          projects={paletteProjects}
+          resume={profile.resume ?? undefined}
+          github={githubUrl}
+          email={profile.email ?? undefined}
+        />
         <Footer socials={profile.socials} />
         <MobileTabBar nav={site.nav} />
       </body>
