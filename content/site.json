@@ -17,7 +17,10 @@
     "timeline": "Campaign Quest Log",
     "stats": "Performance Benchmarks",
     "activity": "Recent Releases",
-    "contact": "Ready to Co-op"
+    "contact": "Ready to Co-op",
+    "loadout": "Current Loadout",
+    "achievements": "Achievement Showcase",
+    "contactPing": "Transmit Co-op Ping"
   },
   "nav": {
     "store": "Store",

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useInView, type Variants } from "framer-motion";
-import { createElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -37,7 +37,10 @@ export const staggerContainer: Variants = {
 
 /**
  * Fades/slides children into view once on scroll (`whileInView`, `once`).
- * Under `prefers-reduced-motion` it renders children statically.
+ * Under `prefers-reduced-motion` the transition is zeroed so content appears
+ * instantly — the DOM/attributes stay byte-identical to the server render
+ * either way (branching on `reduce` structurally would mismatch the SSR
+ * inline `style` and break hydration; framer never serializes `transition`).
  */
 export function ScrollReveal({
   children,
@@ -54,10 +57,6 @@ export function ScrollReveal({
 }) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
-    return createElement(as, { className }, children);
-  }
-
   const Tag = motion[as] as typeof motion.div;
 
   return (
@@ -66,7 +65,11 @@ export function ScrollReveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: EASE_OUT, delay }}
+      transition={{
+        duration: reduce ? 0 : 0.5,
+        ease: EASE_OUT,
+        delay: reduce ? 0 : delay,
+      }}
     >
       {children}
     </Tag>

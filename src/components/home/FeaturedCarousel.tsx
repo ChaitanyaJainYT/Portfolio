@@ -52,14 +52,16 @@ export function FeaturedCarousel({
   const touchStartX = useRef<number | null>(null);
   const touchGrace = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const autoplayAvailable = !reduce && n > 1;
-  const paused =
-    !autoplayAvailable ||
-    manuallyPaused ||
-    hoverPaused ||
-    focusPaused ||
-    !inView ||
-    touchPaused;
+  /* Structure (pause button, dots, timer strips, queue label) keys off
+     `autoplayAvailable` only — it must NOT depend on `reduce`, or the SSR
+     HTML and a reduced-motion client render different DOM (React #418).
+     Reduced motion hides the autoplay-only chrome via `motion-reduce:hidden`
+     (CSS) and stops the timer via `autoplayLive` (a timer never serializes). */
+  const autoplayAvailable = n > 1;
+  const autoplayLive = autoplayAvailable && !reduce;
+  const interactionPaused =
+    manuallyPaused || hoverPaused || focusPaused || !inView || touchPaused;
+  const paused = !autoplayLive || interactionPaused;
 
   const goTo = useCallback(
     (i: number) => setIndex(((i % n) + n) % n),
@@ -132,7 +134,10 @@ export function FeaturedCarousel({
   const metrics = Object.entries(project.metrics).slice(0, 2);
   const progressStyle = {
     animation: `carousel-progress ${SLIDE_MS}ms linear`,
-    animationPlayState: paused ? ("paused" as const) : ("running" as const),
+    /* Interaction-only: must stay independent of `reduce` so the inline
+       style matches the server render (frozen under reduced motion by the
+       `motion-reduce:hidden` class below, not by this value). */
+    animationPlayState: interactionPaused ? ("paused" as const) : ("running" as const),
   };
 
   const bannerMedia = project.hero ?? project.cover;
@@ -279,9 +284,11 @@ export function FeaturedCarousel({
               />
             </div>
 
-            {/* Pause / play (accessibility, plan §9.2) */}
+            {/* Pause / play (accessibility, plan §9.2) — hidden under
+                reduced motion, where autoplay never runs (CSS keeps the
+                DOM identical for hydration) */}
             {autoplayAvailable ? (
-              <div className="absolute right-3 top-3">
+              <div className="absolute right-3 top-3 motion-reduce:hidden">
                 <IconButton
                   icon={
                     manuallyPaused ? (
@@ -342,7 +349,11 @@ export function FeaturedCarousel({
           {/* Slide timer progress (bottom edge) */}
           <div className="h-1 w-full bg-bg" aria-hidden>
             {autoplayAvailable ? (
-              <div key={index} className="h-full bg-accent" style={progressStyle} />
+              <div
+                key={index}
+                className="h-full bg-accent motion-reduce:hidden"
+                style={progressStyle}
+              />
             ) : null}
           </div>
         </div>
@@ -352,7 +363,12 @@ export function FeaturedCarousel({
           <div className="telemetry flex items-center justify-between px-1 text-muted">
             <span>Upcoming in queue</span>
             {autoplayAvailable ? (
-              <span className={manuallyPaused ? "text-warn" : "text-accent"}>
+              <span
+                className={cn(
+                  "motion-reduce:hidden",
+                  manuallyPaused ? "text-warn" : "text-accent",
+                )}
+              >
                 {manuallyPaused ? "Paused" : "Autoplay (6s)"}
               </span>
             ) : null}
@@ -421,7 +437,7 @@ export function FeaturedCarousel({
               {i === index && autoplayAvailable ? (
                 <span
                   aria-hidden
-                  className="absolute bottom-0 left-0 h-1 bg-accent"
+                  className="absolute bottom-0 left-0 h-1 bg-accent motion-reduce:hidden"
                   style={progressStyle}
                 />
               ) : null}

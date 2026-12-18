@@ -122,6 +122,12 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    /* Quest-log accent rail: scroll-linked scaleY is animation — pin the
+       fill to full height instead (inline transform is overridden here so
+       the component can stay hydration-identical for every preference) */
+    .timeline-fill {
+      transform: none !important;
+    }
   }
 }
 

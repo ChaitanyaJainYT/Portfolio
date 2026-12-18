@@ -6,9 +6,14 @@ import { EASE_OUT } from "@/components/ui";
 
 /**
  * "Boot" reveal for the hero headline: words resolve in from opacity/y with a
- * total runtime ≤ 1.2s (plan §9.1). Reduced motion renders the text
- * statically. Screen readers get the plain string via sr-only; the animated
- * copy is aria-hidden.
+ * total runtime ≤ 1.2s (plan §9.1). Screen readers get the plain string via
+ * sr-only; the animated copy is aria-hidden.
+ *
+ * The DOM structure is identical for the server, normal and reduced-motion
+ * clients — only the transition timing differs (framer never serializes
+ * `transition` to HTML). Branching on `useReducedMotion()` here instead
+ * would change the rendered TEXT (sr-only vs plain) and blow up hydration
+ * for every visitor with prefers-reduced-motion set (React #418).
  *
  * NOTE: do NOT animate `filter` here — framer-motion leaves `filter: blur(0px)`
  * on the spans when done, and Chromium's `background-clip: text` fails to paint
@@ -24,11 +29,6 @@ export function BootReveal({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <span className={className}>{text}</span>;
-  }
-
   const words = text.split(" ");
   const stagger = Math.min(0.09, 0.65 / Math.max(words.length, 1));
 
@@ -44,8 +44,8 @@ export function BootReveal({
               initial={{ opacity: 0, y: "0.35em" }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.45,
-                delay: delay + i * stagger,
+                duration: reduce ? 0 : 0.45,
+                delay: reduce ? 0 : delay + i * stagger,
                 ease: EASE_OUT,
               }}
             >
