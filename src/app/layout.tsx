@@ -10,7 +10,7 @@ import CommandPalette, { type PaletteProject } from "@/components/layout/Palette
 /* BackgroundFX per plan §16 — cursor glow/Konami/blips are post-hydration. */
 import FxLayer from "@/components/layout/FxLayerMount";
 import { getNavLinks, getProfile, getProjects, getSiteConfig } from "@/lib/content";
-import { absoluteUrl, BASE_PATH, SITE_URL } from "@/lib/paths";
+import { absoluteUrl, BASE_PATH, SITE_URL, withBase } from "@/lib/paths";
 import { THEME_COLORS } from "@/lib/theme";
 
 const spaceGrotesk = Space_Grotesk({
@@ -75,12 +75,16 @@ export const metadata: Metadata = {
     description: site.seo.defaultDescription,
     images: [absoluteUrl("/og/default.png")],
   },
+  /* Icons are origin-relative (base-path prefixed like manifest.ts) so the
+     page never fetches its own icons cross-origin — absoluteUrl here would
+     pin them to SITE_URL, which fails (status -1) on any other origin and
+     fired two external requests during the Lighthouse gate. */
   icons: {
     icon: [
-      { url: absoluteUrl("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
-      { url: absoluteUrl("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
+      { url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { url: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
-    apple: absoluteUrl("/icons/icon-192.png"),
+    apple: withBase("/icons/icon-192.png"),
   },
 };
 

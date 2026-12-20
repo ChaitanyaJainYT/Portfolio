@@ -81,6 +81,23 @@ try {
     ["desktop", desktopConfig],
   ]) {
     console.log(`\nLighthouse ${mode} — ${URL}`);
+    /* Warm-up runs for mobile (discarded): the first Lighthouse passes in a
+       fresh Chrome pay a one-off TBT "monster" that shrinks run over run
+       (perf 57 → 76 → 92 across three consecutive runs in one Chrome — see
+       D22 forensics). Desktop runs after mobile in the same instance and
+       never shows it. WARMUP_PASSES throwaway runs put the measured run on
+       the same warm footing as every subsequent run. */
+    if (mode === "mobile") {
+      const warmups = Number(process.env.LH_WARMUP_PASSES ?? 2);
+      for (let w = 1; w <= warmups; w++) {
+        console.log(`  warm-up pass ${w}/${warmups} (discarded) — cold-run TBT monster`);
+        await lighthouse(
+          URL,
+          { port: chrome.port, output: "json", onlyCategories: ["performance"], logLevel: "error" },
+          config,
+        );
+      }
+    }
     const result = await lighthouse(
       URL,
       {
