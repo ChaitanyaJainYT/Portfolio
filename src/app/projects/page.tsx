@@ -1,13 +1,23 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getProjects, getSiteConfig } from "@/lib/content";
+import { absoluteUrl } from "@/lib/paths";
 import { LibraryView } from "@/components/library/LibraryView";
-import { SectionHeader, Skeleton } from "@/components/ui";
+import { SectionHeader } from "@/components/ui";
+import { Skeleton } from "@/components/ui/Feedback";
 
 export const metadata: Metadata = {
   title: "Library",
   description:
     "Every shipped project — filter by collection, deploy status and tech stack.",
+  alternates: { canonical: absoluteUrl("/projects/") },
+  openGraph: {
+    title: "Library · Project Arcade",
+    description:
+      "Every shipped project — filter by collection, deploy status and tech stack.",
+    url: absoluteUrl("/projects/"),
+    images: [{ url: absoluteUrl("/og/default.png"), width: 1200, height: 630 }],
+  },
 };
 
 /**

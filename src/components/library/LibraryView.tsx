@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Search, SearchX, SlidersHorizontal } from "lucide-react";
 import type { NormalizedProject } from "@/lib/schemas";
 import { cn, formatMonth } from "@/lib/utils";
-import { Button, EmptyState, Modal } from "@/components/ui";
+import { Button, EmptyState } from "@/components/ui";
+import { Modal } from "@/components/ui/Modal";
 import {
   clearedFacets,
   facetCounts,

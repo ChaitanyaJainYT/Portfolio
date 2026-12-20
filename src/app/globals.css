@@ -153,6 +153,9 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /* delay must fall too: `.boot-word` uses fill-mode both, so a kept
+         delay would still hold the headline at opacity 0 until it passes */
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
@@ -209,6 +212,16 @@
       color-mix(in oklab, var(--accent) 60%, transparent),
       transparent
     );
+  }
+
+  /* Phase 9 (perf): below-fold home sections skip layout/paint until they
+     approach the viewport (content-visibility) — the initial style+layout
+     pass only covers the hero, and off-screen sections no longer pay for
+     themselves three times (first paint, font swap, hydration). The
+     remembered size (`auto`) keeps the scrollbar stable once rendered. */
+  .cv-skip {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
   }
 
   /* Static scanline texture — 3.5% opacity, no animation (plan §6.3) */
@@ -373,6 +386,25 @@
     animation: none;
   }
 
+  /* Hero "boot" reveal (plan §9.1, ≤1.2s) — pure CSS so the headline
+     animates at first paint. Framer's SSR `opacity:0` held it back until
+     hydration, which throttled mobile LCP counted against us (Phase 9);
+     the delay per word comes from an inline animation-delay (serialized
+     identically on server and client). */
+  .boot-word {
+    animation: boot-word 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes boot-word {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   /* Cursor-following glow (FxLayer): fine pointers only (JS gate), hidden
      on reduced motion (base rule) and when the `cursor` pref is off. */
   .cursor-glow {
@@ -397,13 +429,16 @@
   }
 
   /* 404 "INSERT COIN" blink (plan §13) — static under reduced motion
-     (global rule collapses it to a single 0.01ms frame, no fill mode). */
+     (global rule collapses it to a single 0.01ms frame, no fill mode).
+     Blinks via visibility, NOT opacity: axe samples the dimmed opacity
+     frame and fails color-contrast (Phase 9); full-opacity frames keep
+     accent-on-bg well above 4.5:1 either way. */
   .insert-coin {
     animation: insert-coin-blink 1.2s step-end infinite;
   }
   @keyframes insert-coin-blink {
     50% {
-      opacity: 0.15;
+      visibility: hidden;
     }
   }
 

@@ -40,7 +40,7 @@ export function SkillsAchievements({
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
+      className="cv-skip mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
     >
       <SectionHeader
         id="skills-heading"

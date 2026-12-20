@@ -10,6 +10,8 @@ import { readFileSync } from "node:fs";
  */
 
 const BASE = process.env.BASE_URL ?? "http://localhost:4173";
+/* Base path (e.g. /Portfolio) — root-absolute hrefs include it. */
+const ROOT = new URL(BASE).pathname.replace(/\/$/, "");
 const read = (f) => JSON.parse(readFileSync(`content/${f}.json`, "utf8"));
 const profile = read("profile");
 const timeline = read("timeline");
@@ -161,7 +163,7 @@ console.log("/ — phase 7 home sections");
   check((await quests.count()) === timeline.items.length, `quest log items = ${timeline.items.length}`);
 
   check((await p.locator("#activity").count()) === 1, "activity feed present");
-  check((await p.locator('#activity a[href^="/projects/"]').count()) >= 1, "activity items deep-link to projects");
+  check((await p.locator(`#activity a[href^="${ROOT}/projects/"]`).count()) >= 1, "activity items deep-link to projects");
   check(/ago/i.test(await p.locator("#activity").innerText()), "activity shows relative dates (…ago)");
 
   const bars = p.locator('#benchmarks [aria-label*="used in"]');

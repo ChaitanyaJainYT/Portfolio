@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# generated sharing/PWA assets (rebuilt by `prebuild`, plan §17)
+/public/og/
+/public/icons/
+
 # opencode local config — contains an MCP API key, never commit (plan §0.6)
 opencode.json

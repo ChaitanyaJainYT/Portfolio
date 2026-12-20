@@ -21,7 +21,7 @@ export function LibraryPreview() {
     <section
       id="library"
       aria-labelledby="library-heading"
-      className="mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
+      className="cv-skip mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
     >
       <SectionHeader
         id="library-heading"

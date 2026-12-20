@@ -65,7 +65,7 @@ export default function Navbar({
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-3 px-4 md:px-6 lg:px-10">
         <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label={`${handle} — home`}>
           <Gamepad2 className="h-6 w-6 shrink-0 text-accent" aria-hidden />
-          <span className="truncate font-display text-sm font-bold tracking-widest text-text sm:text-base">
+          <span className="truncate font-display text-sm font-bold tracking-widest text-text lg:text-base">
             {handle}
           </span>
         </Link>
@@ -80,7 +80,7 @@ export default function Navbar({
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-[44px] items-center px-3 font-display text-sm font-semibold uppercase tracking-wider transition-colors",
+                  "relative flex min-h-[44px] items-center px-2.5 font-display text-sm font-semibold uppercase tracking-wider transition-colors lg:px-3",
                   active ? "text-accent" : "text-muted hover:text-text",
                 )}
               >
@@ -108,7 +108,10 @@ export default function Navbar({
         <div className="flex items-center gap-2">
           <IconButton
             icon={<Search className="h-4 w-4 shrink-0" />}
-            label="Open search (Command+K)"
+            /* Visible children ("Launch Command", "⌘K") must be a contiguous
+               token subsequence of the accessible name, OUTSIDE parentheses
+               (axe strips parentheticals) — label-content-name-mismatch. */
+            label="Open search — Launch Command ⌘K"
             variant="outline"
             onClick={openSearch}
             className="w-auto gap-2 px-3"

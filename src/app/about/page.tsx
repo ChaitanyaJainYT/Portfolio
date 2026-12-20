@@ -6,6 +6,8 @@ import {
   getSkills,
   getTimeline,
 } from "@/lib/content";
+import { personJsonLd } from "@/lib/jsonld";
+import { absoluteUrl } from "@/lib/paths";
 import { ProfileHeader } from "@/components/about/ProfileHeader";
 import { Loadout } from "@/components/about/Loadout";
 import { Achievements } from "@/components/home/Achievements";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
   title: "Profile",
   description:
     "Player profile — mastery skill tree, campaign quest log, achievements and direct contact channels.",
+  alternates: { canonical: absoluteUrl("/about/") },
 };
 
 /**
@@ -37,6 +40,11 @@ export default function AboutPage() {
 
   return (
     <>
+      {/* JSON-LD Person (plan §17) — invisible to users, read by search engines */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+      />
       <div className="mx-auto max-w-[1440px] px-4 pt-8 md:px-6 lg:px-10">
         <ProfileHeader />
         <Loadout />

@@ -2,6 +2,8 @@
 /**
  * Serves the static ./out directory locally, honoring NEXT_PUBLIC_BASE_PATH
  * the same way GitHub Pages will, so base-path bugs surface before deploy.
+ * Like GitHub Pages, compressible responses are gzipped (Phase 9: measuring
+ * Lighthouse against uncompressed 325 KB HTML badly overstates transfer).
  *
  * Usage:  pnpm preview:pages
  *         NEXT_PUBLIC_BASE_PATH=/project-arcade pnpm build && pnpm preview:pages
@@ -9,6 +11,7 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const OUT = join(process.cwd(), "out");
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
@@ -30,6 +33,12 @@ const TYPES = {
   ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
 };
+
+/* Text-ish types GitHub Pages compresses (never images/fonts). */
+const COMPRESSIBLE = new Set([
+  ".html", ".js", ".css", ".json", ".svg", ".txt", ".xml", ".webmanifest",
+]);
+const gzCache = new Map(); // path -> { mtimeMs, buf }
 
 async function resolveFile(urlPath) {
   // Strip base path, then map to file inside ./out
@@ -68,9 +77,27 @@ createServer(async (req, res) => {
     return;
   }
   try {
-    const body = await readFile(file);
-    const type = TYPES[extname(file).toLowerCase()] ?? "application/octet-stream";
-    res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
+    const raw = await readFile(file);
+    const ext = extname(file).toLowerCase();
+    const type = TYPES[ext] ?? "application/octet-stream";
+    const headers = { "content-type": type, "cache-control": "no-store" };
+    let body = raw;
+
+    const wantsGzip = /\bgzip\b/.test(String(req.headers["accept-encoding"] ?? ""));
+    if (wantsGzip && COMPRESSIBLE.has(ext)) {
+      let hit = gzCache.get(file);
+      const mtimeMs = (await stat(file)).mtimeMs;
+      if (!hit || hit.mtimeMs !== mtimeMs) {
+        hit = { mtimeMs, buf: gzipSync(raw, { level: 6 }) };
+        gzCache.set(file, hit);
+      }
+      body = hit.buf;
+      headers["content-encoding"] = "gzip";
+      headers.vary = "Accept-Encoding";
+    }
+    headers["content-length"] = String(body.byteLength);
+
+    res.writeHead(200, headers);
     res.end(body);
   } catch (err) {
     res.writeHead(500);

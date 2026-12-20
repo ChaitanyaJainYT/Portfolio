@@ -45,7 +45,7 @@ export function Timeline({ items, title }: { items: TimelineItem[]; title: strin
     <section
       id="timeline"
       aria-labelledby="timeline-heading"
-      className="mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
+      className="cv-skip mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
     >
       <SectionHeader
         id="timeline-heading"

@@ -1,4 +1,5 @@
-import { Badge, Card, CardBody, CardHeader, EmptyState, SectionHeader, StatusPill, Table } from "@/components/ui";
+import { Badge, Card, CardBody, CardHeader, EmptyState, SectionHeader, StatusPill } from "@/components/ui";
+import { Table } from "@/components/ui/Table";
 import {
   getActivity,
   getAllProjects,

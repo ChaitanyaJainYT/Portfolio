@@ -149,7 +149,7 @@ export function FeaturedCarousel({
       role="region"
       aria-roledescription="carousel"
       aria-label={title}
-      className="mx-auto max-w-[1440px] px-4 py-8 md:px-6 lg:px-10"
+      className="cv-skip mx-auto max-w-[1440px] px-4 py-8 md:px-6 lg:px-10"
       onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => setHoverPaused(false)}
       onFocus={() => setFocusPaused(true)}

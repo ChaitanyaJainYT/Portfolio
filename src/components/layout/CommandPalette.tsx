@@ -25,7 +25,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { GitHubIcon, Kbd, Modal } from "@/components/ui";
+import { GitHubIcon, Kbd } from "@/components/ui";
+import { Modal } from "@/components/ui/Modal";
 import { FX_DEFAULTS, loadFx, onFxChange, saveFx, type FxPrefs } from "@/lib/fx";
 import { fileHref } from "@/lib/paths";
 import { applyTheme, nextTheme } from "@/lib/theme";

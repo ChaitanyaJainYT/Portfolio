@@ -71,14 +71,15 @@ page: a deterministic gradient placeholder is generated instead.
 
 ## The `_todo` convention
 
-Placeholder content is marked with an optional `"_todo"` key (allowed by the
-schema on any object) and should be replaced before going live:
+Content lives only in `content/*.json`. An optional `"_todo"` key (allowed by
+the schema on any object) marks entries that still need real data. The
+catalogue now ships with real data (resume, GitHub, itch.io), so no `_todo`
+markers remain — keep this convention for future placeholders:
 
-- `content/profile.json` — email, social URLs, resume PDF, avatar, GitHub username
-- `content/projects.json` — `example.com` demo/case-study URLs, `your-username`
-  repo URLs, the `Quick Demo Bot` example entry
-- `content/timeline.json` — placeholder employer/institution names
-- Seed projects ship without real screenshots (placeholder art is used)
+- `content/profile.json` — email, social URLs, resume PDF, GitHub username
+- `content/projects.json` — demo/repo URLs and per-project facts
+- `content/timeline.json` — employer/institution names
+- Projects ship without screenshots (generated cover art is used)
 
 ## Dev-only pages (not in production)
 
