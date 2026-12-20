@@ -13,23 +13,23 @@ import {
   IconButton,
   Kbd,
   LevelPips,
-  List,
-  ListItem,
-  Modal,
   ProgressBar,
   ScrollReveal,
   SegmentedControl,
-  SelectField,
-  Skeleton,
-  Spinner,
   StatusPill,
-  Table,
   Tabs,
   TextArea,
   TextField,
-  Toggle,
   Tooltip,
 } from "@/components/ui";
+/* Dev-gallery-only primitives: direct imports keep them out of every
+   route's bundle (see the note in ui/index.ts — Phase 9 bundle gate). */
+import { List, ListItem } from "@/components/ui/List";
+import { Modal } from "@/components/ui/Modal";
+import { SelectField } from "@/components/ui/FormFields";
+import { Skeleton, Spinner } from "@/components/ui/Feedback";
+import { Table } from "@/components/ui/Table";
+import { Toggle } from "@/components/ui/Toggle";
 
 const ROWS = [
   { id: "1", project: "AI Incident Analyzer", status: "Released", impact: 5, date: "2025-03" },

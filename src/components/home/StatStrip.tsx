@@ -23,8 +23,10 @@ export function StatStrip() {
 
   return (
     <section
-      aria-label="Performance benchmarks"
-      className="mx-auto max-w-[1440px] px-4 pt-8 md:px-6 lg:px-10"
+      /* Distinct from the "Performance Benchmarks" section's heading-derived
+         landmark name — axe landmark-unique flags identical role+name. */
+      aria-label="Career stats"
+      className="cv-skip mx-auto max-w-[1440px] px-4 pt-8 md:px-6 lg:px-10"
     >
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {cards.map(({ label, value, Icon }, i) => (

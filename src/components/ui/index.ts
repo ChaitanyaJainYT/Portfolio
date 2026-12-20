@@ -14,21 +14,24 @@ export { IconButton, type IconButtonProps } from "./IconButton";
 export { Badge, StatusPill } from "./Badge";
 export { Card, CardHeader, CardBody } from "./Card";
 export { SectionHeader } from "./SectionHeader";
-export { Table, type TableColumn } from "./Table";
-export { List, ListItem } from "./List";
 export { Kbd } from "./Kbd";
 export { GitHubIcon, LinkedInIcon, SocialIcon } from "./BrandIcons";
 
 // Forms & toggles
-export { TextField, TextArea, SelectField } from "./FormFields";
-export { Toggle, SegmentedControl, type SegmentedOption } from "./Toggle";
+export { TextField, TextArea } from "./FormFields";
+export { SegmentedControl, type SegmentedOption } from "./Toggle";
 
 // Feedback & overlays
 export { ProgressBar, LevelPips } from "./ProgressBar";
-export { Skeleton, Spinner, EmptyState } from "./Feedback";
+export { EmptyState } from "./Feedback";
 export { Tooltip } from "./Tooltip";
-export { Modal } from "./Modal";
 export { Tabs, type TabItem } from "./Tabs";
+
+/* Deliberately NOT re-exported here: Modal, Table, List/ListItem,
+   SelectField, Toggle, Spinner, Skeleton. Webpack can't tree-shake
+   unused re-exports without `sideEffects`, so every barrel import used
+   to drag these into ALL routes (Phase 9 bundle gate). Their consumers
+   import them directly from the file (e.g. `@/components/ui/Modal`). */
 
 // Motion
 export {

@@ -6,6 +6,7 @@ import {
   getSkills,
   getTimeline,
 } from "@/lib/content";
+import { personJsonLd } from "@/lib/jsonld";
 import { ActivityFeed } from "@/components/home/ActivityFeed";
 import { BenchmarksSection } from "@/components/home/BenchmarksSection";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -34,6 +35,11 @@ export default function HomePage() {
 
   return (
     <>
+      {/* JSON-LD Person (plan §17) — invisible to users, read by search engines */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+      />
       <Hero>
         <ProfileCard />
       </Hero>

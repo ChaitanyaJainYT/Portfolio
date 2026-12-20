@@ -67,19 +67,23 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
-  const image = project.hero ?? project.cover;
+  /* Sharing image (plan §17): pre-generated per-project card from
+     scripts/generate-og.mjs — hero/cover only win if a real image lands
+     in content later. Always set, so twitter/OG never fall back to the
+     site default card. */
+  const image = project.hero ?? project.cover ?? `/og/${project.slug}.png`;
   return {
     title: project.title,
     description: project.tagline || project.description,
-    alternates: { canonical: `/projects/${project.slug}/` },
+    alternates: { canonical: absoluteUrl(`/projects/${project.slug}/`) },
     openGraph: {
       type: "article",
       title: project.title,
       description: project.tagline || project.description,
       url: absoluteUrl(`/projects/${project.slug}/`),
-      ...(image ? { images: [absoluteUrl(image)] } : {}),
+      images: [absoluteUrl(image)],
     },
-    ...(image ? { twitter: { card: "summary_large_image" as const, images: [absoluteUrl(image)] } } : {}),
+    twitter: { card: "summary_large_image" as const, images: [absoluteUrl(image)] },
   };
 }
 

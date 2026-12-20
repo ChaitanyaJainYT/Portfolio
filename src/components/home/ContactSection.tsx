@@ -44,7 +44,7 @@ export function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
+      className="cv-skip mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-10"
     >
       <SectionHeader
         id="contact-heading"

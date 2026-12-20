@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FX_DEFAULTS, loadFx, onFxChange, type FxPrefs } from "@/lib/fx";
 import { playBlip } from "@/lib/sound";
+import { syncThemeColor } from "@/lib/theme";
 
 /** Konami code: ↑↑↓↓←→←→BA (plan §13 easter eggs). */
 const KONAMI = [
@@ -119,11 +120,13 @@ export default function FxLayer({ handle, email }: { handle: string; email?: str
       i = 0;
       const prev = document.documentElement.getAttribute("data-theme") ?? "steam";
       document.documentElement.setAttribute("data-theme", "rainbow");
+      syncThemeColor();
       playBlip("cheat");
       setToast("Cheat code activated! 🎮");
       window.clearTimeout(revert);
       revert = window.setTimeout(() => {
         document.documentElement.setAttribute("data-theme", prev);
+        syncThemeColor();
         setToast(null);
       }, CHEAT_MS);
     };
@@ -154,7 +157,9 @@ export default function FxLayer({ handle, email }: { handle: string; email?: str
       {glowOn ? (
         <div ref={glowRef} aria-hidden className="cursor-glow" data-testid="cursor-glow" />
       ) : null}
-      <div role="status" aria-live="polite" className="fx-toast">
+      {/* role="status" already implies aria-live="polite" — an explicit
+          duplicate breaks strict-mode live-region queries in tests. */}
+      <div role="status" className="fx-toast">
         {toast ?? ""}
       </div>
     </>

@@ -4,10 +4,14 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileTabBar from "@/components/layout/MobileTabBar";
-import CommandPalette, { type PaletteProject } from "@/components/layout/CommandPalette";
-import FxLayer from "@/components/layout/FxLayer";
+/* Dynamic per plan §16 (fuse/palette UI out of first-load JS) — the type
+   import is erased at compile time and costs no bytes. */
+import CommandPalette, { type PaletteProject } from "@/components/layout/PaletteMount";
+/* BackgroundFX per plan §16 — cursor glow/Konami/blips are post-hydration. */
+import FxLayer from "@/components/layout/FxLayerMount";
 import { getNavLinks, getProfile, getProjects, getSiteConfig } from "@/lib/content";
-import { BASE_PATH, SITE_URL } from "@/lib/paths";
+import { absoluteUrl, BASE_PATH, SITE_URL } from "@/lib/paths";
+import { THEME_COLORS } from "@/lib/theme";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -38,8 +42,10 @@ const githubUrl =
   profile.socials.find((s) => s.type.toLowerCase() === "github")?.url ??
   (profile.githubUsername ? `https://github.com/${profile.githubUsername}` : undefined);
 
-/** No-flash theme restore — runs before first paint (plan §6.1). */
-const themeScript = `(function(){try{var t=localStorage.getItem("arcade-theme");if(t==="steam"||t==="cyberpunk"||t==="xbox"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
+/** No-flash theme restore — runs before first paint (plan §6.1).
+ *  Also mirrors the active theme's --bg into <meta name="theme-color"> so
+ *  the mobile browser chrome blends in (plan §17). */
+const themeScript = `(function(){try{var t=localStorage.getItem("arcade-theme");if(t==="steam"||t==="cyberpunk"||t==="xbox"){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.content=${JSON.stringify(THEME_COLORS)}[t]||${JSON.stringify(THEME_COLORS.steam)};}}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   /* SITE_URL is origin-only (paths.ts); the base path must be added here so
@@ -48,6 +54,40 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${BASE_PATH}/`, SITE_URL),
   title: { default: site.seo.defaultTitle, template: site.seo.titleTemplate },
   description: site.seo.defaultDescription,
+  applicationName: "Project Arcade",
+  /* Every route sets its own canonical; home's default keeps a valid tag
+     on the 404 page too. Path-absolute metadata URLs resolve against the
+     *origin*, so all URLs here go through absoluteUrl (base path safe). */
+  alternates: { canonical: absoluteUrl("/") },
+  manifest: absoluteUrl("/manifest.webmanifest"),
+  openGraph: {
+    type: "website",
+    siteName: site.seo.defaultTitle,
+    title: site.seo.defaultTitle,
+    description: site.seo.defaultDescription,
+    url: absoluteUrl("/"),
+    locale: "en_US",
+    images: [{ url: absoluteUrl("/og/default.png"), width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.seo.defaultTitle,
+    description: site.seo.defaultDescription,
+    images: [absoluteUrl("/og/default.png")],
+  },
+  icons: {
+    icon: [
+      { url: absoluteUrl("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { url: absoluteUrl("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
+    ],
+    apple: absoluteUrl("/icons/icon-192.png"),
+  },
+};
+
+/** Static fallback theme color; kept in sync at runtime by themeScript,
+ *  applyTheme and FxLayer's rainbow toggle (plan §17). */
+export const viewport = {
+  themeColor: THEME_COLORS.steam,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
