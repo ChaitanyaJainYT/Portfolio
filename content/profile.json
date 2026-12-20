@@ -1,39 +1,39 @@
 {
   "$schema": "../schemas/profile.schema.json",
-  "_todo": "Pending: real email (Phase 7 About), avatar image, bio, stats, loadout values. Resume PDF must exist at public/resume/Chaitanya-Resume.pdf.",
-  "name": "Chaitanya",
-  "handle": "CHAITANYA.JS",
-  "headline": "Building Products, Automations & AI",
-  "subheadline": "Engineer shipping AI-powered tools, cloud apps and automations.",
-  "nowPlaying": "Now building: AI RCA Generator v3",
-  "location": "India",
-  "email": "chaitanya@example.com",
+  "name": "Chaitanya Jain",
+  "handle": "ChaitanyaJainYT",
+  "headline": "Sr. Associate Engineer — Data Platforms @ NAB",
+  "subheadline": "I build scalable data pipelines, CI/CD platforms and automations — and ship games on the side.",
+  "nowPlaying": "Now building: Databricks pipelines by day, game jams by night",
+  "location": "Gurugram, India",
+  "email": "c.jain.official@gmail.com",
   "resume": "/resume/Chaitanya_Jain_Resume.pdf",
-  "avatar": "/avatar/avatar.webp",
   "bio": [
-    "Placeholder bio paragraph one: I design and ship AI-powered tools, cloud pipelines and automations.",
-    "Placeholder bio paragraph two: replace this in content/profile.json."
+    "Senior Associate Data Engineer at NAB Innovation Center India in Gurugram, where I migrate ETL workloads to Databricks Serverless, consolidate Jenkins pipelines onto a central CI/CD platform and build metadata-driven orchestration — work that earned a NAB Star Award.",
+    "Outside work I ship games and browser tools: 8 titles on itch.io (including GMTK and Callidus jam entries) and 15 public repos on GitHub, from an offline photo-culling bench to an agentic travel-booking engine. B.Tech CSE, IIIT Delhi, 2024."
   ],
   "socials": [
     { "type": "github", "url": "https://github.com/ChaitanyaJainYT" },
-    { "type": "linkedin", "url": "https://www.linkedin.com/in/chaitanya-jain-896741222/" }
+    { "type": "linkedin", "url": "https://www.linkedin.com/in/chaitanya-jain-896741222/" },
+    { "type": "itch.io", "url": "https://chaitanyajainyt.itch.io/" }
   ],
   "githubUsername": "ChaitanyaJainYT",
   "stats": {
-    "yearsExperience": 6,
-    "technologies": null,
-    "contributions": 100
+    "yearsExperience": 4,
+    "technologies": 25,
+    "contributions": null,
+    "projectsBuilt": 21
   },
-  "rank": "Staff Engineer",
+  "rank": "Sr. Associate Engineer",
   "xp": {
-    "current": 9420,
+    "current": 7600,
     "max": 10000,
-    "nextLabel": "Next: Principal Engineer"
+    "nextLabel": "Next: Lead Data Engineer"
   },
   "loadout": [
-    { "label": "Primary", "value": "TypeScript / React", "_todo": "Replace with your real stack" },
-    { "label": "Backend", "value": "Node · Python", "_todo": "Replace with your real stack" },
-    { "label": "Cloud", "value": "AWS · GCP", "_todo": "Replace with your real stack" },
-    { "label": "AI", "value": "LLM agents · RAG", "_todo": "Replace with your real stack" }
+    { "label": "Primary", "value": "Python · SQL · PySpark" },
+    { "label": "Platform", "value": "Databricks · Spark · Jenkins" },
+    { "label": "Cloud & IaC", "value": "AWS · Terraform" },
+    { "label": "Side quests", "value": "Unity · C# · Arduino" }
   ]
 }

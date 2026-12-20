@@ -17,12 +17,23 @@ export function LinkedInIcon({ className }: { className?: string }) {
 }
 
 /** Renders the right icon for a profile social entry. */
+export function ItchIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M0 13.6C0 9.4 2.9 6 6.5 6h11C21.1 6 24 9.4 24 13.6c0 2.7-1.5 4.9-3.8 4.9-1.4 0-2.4-.8-3.2-1.9-.7-1-1.7-1.5-3-1.5s-2.3.5-3 1.5c-.8 1.1-1.8 1.9-3.2 1.9C1.5 18.5 0 16.3 0 13.6ZM5.1 9.1h1.6v2.2h2.2v1.6H6.7v2.2H5.1v-2.2H2.9v-1.6h2.2zM16.4 10.35a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Zm2.7 2.4a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Z" />
+    </svg>
+  );
+}
+
 export function SocialIcon({ type, className }: { type: string; className?: string }) {
   switch (type.toLowerCase()) {
     case "github":
       return <GitHubIcon className={className} />;
     case "linkedin":
       return <LinkedInIcon className={className} />;
+    case "itch.io":
+    case "itch":
+      return <ItchIcon className={className} />;
     default:
       return null;
   }

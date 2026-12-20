@@ -2,36 +2,65 @@
   "$schema": "../schemas/activity.schema.json",
   "items": [
     {
-      "title": "AI RCA Generator v3 kickoff",
-      "date": "2026-12-05",
-      "project": "ai-rca-generator",
-      "version": "v3.0",
-      "description": "Review queue and evidence streaming in progress."
-    },
-    {
-      "title": "Portfolio launcher redesign shipped",
-      "date": "2026-11-02",
+      "title": "Project Arcade launcher rebuilt",
+      "date": "2026-12-18",
       "project": "portfolio-website",
-      "description": "Steam-style library deck, skill tree and quest log."
+      "description": "Steam-style library, skill tree and quest log rebuilt with real content."
     },
     {
-      "title": "Teams Productivity Bot v2.1 released",
-      "date": "2026-09-15",
-      "project": "teams-productivity-bot",
-      "version": "v2.1",
-      "description": "Faster poll results and timezone-aware reminders."
+      "title": "Spynames released",
+      "date": "2026-12-04",
+      "project": "spynames",
+      "description": "Codenames table companion — one HTML file, zero dependencies."
     },
     {
-      "title": "Monitoring dashboard: alert rules view",
-      "date": "2026-08-03",
-      "project": "azure-monitoring-dashboard",
-      "description": "Drill down from subscription to resource-group alerts."
+      "title": "ImgCull 1.0 released",
+      "date": "2026-12-02",
+      "project": "imgcull",
+      "description": "Offline photo culling bench — Python in the browser via PyScript."
     },
     {
-      "title": "Support Knowledge Search goes live",
-      "date": "2026-06-20",
-      "project": "support-knowledge-search",
-      "description": "Rolled out to the support org under NDA."
+      "title": "DiskSort released",
+      "date": "2026-11-21",
+      "project": "disksort",
+      "description": "Explorer-style file sorter — fully static, drag-and-drop with one-click undo."
+    },
+    {
+      "title": "Taco Cat Goat Cheese Pizza shipped",
+      "date": "2026-11-06",
+      "project": "tcgcp",
+      "description": "Single-device party card game for 2–8 players, no build step."
+    },
+    {
+      "title": "JobHunt v1 released",
+      "date": "2026-09-26",
+      "project": "jobhunt",
+      "description": "Tailored LaTeX resumes from a job URL, with Sheets logging and Gmail tracking."
+    },
+    {
+      "title": "WordSmash playable build",
+      "date": "2026-08-23",
+      "project": "wordsmash",
+      "description": "Scrabble-style word game with Python rules running via PyScript."
+    },
+    {
+      "title": "PathPilot AI architecture published",
+      "date": "2026-08-09",
+      "project": "pathpilot-ai",
+      "description": "Temporal workflows, NetworkX graph routing and Duffel flight booking."
+    },
+    {
+      "title": "Count's Crypt shipped at GMTK 2026",
+      "date": "2026-07-28",
+      "project": "counts-crypt",
+      "version": "v1.5",
+      "description": "Pixel-art puzzle-platformer — put the Dracula to sleep before sunrise."
+    },
+    {
+      "title": "KartData telemetry suite",
+      "date": "2026-07-21",
+      "project": "kartdata",
+      "description": "GoPro GPS tracks, automatic lap splits and video gate sync."
     }
   ]
 }

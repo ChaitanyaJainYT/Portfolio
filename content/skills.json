@@ -2,65 +2,64 @@
   "$schema": "../schemas/skills.schema.json",
   "groups": [
     {
-      "name": "Cloud & AI",
-      "icon": "cloud",
-      "skills": [
-        { "key": "azure", "label": "Azure", "level": 5, "yearsUsed": 6 },
-        { "key": "azure-openai", "label": "Azure OpenAI", "aliases": ["AOAI"], "level": 4, "yearsUsed": 2 },
-        { "key": "aws", "label": "AWS", "level": 3, "yearsUsed": 2 },
-        { "key": "azure-functions", "label": "Azure Functions", "level": 4, "yearsUsed": 4 }
-      ]
-    },
-    {
       "name": "Languages",
       "icon": "code",
       "skills": [
-        { "key": "python", "label": "Python", "level": 5, "yearsUsed": 6 },
-        { "key": "typescript", "label": "TypeScript", "level": 4, "yearsUsed": 4 },
-        { "key": "javascript", "label": "JavaScript", "level": 4, "yearsUsed": 6 },
-        { "key": "sql", "label": "SQL", "level": 4, "yearsUsed": 5 },
-        { "key": "csharp", "label": "C#", "level": 3, "yearsUsed": 2 }
+        { "key": "python", "label": "Python", "level": 5, "yearsUsed": 5 },
+        { "key": "sql", "label": "SQL", "level": 4, "yearsUsed": 4 },
+        { "key": "java", "label": "Java", "level": 4, "yearsUsed": 4 },
+        { "key": "cpp", "label": "C++", "level": 4, "yearsUsed": 5 },
+        { "key": "javascript", "label": "JavaScript", "level": 3, "yearsUsed": 3 }
       ]
     },
     {
-      "name": "Frontend",
-      "icon": "layout",
-      "skills": [
-        { "key": "react", "label": "React", "level": 5, "yearsUsed": 5 },
-        { "key": "nextjs", "label": "Next.js", "aliases": ["next"], "level": 4, "yearsUsed": 3 },
-        { "key": "tailwind", "label": "Tailwind CSS", "aliases": ["tailwind"], "level": 4, "yearsUsed": 3 },
-        { "key": "htmlcss", "label": "HTML/CSS", "aliases": ["html", "css"], "level": 5, "yearsUsed": 8 }
-      ]
-    },
-    {
-      "name": "Backend & Automation",
-      "icon": "server",
-      "skills": [
-        { "key": "node", "label": "Node.js", "aliases": ["node"], "level": 4, "yearsUsed": 5 },
-        { "key": "express", "label": "Express", "level": 3, "yearsUsed": 3 },
-        { "key": "power-platform", "label": "Power Platform", "aliases": ["power automate", "powerapps"], "level": 4, "yearsUsed": 4 },
-        { "key": "teams", "label": "Microsoft Teams", "aliases": ["teams"], "level": 5, "yearsUsed": 5 }
-      ]
-    },
-    {
-      "name": "Data & Storage",
+      "name": "Data Engineering",
       "icon": "database",
       "skills": [
-        { "key": "mongodb", "label": "MongoDB", "level": 3, "yearsUsed": 3 },
-        { "key": "cosmos", "label": "Cosmos DB", "aliases": ["cosmos db"], "level": 3, "yearsUsed": 2 },
-        { "key": "blob-storage", "label": "Azure Blob Storage", "aliases": ["blob storage"], "level": 4, "yearsUsed": 4 },
-        { "key": "redis", "label": "Redis", "level": 2, "yearsUsed": 1 }
+        { "key": "databricks", "label": "Databricks", "level": 4, "yearsUsed": 2 },
+        { "key": "spark", "label": "Apache Spark", "level": 4, "yearsUsed": 2 },
+        { "key": "etl", "label": "ETL Pipelines", "level": 4, "yearsUsed": 2 },
+        { "key": "medallion", "label": "Medallion Architecture", "level": 3, "yearsUsed": 2 },
+        { "key": "lakehouse", "label": "Lakehouse", "level": 3, "yearsUsed": 2 },
+        { "key": "mysql", "label": "MySQL", "level": 4, "yearsUsed": 4 }
       ]
     },
     {
-      "name": "DevOps & Tools",
+      "name": "DevOps & Cloud",
+      "icon": "cloud",
+      "skills": [
+        { "key": "jenkins", "label": "Jenkins", "level": 4, "yearsUsed": 2 },
+        { "key": "terraform", "label": "Terraform", "level": 3, "yearsUsed": 1 },
+        { "key": "aws", "label": "AWS", "level": 3, "yearsUsed": 2 },
+        { "key": "git", "label": "Git", "level": 5, "yearsUsed": 5 },
+        { "key": "firebase", "label": "Firebase", "level": 3, "yearsUsed": 4 },
+        { "key": "cursor", "label": "Cursor", "level": 3, "yearsUsed": 1 },
+        { "key": "rally", "label": "Rally", "level": 2, "yearsUsed": 2 }
+      ]
+    },
+    {
+      "name": "CS Fundamentals",
+      "icon": "server",
+      "skills": [
+        { "key": "dbms", "label": "Database Management Systems", "level": 4, "yearsUsed": 4 },
+        { "key": "oops", "label": "OOPs", "level": 4, "yearsUsed": 5 },
+        { "key": "dsa", "label": "Data Structures & Algorithms", "level": 3, "yearsUsed": 5 }
+      ]
+    },
+    {
+      "name": "Games & Hardware",
       "icon": "tool",
       "skills": [
-        { "key": "docker", "label": "Docker", "level": 4, "yearsUsed": 4 },
-        { "key": "kubernetes", "label": "Kubernetes", "aliases": ["k8s"], "level": 3, "yearsUsed": 3 },
-        { "key": "github-actions", "label": "GitHub Actions", "aliases": ["github actions", "ci/cd"], "level": 4, "yearsUsed": 4 },
-        { "key": "git", "label": "Git", "level": 5, "yearsUsed": 8 },
-        { "key": "playwright", "label": "Playwright", "level": 3, "yearsUsed": 2 }
+        { "key": "unity", "label": "Unity 3D", "level": 4, "yearsUsed": 4 },
+        { "key": "arduino", "label": "Arduino", "level": 3, "yearsUsed": 4 }
+      ]
+    },
+    {
+      "name": "Certifications",
+      "icon": "layout",
+      "skills": [
+        { "key": "cqib", "label": "CQIB Certified", "level": 4 },
+        { "key": "codility", "label": "Codility Brown Belt", "level": 4 }
       ]
     }
   ]

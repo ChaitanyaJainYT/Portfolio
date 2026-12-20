@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 const BASE = process.env.BASE_URL ?? "http://localhost:4173";
 const b = await chromium.launch();
 
-for (const path of ["/", "/projects/", "/about/", "/projects/ai-incident-analyzer/"]) {
+for (const path of ["/", "/projects/", "/about/", "/projects/counts-crypt/"]) {
   const p = await b.newPage({
     viewport: { width: 1280, height: 900 },
     reducedMotion: "reduce",

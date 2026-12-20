@@ -29,8 +29,8 @@
     "contact": "Co-op"
   },
   "seo": {
-    "defaultTitle": "Chaitanya — Project Arcade",
-    "titleTemplate": "%s · Chaitanya — Project Arcade",
-    "defaultDescription": "Portfolio of Chaitanya: AI, automation and cloud projects."
+    "defaultTitle": "Chaitanya Jain — Project Arcade",
+    "titleTemplate": "%s · Chaitanya Jain — Project Arcade",
+    "defaultDescription": "Portfolio of Chaitanya Jain, data engineer at NAB — Databricks pipelines by day, 8 shipped games and 15 open-source repos by night."
   }
 }
