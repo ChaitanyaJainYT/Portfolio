@@ -12,6 +12,10 @@ const projects = JSON.parse(readFileSync("content/projects.json", "utf8")).proje
   (p) => !p.hidden,
 );
 const count = (fn) => projects.filter(fn).length;
+const total = projects.length;
+/** Alphabetically first category present — the collection filter target. */
+const cat = [...new Set(projects.flatMap((p) => p.categories))].sort()[0];
+const catExpected = count((p) => p.categories.includes(cat));
 
 const errors = [];
 let failures = 0;
@@ -46,9 +50,59 @@ await page.waitForTimeout(1200); // hydrate + link prefetch settle
 const counter = page.locator('[aria-live="polite"]');
 const counterText = async () => (await counter.textContent()) ?? "";
 
-check("initial counter 8 of 8", (await counterText()).includes("Showing 8 of 8"), await counterText());
-check("8 grid tiles", (await page.locator("article.game-tile").count()) === 8);
+check(
+  `initial counter ${total} of ${total}`,
+  (await counterText()).includes(`Showing ${total} of ${total}`),
+  await counterText(),
+);
+check(`${total} grid tiles`, (await page.locator("article.game-tile").count()) === total);
 check("sidebar collections rendered", (await page.locator("aside nav button").count()) >= 7);
+
+// Stacking regression (D24): the stretched overlay link (z-[1]) must sit
+// UNDER the action row — otherwise elementFromPoint over LAUNCH resolves
+// to the overlay and the button opens the detail page instead of the demo.
+const hit = await page.evaluate(() => {
+  const tile = document.querySelector("article.game-tile:has(a[target='_blank'])");
+  if (!tile) return null;
+  const probe = (el) => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return {
+      isSelf: top === el || el.contains(top),
+      top: top ? `${top.tagName.toLowerCase()}.${(top.className || "").split(" ")[0]}` : "none",
+    };
+  };
+  const launch = tile.querySelector("a[target='_blank']");
+  const details = tile.querySelector('a[aria-label^="View details"]');
+  const title = tile.querySelector("h3");
+  return {
+    launch: probe(launch),
+    details: probe(details),
+    body: probe(title),
+    launchHref: launch.getAttribute("href"),
+    bodyHref: tile.querySelector(":scope > a.absolute")?.getAttribute("href"),
+  };
+});
+check(
+  "LAUNCH is the top hit target (overlay no longer covers it)",
+  hit?.launch?.isSelf === true,
+  JSON.stringify(hit?.launch),
+);
+check(
+  "View Details is the top hit target",
+  hit?.details?.isSelf === true,
+  JSON.stringify(hit?.details),
+);
+check(
+  "tile body still routes to the detail page",
+  hit?.body?.top?.startsWith("a.") === true && (hit?.bodyHref ?? "").includes("/projects/"),
+  JSON.stringify(hit?.body) + " -> " + hit?.bodyHref,
+);
+check(
+  "LAUNCH href is an external demo URL",
+  /^https?:\/\//.test(hit?.launchHref ?? ""),
+  String(hit?.launchHref),
+);
 
 // Network baseline: only full RSC navigations count (prefetch excluded).
 let navRsc = 0;
@@ -57,27 +111,34 @@ page.on("request", (req) => {
   if (h.rsc === "1" && !h["next-router-prefetch"]) navRsc++;
 });
 
-// Collection filter → URL + counter
-await page.locator("aside button").filter({ hasText: "Automation" }).first().click();
+// Collection filter → URL + counter (collection name derived from content)
+const colBtn = page.locator("aside nav button").filter({
+  has: page.locator("span.truncate", { hasText: new RegExp(`^${cat}$`) }),
+});
+check(`collection "${cat}" in sidebar`, (await colBtn.count()) === 1, `${await colBtn.count()} match(es)`);
+await colBtn.first().click();
 await page.waitForTimeout(250);
 check(
-  "cat=Automation in URL",
-  new URL(page.url()).searchParams.get("cat") === "Automation",
+  `cat=${cat} in URL`,
+  new URL(page.url()).searchParams.get("cat") === cat,
   page.url(),
 );
-const autoExpected = count((p) => p.categories.includes("Automation"));
 check(
-  `counter shows ${autoExpected} after collection click`,
-  (await counterText()).includes(`Showing ${autoExpected} of 8`),
+  `counter shows ${catExpected} of ${total} after collection click`,
+  (await counterText()).includes(`Showing ${catExpected} of ${total}`),
   await counterText(),
 );
 
 // Tech chip (AND facet) stacks onto the collection filter
-await page.locator("aside button").filter({ hasText: "Python" }).first().click();
+// (chip name read from the first visible chip — content-derived, no hardcoded tech)
+const chip = page.locator('aside section[aria-label="Tech matrix"] button').first();
+const chipName = ((await chip.textContent()) ?? "").trim();
+check("tech chip rendered in sidebar", chipName.length > 0, chipName);
+await chip.click();
 await page.waitForTimeout(250);
 check(
-  "tech=Python appended to URL",
-  (new URL(page.url()).searchParams.get("tech") ?? "").split(",").includes("Python"),
+  "tech facet appended to URL",
+  (new URL(page.url()).searchParams.get("tech") ?? "").split(",").includes(chipName),
   page.url(),
 );
 
@@ -85,7 +146,7 @@ check(
 await page.locator("aside button").filter({ hasText: "Clear all" }).click();
 await page.waitForTimeout(250);
 check("URL clean after clear", new URL(page.url()).search === "", page.url());
-check("8 tiles after clear", (await page.locator("article.game-tile").count()) === 8);
+check(`${total} tiles after clear`, (await page.locator("article.game-tile").count()) === total);
 await page.screenshot({
   path: "tests/artifacts/desktop-1280-library.png",
   fullPage: true,
@@ -108,7 +169,7 @@ const botExpected = count((p) =>
 );
 check(
   `${botExpected} result(s) for 'bot'`,
-  (await counterText()).includes(`Showing ${botExpected} of 8`),
+  (await counterText()).includes(`Showing ${botExpected} of ${total}`),
   await counterText(),
 );
 
@@ -130,12 +191,12 @@ await page.getByRole("radio", { name: "List view" }).click();
 await page.waitForTimeout(250);
 check("view=list in URL", new URL(page.url()).searchParams.get("view") === "list", page.url());
 check("list: no grid tiles", (await page.locator("article.game-tile").count()) === 0);
-check("list: 8 rows", (await page.locator("a.group.flex.gap-3").count()) === 8);
+check(`list: ${total} rows`, (await page.locator("a.group.flex.gap-3").count()) === total);
 
 // Compact view
 await page.getByRole("radio", { name: "Compact view" }).click();
 await page.waitForTimeout(250);
-check("compact: 8 rows", (await page.locator("a.group.flex.items-center.gap-3").count()) === 8);
+check(`compact: ${total} rows`, (await page.locator("a.group.flex.items-center.gap-3").count()) === total);
 
 // No accidental full RSC navigations during any of the above
 check("no RSC navigation requests during filtering", navRsc === 0, `${navRsc} requests`);
@@ -145,8 +206,8 @@ await page.goto(`${BASE}/projects/?cat=AI&sort=alpha&view=list`, { waitUntil: "l
 await page.waitForTimeout(1000);
 const aiExpected = count((p) => p.categories.includes("AI"));
 check(
-  `cold link: ${aiExpected} of 8 from URL`,
-  (await counterText()).includes(`Showing ${aiExpected} of 8`),
+  `cold link: ${aiExpected} of ${total} from URL`,
+  (await counterText()).includes(`Showing ${aiExpected} of ${total}`),
   await counterText(),
 );
 check(
@@ -189,8 +250,8 @@ check(
   m.url(),
 );
 check(
-  `counter shows ${count((p) => p.categories.includes("AI"))} of 8`,
-  (await counterTextIn(m)).includes(`of 8`),
+  `counter shows ${count((p) => p.categories.includes("AI"))} of ${total}`,
+  (await counterTextIn(m)).includes(`of ${total}`),
   await counterTextIn(m),
 );
 
