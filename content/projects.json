@@ -103,7 +103,27 @@
       "impactScore": 4,
       "featured": true,
       "featuredOrder": 5,
+      "demo": "https://chaitanyajainyt.github.io/ImgCull/",
       "repo": "https://github.com/ChaitanyaJainYT/ImgCull"
+    },
+    {
+      "title": "Pour & Bluff",
+      "slug": "pour-bluff",
+      "tagline": "Out-pour your rival — first to 5 wins.",
+      "description": "A viral party bluff game: hold to pour your drink while bluffing and saving juice against a smart bot — or pass the screen for a local two-player duel. First to 5 points wins.",
+      "longDescription": [
+        "Two modes: Vs. Smart Bot (bluffs and saves its own juice) and Pass & Play — two players, one screen.",
+        "No peeking: a privacy shield hides each player's bottle and pour level between turns. Hold to pour into your glass; releasing ends your turn."
+      ],
+      "status": "Released",
+      "startDate": "2026-12",
+      "role": "Solo developer",
+      "categories": ["Game", "Web"],
+      "tags": ["Party", "Bluff", "Local Multiplayer", "No Build"],
+      "tech": ["HTML", "CSS", "JavaScript"],
+      "impactScore": 4,
+      "demo": "https://chaitanyajainyt.github.io/PourBluff/",
+      "repo": "https://github.com/ChaitanyaJainYT/PourBluff"
     },
     {
       "title": "Cook-A-Boo",
@@ -160,7 +180,10 @@
       "tech": ["Unity", "C#", "HTML5"],
       "impactScore": 3,
       "demo": "https://chaitanyajainyt.itch.io/reorient",
-      "repo": "https://github.com/ChaitanyaJainYT/Reorient"
+      "repo": "https://github.com/ChaitanyaJainYT/Reorient",
+      "links": [
+        { "label": "Web build (GitHub Pages)", "url": "https://chaitanyajainyt.github.io/Reorient/" }
+      ]
     },
     {
       "title": "Alien Invasion",
@@ -228,6 +251,7 @@
       "tags": ["Party", "Word Game", "Codenames", "No Build"],
       "tech": ["HTML", "CSS", "JavaScript"],
       "impactScore": 3,
+      "demo": "https://chaitanyajainyt.github.io/Spynames/",
       "repo": "https://github.com/ChaitanyaJainYT/Spynames"
     },
     {
@@ -278,6 +302,7 @@
       "tags": ["Words", "Scrabble", "PyScript", "Single Player"],
       "tech": ["Python", "PyScript", "JavaScript"],
       "impactScore": 3,
+      "demo": "https://chaitanyajainyt.github.io/WordSmash/",
       "repo": "https://github.com/ChaitanyaJainYT/WordSmash"
     },
     {
@@ -292,6 +317,7 @@
       "tags": ["Party", "Cards", "Local Multiplayer", "No Build"],
       "tech": ["HTML", "CSS", "JavaScript"],
       "impactScore": 3,
+      "demo": "https://chaitanyajainyt.github.io/TCGCP/",
       "repo": "https://github.com/ChaitanyaJainYT/TCGCP"
     },
     {
@@ -310,6 +336,7 @@
       "tags": ["Telemetry", "Motorsport", "GoPro", "Data Viz"],
       "tech": ["JavaScript", "Leaflet", "HTML"],
       "impactScore": 4,
+      "demo": "https://chaitanyajainyt.github.io/KartData/",
       "repo": "https://github.com/ChaitanyaJainYT/KartData"
     },
     {

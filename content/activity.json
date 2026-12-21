@@ -2,6 +2,12 @@
   "$schema": "../schemas/activity.schema.json",
   "items": [
     {
+      "title": "Pour & Bluff released",
+      "date": "2026-12-20",
+      "project": "pour-bluff",
+      "description": "Party bluff game on GitHub Pages — hold to pour, first to 5 wins."
+    },
+    {
       "title": "Project Arcade launcher rebuilt",
       "date": "2026-12-18",
       "project": "portfolio-website",
