@@ -93,7 +93,10 @@ export function GameTile({ project }: { project: NormalizedProject }) {
           </ul>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+        {/* z-10 keeps the action row above the stretched link (z-[1]) —
+            without it the overlay covers LAUNCH and every click opens the
+            detail page instead of the demo. */}
+        <div className="relative z-10 mt-auto flex items-center justify-between gap-2 pt-1">
           {project.demo ? (
             <Button
               href={project.demo}
@@ -109,7 +112,7 @@ export function GameTile({ project }: { project: NormalizedProject }) {
               <span
                 tabIndex={0}
                 aria-label={`Launch unavailable — ${launchHint}`}
-                className="inline-flex min-h-[36px] cursor-not-allowed items-center justify-center gap-2 rounded border border-border bg-bg-elevated px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted opacity-60"
+                className="inline-flex min-h-[36px] cursor-not-allowed items-center justify-center gap-2 rounded border border-border bg-bg-elevated px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 Launch
