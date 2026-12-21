@@ -10,7 +10,7 @@
   "resume": "/resume/Chaitanya_Jain_Resume.pdf",
   "bio": [
     "Senior Associate Data Engineer at NAB Innovation Center India in Gurugram, where I migrate ETL workloads to Databricks Serverless, consolidate Jenkins pipelines onto a central CI/CD platform and build metadata-driven orchestration — work that earned a NAB Star Award.",
-    "Outside work I ship games and browser tools: 8 titles on itch.io (including GMTK and Callidus jam entries) and 15 public repos on GitHub, from an offline photo-culling bench to an agentic travel-booking engine. B.Tech CSE, IIIT Delhi, 2024."
+    "Outside work I ship games and browser tools: 8 titles on itch.io (including GMTK and Callidus jam entries) and 16 public repos on GitHub, from an offline photo-culling bench to an agentic travel-booking engine. B.Tech CSE, IIIT Delhi, 2024."
   ],
   "socials": [
     { "type": "github", "url": "https://github.com/ChaitanyaJainYT" },
@@ -22,7 +22,7 @@
     "yearsExperience": 4,
     "technologies": 25,
     "contributions": null,
-    "projectsBuilt": 21
+    "projectsBuilt": null
   },
   "rank": "Sr. Associate Engineer",
   "xp": {

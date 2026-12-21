@@ -102,7 +102,7 @@ check("related excludes self", !relatedTitles.includes("Count's Crypt"), related
 
 // Prev / next (library order)
 const nav = page.locator('[aria-label="Previous and next project"]');
-check("position counter 01 / 21", (await nav.textContent()).includes("01 / 21"), await nav.textContent());
+check("position counter 01 / 22", (await nav.textContent()).includes("01 / 22"), await nav.textContent());
 check("first project: start-of-library left", (await nav.textContent()).includes("Start of library"));
 check("next = Order Zero", (await nav.textContent()).includes("Order Zero"));
 
@@ -143,7 +143,7 @@ console.log("fms (last in library):");
 await page.goto(`${BASE}/projects/fms/`, { waitUntil: "load" });
 await page.waitForTimeout(400);
 const lastNav = await page.locator('[aria-label="Previous and next project"]').textContent();
-check("counter 21 / 21", lastNav.includes("21 / 21"), lastNav);
+check("counter 22 / 22", lastNav.includes("22 / 22"), lastNav);
 check("next = end of library", lastNav.includes("End of library"));
 
 console.log("unknown slug → 404:");
