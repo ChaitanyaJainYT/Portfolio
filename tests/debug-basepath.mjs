@@ -9,7 +9,11 @@
  *         node tests/debug-basepath.mjs
  *         BASE_URL=http://localhost:4173/x node tests/debug-basepath.mjs
  */
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
+
+/* Assert against the live handle from content (never a hardcoded copy). */
+const { handle } = JSON.parse(readFileSync("content/profile.json", "utf8"));
 
 const BASE = (
   process.env.BASE_URL ?? "http://localhost:4173/project-arcade"
@@ -26,7 +30,8 @@ page.on("pageerror", (e) => consoleErrors.push(String(e)));
 const resp = await page.goto(BASE + "/", { waitUntil: "load" });
 await page.waitForTimeout(600);
 
-const info = await page.evaluate((bp) => {
+const info = await page.evaluate(
+  ({ bp, bpHandle }) => {
   const hrefs = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href"));
   const assets = [...document.querySelectorAll('link[rel="stylesheet"],script[src]')].map(
     (el) => el.getAttribute("href") || el.getAttribute("src"),
@@ -46,10 +51,10 @@ const info = await page.evaluate((bp) => {
     doublePrefix: [...hrefs, ...assets].filter(
       (h) => h && bp && h.includes(`${bp}${bp}`),
     ),
-    bodyText: document.body.innerText.includes("CHAITANYA.JS"),
+    bodyText: document.body.innerText.includes(bpHandle),
     tiles: document.querySelectorAll("article.game-tile").length,
   };
-}, basePath);
+}, { bp: basePath, bpHandle: handle });
 
 const result = { status: resp.status(), consoleErrors, basePath, ...info };
 console.log(JSON.stringify(result, null, 2));
